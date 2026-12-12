@@ -6,6 +6,7 @@ La historia alterna dos miradas: el **cuaderno de campo** de Bipi (escrito a man
 de Nora Ferrer, la ingeniera que lo entrena junto a su aprendiz Iker Sanz (la teoría, los datos y dos votaciones a mano alzada).
 
 Equipo: Álvaro Espinoza · Diego Ruiz Piqueras · Luis Manso Marugán · Presentación: 16/12/2026.
+Web publicada: https://pikeras72.github.io/PPO_Presentacion/
 Versión anterior (laboratorio retrofuturista): https://github.com/Pikeras72/Presentacion_PPO
 
 ## El recorrido
