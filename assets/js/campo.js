@@ -339,9 +339,11 @@ window.Lab = (() => {
 
   /* ---------- estado por defecto de todo lo que se anima ---------- */
   function reiniciar() {
-    gsap.killTweensOf([bipi.st, bipi.st.ov, cam, aguja, capas.recorte, ...monedas, ...vitrinas.flatMap(v => [v.luz, v.sombra, v.farol]), ...fantasmas.flatMap(f => [f.st, f.st.ov])]);
+    gsap.killTweensOf([bipi.st, bipi.st.ov, bipi.st.piezas, cam, aguja, capas.recorte, ...monedas, ...vitrinas.flatMap(v => [v.luz, v.sombra, v.farol]), ...fantasmas.flatMap(f => [f.st, f.st.ov])]);
     Object.assign(bipi.st, { x: 0, y: 0, rot: 0, px: 50, py: 220, dir: 1, libre: false, andar: 0, inclin: 0, cabeza: 0, visor: 1, visorMix: 0, luz: "#7dffb0", opacidad: 1, temblor: 0, dy: 0, wP: 0, wB: 0 });
     Object.assign(bipi.st.ov, { hA: 0, kA: 0, hB: 0, kB: 0, sA: 0, eA: 0, sB: 0, eB: 0 });
+    Object.assign(bipi.st.piezas, { grabadora: 0, tope: 0, critico: 0, explorador: 0 });
+    Object.assign(bipi.st, { carretes: 0, agujaTope: -50 });
     bipi.reiniciarFase();
     Object.assign(cam, { y: 540, z: 1, sx: 0, sy: 0, seguir: false });
     vitrinas.forEach(v => { v.luz.setAttribute("opacity", 0); v.sombra.setAttribute("opacity", .78); v.farol.setAttribute("fill", "#5a4a32"); });
@@ -385,6 +387,24 @@ window.Lab = (() => {
     tl.to(r.st, { wP: 0, wB: 0, inclin: 0, cabeza: 0, duration: .9, ease: "power2.inOut" }, t0 + 1.62);
     return tl;
   };
+  // instala una pieza nueva en Bipi: aparece con un pequeño rebote, chispas y su nombre
+  const instalar = (r, nombre, num, texto) => {
+    const tl = gsap.timeline();
+    tl.call(() => {
+      const t = rotulo(r.st.x + 30, 380, `PIEZA ${num} · ${texto}`, "#c98f22", 46);
+      gsap.fromTo(t, { opacity: 0, attr: { y: 400 } }, { opacity: 1, attr: { y: 360 }, duration: .4, ease: "back.out(2)" });
+      gsap.to(t, { opacity: 0, delay: 2.6, duration: .5, onComplete: () => t.remove() });
+    }, null, 0);
+    tl.to(r.st.piezas, { [nombre]: 1.3, duration: .35, ease: "back.out(2.5)" }, .1);
+    tl.to(r.st.piezas, { [nombre]: 1, duration: .25, ease: "power2.out" }, .45);
+    tl.call(() => { chispas(r.st.x - 10, r.caderaY() - 110, "#f2b631", 18); }, null, .2);
+    tl.to(r.st, { keyframes: [{ visor: .2, duration: .06 }, { visor: 1, duration: .1 }, { visor: .3, duration: .06 }, { visor: 1, duration: .12 }] }, .3);
+    tl.to(r.st, { luz: "#f2b631", duration: .05 }, .3).to(r.st, { luz: "#7dffb0", duration: .4 }, 1.1);
+    tl.to({}, { duration: .6 }, 1);
+    return tl;
+  };
+  const ponerPiezas = (r, lista) => lista.forEach(n => { r.st.piezas[n] = 1; });
+
   const tumbar = (r, x) => {
     Object.assign(r.st, { x, libre: true, rot: 84, px: 66, py: 222, wP: 1, wB: 1, inclin: 4, cabeza: 8 });
     Object.assign(r.st.ov, tumbado);
@@ -478,12 +498,14 @@ window.Lab = (() => {
           tl.to(r.st, { dir: 1, duration: .3 }, 5.4);
           return tl;
         },
+        instala() { return instalar(P(), "grabadora", 1, "GRABADORA"); },
         graba() {
           const r = P(), tl = gsap.timeline();
           const rec = rotulo(r.st.x + 30, 450, "● REC", "#c2412d", 50);
           tl.to(rec, { opacity: 1, duration: .05 }, 0);
           tl.to(rec, { opacity: .2, duration: .3, yoyo: true, repeat: 5 }, .1);
           tl.add(R.andar(r, 3760, 2, { ease: "power1.inOut" }), 0);
+          tl.to(r.st, { carretes: "+=540", duration: 2, ease: "none" }, 0);
           tl.to(rec, { attr: { x: 3790 }, duration: 2, ease: "power1.inOut" }, 0);
           tl.to(rec, { opacity: 0, duration: .3 }, 2.05);
           tl.to(r.st, { dir: -1, duration: .35, ease: "power2.inOut" }, 2.1);
@@ -501,6 +523,7 @@ window.Lab = (() => {
             tl.to(r.st, { visorMix: (k + 1) / 3, inclin: [3, -2, 4][k], duration: .7 }, t0 + 1.1);
             tl.to(r.st, { cabeza: [6, -4, 8][k], duration: .5 }, t0 + .4);
           });
+          tl.to(r.st, { carretes: "+=1440", duration: 6.3, ease: "none" }, 0);
           tl.to(r.st, { inclin: 0, cabeza: 0, duration: .5 }, 6.4);
           return tl;
         },
@@ -509,7 +532,7 @@ window.Lab = (() => {
 
     caida: {
       foco: 5480,
-      preparar() { Object.assign(P().st, { x: 4960, visorMix: 1 }); },
+      preparar() { Object.assign(P().st, { x: 4960, visorMix: 1 }); ponerPiezas(P(), ["grabadora"]); },
       inicio() { return R.andar(P(), 5100, 1.6, { ease: "power1.in" }); },
       cues: {
         rapido() {
@@ -559,9 +582,10 @@ window.Lab = (() => {
 
     recorte: {
       foco: 7050,
-      preparar() { Object.assign(P().st, { x: SALIDA - 40 }); },
+      preparar() { Object.assign(P().st, { x: SALIDA - 40 }); ponerPiezas(P(), ["grabadora"]); },
       inicio() { return gsap.timeline(); },
       cues: {
+        instala() { return instalar(P(), "tope", 2, "INDICADOR CON TOPE"); },
         tope() {
           const tl = gsap.timeline();
           tl.to(capas.recorte, { opacity: 1, duration: .5 }, 0);
@@ -573,6 +597,7 @@ window.Lab = (() => {
         sube() {
           const r = P(), tl = gsap.timeline(), x0 = SALIDA - 40, x1 = TOPE - 20, T = 2.6;
           tl.add(R.andar(r, x1, T, { ease: "none" }), 0);
+          tl.to(r.st, { agujaTope: 0, duration: T, ease: "none" }, 0);
           monedas.forEach((m, i) => {
             const t = Math.max(0, (m._x - 30 - x0) / (x1 - x0) * T);
             tl.call(() => m._flota && m._flota.kill(), null, t);
@@ -585,6 +610,7 @@ window.Lab = (() => {
         pasa() {
           const r = P(), tl = gsap.timeline();
           tl.add(R.andar(r, TOPE + 130, 1.6, { ease: "power1.inOut" }), 0);
+          tl.to(r.st, { agujaTope: 45, duration: 1.6, ease: "power1.inOut" }, 0);
           tl.to(igual, { opacity: 1, duration: .2 }, .9);
           tl.to(igual, { opacity: .3, duration: .3, yoyo: true, repeat: 3 }, 1.1);
           tl.to(barraNota, { fill: "#c2412d", duration: .2 }, .9);
@@ -597,6 +623,7 @@ window.Lab = (() => {
           const r = P(), tl = gsap.timeline();
           tl.to(r.st, { dir: -1, duration: .35 }, 0);
           tl.add(R.andar(r, TOPE - 30, 1.3), .35);
+          tl.to(r.st, { agujaTope: -4, duration: 1.3 }, .35);
           tl.to(r.st, { dir: 1, duration: .35 }, 1.7);
           tl.to(barraNota, { fill: "#3fb7a6", duration: .3 }, .4);
           tl.to(igual, { opacity: 0, duration: .3 }, .4);
@@ -607,7 +634,7 @@ window.Lab = (() => {
 
     critico: {
       foco: 8600,
-      preparar() { Object.assign(P().st, { x: 8000 }); gsap.set(aguja, { rotation: -120 }); },
+      preparar() { Object.assign(P().st, { x: 8000 }); gsap.set(aguja, { rotation: -120 }); ponerPiezas(P(), ["grabadora", "tope"]); },
       inicio() {
         const r = P(), tl = gsap.timeline();
         tl.add(R.andar(r, 8320, 2.4, { ease: "power1.out" }), 0);
@@ -615,6 +642,7 @@ window.Lab = (() => {
         return tl;
       },
       cues: {
+        instala() { return instalar(P(), "critico", 3, "CRÍTICO"); },
         espera() {
           const tl = gsap.timeline();
           tl.to(aguja, { rotation: 0, duration: 1, ease: "power2.inOut" }, 0);
@@ -649,7 +677,7 @@ window.Lab = (() => {
 
     entropia: {
       foco: 9800,
-      preparar() { tumbar(P(), 9380); },
+      preparar() { tumbar(P(), 9380); ponerPiezas(P(), ["grabadora", "tope", "critico"]); },
       inicio() { return gsap.timeline(); },
       cues: {
         arrastra() {
@@ -667,7 +695,8 @@ window.Lab = (() => {
         bonus() {
           const r = P(), tl = gsap.timeline();
           tl.call(() => { estrellas(r.st.x + 220, 760); }, null, 0);
-          tl.call(() => flotar(r.st.x + 230, 560, "¡BONUS POR PROBAR!", "#c98f22", 46), null, .2);
+          tl.add(instalar(r, "explorador", 4, "DADO EXPLORADOR"), .1);
+          tl.call(() => flotar(r.st.x + 230, 560, "¡BONUS POR PROBAR!", "#c98f22", 46), null, 1.2);
           tl.to(r.st, { keyframes: [{ visor: .2, duration: .06 }, { visor: 1, duration: .1 }, { visor: .3, duration: .06 }, { visor: 1, duration: .1 }] }, .2);
           tl.set(r.st, { luz: "#f2b631" }, .2);
           tl.to(r.st, { cabeza: -6, duration: .4 }, .3);
@@ -687,7 +716,7 @@ window.Lab = (() => {
 
     meta: {
       foco: 10800,
-      preparar() { Object.assign(P().st, { x: 10650, visorMix: 1 }); cam.seguir = true; },
+      preparar() { Object.assign(P().st, { x: 10650, visorMix: 1 }); ponerPiezas(P(), ["grabadora", "tope", "critico", "explorador"]); cam.seguir = true; },
       inicio() { return gsap.timeline(); },
       cues: {
         recorrido() {
@@ -720,6 +749,7 @@ window.Lab = (() => {
         Object.assign(r.st, { x: ROCA + 36, libre: true, wP: 1, wB: 1, inclin: 5, cabeza: 20, visorMix: 1 });
         Object.assign(r.st.ov, sentado, { sA: -64, eA: -56, sB: -44, eB: -70 });
         r.st.y = r.caderaPose(sentado);
+        ponerPiezas(r, ["grabadora", "tope", "critico", "explorador"]);
         gsap.to(r.st.ov, { eA: -44, sA: -58, duration: .32, yoyo: true, repeat: -1, ease: "sine.inOut" });
       },
       inicio() { return gsap.timeline(); },

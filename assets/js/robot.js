@@ -56,6 +56,21 @@ window.Robot = (() => {
     const pB = pierna(cuerpo, cB);
     const torso = mk("g", {}, cuerpo);
     const bB = brazo(torso, cB);
+    // PIEZA 1 · grabadora a la espalda (repasar lotes)
+    const piezas = {};
+    const parte = (padre, ax, ay) => { const g = mk("g", { opacity: 0 }, padre); g._a = [ax, ay]; return g; };
+    if (!op.holo) {
+      const g = piezas.grabadora = parte(torso, -70, -110);
+      mk("rect", { x: -96, y: -160, width: 50, height: 100, rx: 12, fill: "#3fb7a6", stroke: BORDE, "stroke-width": 4 }, g);
+      g._carretes = [];
+      for (const cy of [-134, -88]) {
+        mk("circle", { cx: -71, cy, r: 15, fill: "#1c232c", stroke: BORDE, "stroke-width": 3 }, g);
+        const c = mk("g", {}, g);
+        mk("path", { d: `M-71 ${cy - 11} V${cy + 11} M-82 ${cy} H-60`, stroke: "#f3ead6", "stroke-width": 3 }, c);
+        c._c = [-71, cy]; g._carretes.push(c);
+      }
+      mk("circle", { cx: -88, cy: -111, r: 4, fill: "#e2593a" }, g);
+    }
     // cadera y tronco
     mk("rect", { x: -40, y: -38, width: 84, height: 44, rx: 16, fill: GRIS_O, stroke: BORDE, "stroke-width": 4 }, torso);
     mk("rect", { x: -8, y: -194, width: 26, height: 30, rx: 5, fill: GRIS_O, stroke: BORDE, "stroke-width": 3 }, torso);
@@ -63,6 +78,15 @@ window.Robot = (() => {
     mk("path", { d: "M-46 -40 L-45 -146 Q-44 -160 -32 -162", fill: "none", stroke: MOSTAZA_O, "stroke-width": 9, opacity: .7, "stroke-linecap": "round" }, torso);
     mk("rect", { x: -18, y: -146, width: 60, height: 74, rx: 10, fill: "#cf9631", stroke: BORDE, "stroke-width": 3 }, torso);
     mk("path", { d: "M-8 -128 H32 M-8 -114 H32 M-8 -100 H20", stroke: BORDE, "stroke-width": 4, opacity: .35, "stroke-linecap": "round" }, torso);
+    if (!op.holo) {
+      // PIEZA 2 · indicador con tope (recorte)
+      const g = piezas.tope = parte(torso, 34, -110);
+      mk("circle", { cx: 34, cy: -110, r: 21, fill: "#f3ead6", stroke: BORDE, "stroke-width": 4 }, g);
+      mk("path", { d: "M23 -99 A15 15 0 0 1 34 -125", fill: "none", stroke: "#3fb7a6", "stroke-width": 5 }, g);
+      mk("path", { d: "M34 -125 A15 15 0 0 1 45 -99", fill: "none", stroke: "#e2593a", "stroke-width": 5 }, g);
+      g._aguja = mk("path", { d: "M34 -110 L34 -124", stroke: BORDE, "stroke-width": 3.5, "stroke-linecap": "round" }, g);
+      mk("circle", { cx: 34, cy: -110, r: 3.5, fill: BORDE }, g);
+    }
     for (const [x, y] of [[-40, -158], [44, -158], [-40, -38], [46, -38]]) mk("circle", { cx: x, cy: y, r: 3.5, fill: BORDE, opacity: .6 }, torso);
     const luz = mk("circle", { cx: 30, cy: -54, r: 8, fill: "#7dffb0", stroke: BORDE, "stroke-width": 2 }, torso);
     // cabeza
@@ -79,6 +103,20 @@ window.Robot = (() => {
     mk("circle", { cx: -14, cy: -48, r: 17, fill: "#8d949a", stroke: BORDE, "stroke-width": 3 }, cabeza);
     mk("circle", { cx: -14, cy: -48, r: 8, fill: NARANJA, stroke: BORDE, "stroke-width": 2 }, cabeza);
     mk("path", { d: "M-40 -14 H62", stroke: BORDE, "stroke-width": 3, opacity: .3 }, cabeza);
+    if (!op.holo) {
+      // PIEZA 3 · auriculares del crítico (la vocecita que estima V(s))
+      let g = piezas.critico = parte(cabeza, -14, -48);
+      mk("path", { d: "M-22 -52 Q-26 -118 34 -110", fill: "none", stroke: "#22262a", "stroke-width": 8, "stroke-linecap": "round" }, g);
+      mk("circle", { cx: -14, cy: -48, r: 22, fill: "#3fb7a6", stroke: BORDE, "stroke-width": 4 }, g);
+      mk("circle", { cx: -14, cy: -48, r: 9, fill: "#7dffb0", stroke: BORDE, "stroke-width": 2 }, g);
+      mk("path", { d: "M-6 -32 Q8 -6 34 -10", fill: "none", stroke: "#22262a", "stroke-width": 5, "stroke-linecap": "round" }, g);
+      mk("circle", { cx: 36, cy: -10, r: 6, fill: "#3b4248", stroke: BORDE, "stroke-width": 2 }, g);
+      // PIEZA 4 · dado explorador en la antena (entropía)
+      g = piezas.explorador = parte(cabeza, -17, -146);
+      mk("circle", { cx: -17, cy: -146, r: 24, fill: "#f2b631", opacity: .35 }, g);
+      mk("rect", { x: -31, y: -160, width: 28, height: 28, rx: 6, fill: "#f3ead6", stroke: BORDE, "stroke-width": 4, transform: "rotate(12 -17 -146)" }, g);
+      for (const [dx, dy] of [[-8, -8], [0, 0], [8, 8]]) mk("circle", { cx: -17 + dx, cy: -146 + dy, r: 3, fill: "#e2593a", transform: "rotate(12 -17 -146)" }, g);
+    }
 
     const pA = pierna(cuerpo, cA);
     const torso2 = mk("g", {}, cuerpo);       // brazo delantero, por delante de las piernas
@@ -88,6 +126,7 @@ window.Robot = (() => {
       x: 0, y: 0, rot: 0, px: 50, py: L1 + L2 + PIE, dir: 1, escala: 0.8, libre: false,
       andar: 0, fase: 0, inclin: 0, cabeza: 0, visor: 1, visorMix: 0, luz: "#7dffb0", opacidad: 1, temblor: 0, dy: 0,
       ov: { hA: 0, kA: 0, hB: 0, kB: 0, sA: 0, eA: 0, sB: 0, eB: 0 }, wP: 0, wB: 0,
+      piezas: { grabadora: 0, tope: 0, critico: 0, explorador: 0 }, carretes: 0, agujaTope: -50,
     };
     let xPrevio = null, mixPrevio = 0;
 
@@ -145,6 +184,13 @@ window.Robot = (() => {
       }
       if (halo) halo.setAttribute("opacity", 0.9 * st.visor);
       luz.setAttribute("fill", st.luz);
+      for (const n in piezas) {
+        const g = piezas[n], v = st.piezas[n], [ax, ay] = g._a;
+        g.setAttribute("opacity", Math.min(1, v));
+        g.setAttribute("transform", v === 1 ? "" : `translate(${ax},${ay}) scale(${v.toFixed(3)}) translate(${-ax},${-ay})`);
+      }
+      if (piezas.grabadora) piezas.grabadora._carretes.forEach(c => c.setAttribute("transform", `rotate(${st.carretes.toFixed(1)},${c._c[0]},${c._c[1]})`));
+      if (piezas.tope) piezas.tope._aguja.setAttribute("transform", `rotate(${st.agujaTope.toFixed(1)},34,-110)`);
       raiz.style.opacity = st.opacidad;
     }
 
