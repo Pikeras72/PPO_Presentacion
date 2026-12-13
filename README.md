@@ -9,16 +9,17 @@ Equipo: Álvaro Espinoza · Diego Ruiz Piqueras · Luis Manso Marugán · Presen
 Web publicada: https://pikeras72.github.io/PPO_Presentacion/
 Versión anterior (laboratorio retrofuturista): https://github.com/Pikeras72/Presentacion_PPO
 
-## El recorrido (20 pantallas)
+## El recorrido (21 pantallas)
 
 1. El reto: estado, acción, recompensa y política (Bipi se enciende y se cae).
-2. Los antepasados: REINFORCE, actor-crítico y TRPO.
-3. **Pieza 1 · repasar cada lote** (épocas) y el cociente r: la fórmula empieza como L = Ê[r·Â].
-4. El paso gigante: Bipi cambia demasiado de golpe y se cae (votación).
-5. **Pieza 2 · el recorte**: las monedas solo llegan hasta el tope; pasarlo no está prohibido, pero ya no da premio. Gráficas del paper y la duda de bajar α.
-6. **Pieza 3 · el crítico** y la ventaja (votación): la fórmula resta el error del crítico.
-7. **Pieza 4 · el premio por explorar** (entropía): la fórmula suma el bonus.
-8. El ciclo completo, la bandera de 300, los resultados del notebook y el cierre.
+2. Qué es PPO: un algoritmo completo que reúne piezas anteriores y cuya idea propia es el recorte.
+3. Los antepasados: REINFORCE, actor-crítico y TRPO.
+4. **Pieza 1 · repasar cada lote** (épocas) y el cociente r: la fórmula empieza como L = Ê[r·Â].
+5. El paso gigante: Bipi cambia demasiado de golpe y se cae (votación).
+6. **Pieza 2 · el recorte**: las monedas solo llegan hasta el tope; pasarlo no está prohibido, pero ya no da premio. Gráficas del paper y la duda de bajar α.
+7. **Pieza 3 · el crítico** y la ventaja (votación): la fórmula resta el error del crítico.
+8. **Pieza 4 · el premio por explorar** (entropía): la fórmula suma el bonus.
+9. El ciclo completo, la bandera de 300, los resultados del notebook y el cierre.
 
 El texto aparece completo al instante y la animación de cada página del cuaderno arranca sola al entrar: se explica mientras Bipi se mueve.
 
