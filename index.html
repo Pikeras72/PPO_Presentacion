@@ -168,7 +168,7 @@ Teclas: → avanza, ← vuelve, F pantalla completa, P esta vista, M pausa los e
     <p>Mi meta: <em>300 puntos</em>. Nadie me explica cómo se anda: avanzar suma puntos y caerme resta 100.</p>
     <p>Primeros pasos… y al suelo. <s>Dos</s> <s>diez</s> cuarenta y siete veces.</p>
   </div>
-  <aside class="notas">Pantalla 1 · Presenta: [por asignar] · 30 s
+  <aside class="notas">Pantalla 1 · Presenta: [por asignar] · 25 s
 Mientras Bipi se enciende, da unos pasos y se cae: «Bipi empieza sin saber nada. El cartel del camino marca su meta: 300 puntos. Nadie le enseña a andar: recibe puntos si avanza y pierde 100 si se cae. Eso es el aprendizaje por refuerzo: aprender por prueba y error, solo con una puntuación.»</aside>
 </section>
 
@@ -187,7 +187,7 @@ Mientras Bipi se enciende, da unos pasos y se cae: «Bipi empieza sin saber nada
     <div class="fila"><span class="k">PROBLEMA</span><p>las órdenes posibles son infinitas:<br>no puede probarlas todas una a una</p></div>
     <div class="fila"><span class="k">SOLUCIÓN</span><p>ajustar θ poco a poco para que lo que sale bien<br>sea cada vez más probable</p></div>
   </div>
-  <aside class="notas">Pantalla 2 · Presenta: [por asignar] · 1 min · Notebook: bloque 1
+  <aside class="notas">Pantalla 2 · Presenta: [por asignar] · 50 s · Notebook: bloque 1
 «Bipi es el entorno BipedalWalker de Gymnasium. En cada instante ve 24 números: el estado. Decide cuatro órdenes, una por motor, entre −1 y 1: la acción. Gana puntos por avanzar y pierde 100 si se cae. La meta son 300 puntos.»
 Clic: «Lo que aprende es una política, su cerebro: una red neuronal con pesos θ que, para cada situación, da una probabilidad a cada movimiento. Como las órdenes son números continuos, hay infinitas posibles: no se pueden probar todas como en una tabla. Por eso se ajustan directamente los pesos para que lo que sale bien sea más probable. Eso son los métodos de gradiente de política, y PPO es uno de ellos.»
 Si preguntan: Gymnasium da por resuelto el entorno con 300 puntos (en 1600 pasos).
@@ -212,7 +212,7 @@ Fuentes: «2. Introducción al Aprendizaje por Refuerzo», diap. 14 y 16; «3. P
     <svg viewBox="0 0 200 300"><use href="#proto-bipi"/></svg>
     <div><p>BIPI · «PPO»</p><p>+ la seguridad de TR-3, pero ligera: un actor-crítico con un tope sencillo</p></div>
   </div>
-  <aside class="notas">Pantalla 3 · Presenta: [por asignar] · 1 min (un clic por prototipo)
+  <aside class="notas">Pantalla 3 · Presenta: [por asignar] · 40 s (un clic por prototipo)
 R-1, REINFORCE: el método más básico de gradiente de política. Mucho ruido (varianza): aprende a trompicones.
 AC-2, actor-crítico: un crítico predice cuántos puntos se suelen conseguir y se compara con eso. Más estable, pero si una actualización cambia demasiado la política, se hunde.
 TR-3, TRPO (2015): impone una restricción: la política nueva no puede alejarse de la anterior más de un límite (medido con la divergencia KL). Funciona, pero es complicado y caro de calcular.
@@ -229,7 +229,7 @@ Fuentes: «Métodos Aproximados Basados en Gradiente», diap. 157, 162–165, 16
     <p>Ahora grabo cada caminata y la repaso varias veces antes de volver a salir.</p>
     <p><em>Pieza 1</em>: ¡conseguida!</p>
   </div>
-  <aside class="notas">Pantalla 4 · Presenta: [por asignar] · 30 s
+  <aside class="notas">Pantalla 4 · Presenta: [por asignar] · 25 s
 Mientras se ve la animación: «Primero Bipi camina y tira lo aprendido a la papelera: los métodos básicos aprenden una sola vez de cada lote de experiencia y lo descartan. Luego graba una caminata y la repasa tres veces, los hologramas. Con cada repaso cambia un poco: mirad el color de sus ojos. Es la primera pieza de PPO: aprender varias veces de cada lote.»</aside>
 </section>
 
@@ -253,7 +253,7 @@ Mientras se ve la animación: «Primero Bipi camina y tira lo aprendido a la pap
   <div class="b" data-paso="2">
     <div class="fila dest"><span class="k">RIESGO</span><p class="alerta">si un movimiento salió bien, cada repaso lo empuja más: nada frena a r</p></div>
   </div>
-  <aside class="notas">Pantalla 5 · Presenta: [por asignar] · 1,5 min · Notebook: bloque 3 (épocas)
+  <aside class="notas">Pantalla 5 · Presenta: [por asignar] · 1 min · Notebook: bloque 3 (épocas)
 «Salir a caminar, recoger experiencia, es lo más caro. PPO aprovecha cada lote varias veces: cada pasada es una época. Pero esas caminatas las grabó la versión anterior de Bipi, así que al repasarlas hay que tener en cuenta cuánto ha cambiado.»
 Clic, la fórmula: «Aquí empieza la fórmula que Bipi intenta subir al aprender. Tiene dos ingredientes. r compara la probabilidad de un movimiento ahora con la que tenía cuando lo grabó: 1 si no ha cambiado, más de 1 si ahora lo hace más, menos de 1 si lo hace menos. Â es la ventaja: si el movimiento salió mejor o peor de lo normal; la veremos con el crítico. Multiplicarlas significa: haz más lo que salió mejor de lo normal y menos lo que salió peor.»
 Clic: «El problema: si un movimiento salió bien, cada repaso empuja a hacerlo más, y nada frena a r.»
@@ -270,7 +270,7 @@ Fuentes: «Métodos Aproximados Basados en Gradiente», diap. 168 y 173; «Proxi
     <p>Se me enganchó el pie… y al suelo.</p>
     <p>Y como aprendo de lo que vivo, ahora solo vivo caídas.</p>
   </div>
-  <aside class="notas">Pantalla 6 · Presenta: [por asignar] · 30 s
+  <aside class="notas">Pantalla 6 · Presenta: [por asignar] · 20 s
 Mientras se ve: «Bipi repasa tanto que su forma de andar cambia de golpe: da un paso gigante, se le engancha el pie y se cae. Y desde ahí solo recoge caídas: −100, −100, −100.» Lo siguiente es una votación.</aside>
 </section>
 
@@ -290,7 +290,7 @@ Mientras se ve: «Bipi repasa tanto que su forma de andar cambia de golpe: da un
       <p>Y como aprende de lo que vive, con una política peor solo vive caídas: se hunde (COLAPSO).</p>
     </div>
   </div>
-  <aside class="notas">Pantalla 7 · Presenta: [por asignar] · 1 min · Notebook: bloque 4 (sin recorte)
+  <aside class="notas">Pantalla 7 · Presenta: [por asignar] · 50 s · Notebook: bloque 4 (sin recorte)
 «Bipi andaba bien. Tras una sola actualización, su forma de andar era otra, y desde entonces solo se cae.»
 Clic: VOTACIÓN A MANO ALZADA. Leerla, dejar votar y hacer clic en la opción más votada (o pulsar A/B/C). Respuesta: B. Si la fórmula premia sin límite, una actualización puede cambiar la política muchísimo. Y como PPO aprende de la experiencia que genera su propia política (on-policy), con una política peor genera peores experiencias y le cuesta salir: colapso.
 Fuentes: «Métodos Aproximados Basados en Gradiente», diap. 167; «Proximal Policy Optimization», §2.1 y §3.</aside>
@@ -305,7 +305,7 @@ Fuentes: «Métodos Aproximados Basados en Gradiente», diap. 167; «Proximal Po
     <p>Pero solo llegan hasta la línea del tope. Puedo pasarla… pero ahí ya no gano nada.</p>
     <p>Entonces, ¿para qué pasarme?</p>
   </div>
-  <aside class="notas">Pantalla 8 · Presenta: [por asignar] · 40 s
+  <aside class="notas">Pantalla 8 · Presenta: [por asignar] · 30 s
 Mientras se ve: «Lo que Bipi recorre aquí no son metros: es cuánto cambia su forma de andar, el r de antes. La línea de salida es r = 1, sin cambios. Las monedas son la nota que gana al cambiar en la buena dirección, y solo hay hasta el tope, r = 1,2. Bipi puede pasar la línea, nadie se lo prohíbe, pero allí la nota ya no sube. Así que no tiene ningún motivo para pasarse.»
 Diferencia con TRPO: TRPO es como atarle una cuerda (prohíbe alejarse); PPO no prohíbe nada, solo quita el premio por alejarse más.</aside>
 </section>
@@ -353,7 +353,7 @@ Diferencia con TRPO: TRPO es como atarle una cuerda (prohíbe alejarse); PPO no 
     <div class="fila dest"><span class="k">EL MÍNIMO</span><p>PPO calcula la nota con y sin recorte y se queda con la MÁS BAJA</p></div>
     <div class="fila"><span class="k">RESULTADO</span><p>lo bueno deja de premiarse pasado el tope;<br>un error que se ha disparado se corrige entero</p></div>
   </div>
-  <aside class="notas">Pantalla 9 · Presenta: [por asignar] · 2 min (pieza central) · Notebook: bloques 4 y 5
+  <aside class="notas">Pantalla 9 · Presenta: [por asignar] · 1,5 min (pieza central) · Notebook: bloques 4 y 5
 «Segunda pieza, la clave de PPO. La fórmula cambia así: r · Â se compara con una versión recortada, donde r no puede valer menos de 1−ε ni más de 1+ε. Con ε = 0,2, entre 0,8 y 1,2. Ojo: no impide que Bipi cambie más; lo que hace es que cambiar más ya no dé más nota. Esa es la diferencia con TRPO, que sí lo prohíbe.»
 Gráficas (figura 1 del paper). El punto es el inicio, r = 1. Izquierda, movimiento mejor de lo normal: la nota sube al hacerlo más probable hasta 1,2; a partir de ahí es plana, ya no hay nada que ganar y el aprendizaje deja de empujar (gradiente cero). Derecha, movimiento peor de lo normal: la nota sube al hacerlo menos probable hasta 0,8 y luego es plana; hacia la derecha la línea baja y nunca se aplana.
 Clic: «El truco es el mínimo: PPO se queda con la nota más baja de las dos, la recortada y la sin recortar. Por eso el premio por lo bueno tiene tope, pero si un movimiento malo se ha disparado, por ejemplo r = 1,4, la penalización no se recorta y se corrige entera. Es una estimación pesimista.»
@@ -373,7 +373,7 @@ Fuentes: «Métodos Aproximados Basados en Gradiente», diap. 172; «Proximal Po
     <div class="fila dest"><span class="k">EL RECORTE</span><p>solo quita el premio a lo que ya ha pasado el tope.<br>No sustituye a α: se usan juntos.</p></div>
     <figure class="hueco" style="height:180px; margin-top:20px" data-media="media/b5_alfa.png"><p>[ DATOS PENDIENTES · CURVAS B5 ]</p><p>Sin recorte pero con α diez veces menor, frente a PPO</p><p class="nb">NOTEBOOK · BLOQUE 6</p></figure>
   </div>
-  <aside class="notas">Pantalla 10 · Presenta: [por asignar] · 1 min (sin votación) · Notebook: bloque 6
+  <aside class="notas">Pantalla 10 · Presenta: [por asignar] · 45 s (sin votación) · Notebook: bloque 6
 Es la duda más habitual al ver PPO.
 Clic: «No del todo. α decide cuánto se mueven los pesos en cada paso, y lo hace igual para todo: también frena los cambios buenos. Además, un paso pequeño en los pesos puede cambiar mucho o casi nada el comportamiento, según la zona; por eso PPO mide el cambio en el comportamiento, con r, y no en los pesos. Y no sustituye a α: se usan las dos cosas.»
 Curva B5: describir solo lo que muestren nuestros datos. El paper usa Adam con α = 3·10⁻⁴.
@@ -389,7 +389,7 @@ Fuentes: «Métodos Aproximados Basados en Gradiente», diap. 167; «Proximal Po
     <p>Ahora me acompaña un crítico: una vocecita que me dice cuántos puntos suelo sacar en cada tramo.</p>
     <p>Probé un zancadón… ¡+18! Ocho más de lo normal.</p>
   </div>
-  <aside class="notas">Pantalla 11 · Presenta: [por asignar] · 30 s
+  <aside class="notas">Pantalla 11 · Presenta: [por asignar] · 25 s
 Mientras se ve: «Bipi aún se tambalea, y los puntos por sí solos no dicen si un paso fue bueno: pueden venir de la suerte o del tramo. El crítico es su vocecita: predice cuántos puntos suele sacar en ese tramo, +10, la marca de arriba. Bipi prueba un zancadón y saca +18: ocho más de lo normal. Esa diferencia es la ventaja, la Â de la fórmula.»</aside>
 </section>
 
@@ -412,7 +412,7 @@ Mientras se ve: «Bipi aún se tambalea, y los puntos por sí solos no dicen si 
       <p>PPO refuerza lo que sale mejor de lo esperado, aunque haya perdido puntos.</p>
     </div>
   </div>
-  <aside class="notas">Pantalla 12 · Presenta: [por asignar] · 1,5 min · Notebook: bloque 2 (métricas del crítico)
+  <aside class="notas">Pantalla 12 · Presenta: [por asignar] · 1 min 10 s · Notebook: bloque 2 (métricas del crítico)
 «Tercera pieza. PPO es un actor-crítico: el actor es la política; el crítico es otra red que predice cuántos puntos se suelen sacar desde cada situación. La ventaja es lo que pasó menos lo que se esperaba: +18 menos 10, +8. Así se separa un buen movimiento de un golpe de suerte.»
 La fórmula: «Se añade un término: el error del crítico al cuadrado, con signo menos, porque queremos que sea pequeño. c₁ solo dice cuánto pesa (en el paper, 1 cuando actor y crítico comparten red; en robótica no la comparten y el crítico se entrena aparte).»
 Clic: VOTACIÓN A MANO ALZADA. Respuesta: B. El movimiento perdió puntos, pero menos de lo que suele perder en ese tramo: ventaja +30. Lo que cuenta no es el signo de los puntos, sino la comparación con lo esperado.
@@ -428,7 +428,7 @@ Fuentes: «Métodos Aproximados Basados en Gradiente», diap. 162, 165 y 173; «
     <p>He encontrado un truco: si me arrastro, nunca me caigo. +0,1… +0,1… Seguro, pero no llego a ninguna parte.</p>
     <p>Hoy me dan un premio extra por probar cosas nuevas. ¡Arriba!</p>
   </div>
-  <aside class="notas">Pantalla 13 · Presenta: [por asignar] · 30 s
+  <aside class="notas">Pantalla 13 · Presenta: [por asignar] · 20 s
 Mientras se ve: «Bipi descubre que arrastrándose nunca se lleva el −100: gana muy poquito, pero seguro. Se ha quedado con lo cómodo y ya no prueba nada nuevo. Le dan un premio extra por probar cosas nuevas y se levanta. Es la cuarta pieza.»</aside>
 </section>
 
@@ -441,7 +441,7 @@ Mientras se ve: «Bipi descubre que arrastrándose nunca se lleva el −100: gan
     <div class="ecuacion"><span class="et">AHORA</span><p class="f">L = L<sup>CLIP</sup> − c<sub>1</sub> · L<sup>VF</sup> <b class="nuevo">+ c<sub>2</sub> · S[π<sub>θ</sub>]</b></p></div>
     <div class="fila"><span class="k">OPCIONAL</span><p class="tenue">en el estudio original, c<sub>2</sub> = 0 en robótica (sí se usó en Atari)</p></div>
   </div>
-  <aside class="notas">Pantalla 14 · Presenta: [por asignar] · 1 min · Notebook: bloque 7 (opcional)
+  <aside class="notas">Pantalla 14 · Presenta: [por asignar] · 40 s · Notebook: bloque 7 (opcional)
 «Cuarta pieza. Si Bipi encuentra algo que no sale mal, como arrastrarse, puede quedarse ahí. La entropía mide lo repartidas que están las probabilidades de la política: alta significa que todavía duda y prueba cosas distintas. La fórmula suma un pequeño bonus de entropía, c₂ · S, que premia no estar demasiado seguro: así sigue explorando.»
 L^VF es el error del crítico de la pantalla anterior.
 Matiz: es opcional. En el paper, en las tareas de robótica (MuJoCo) no se usa; en Atari, c₂ = 0,01. En Stable-Baselines3, ent_coef vale 0 por defecto. El ejemplo de arrastrarse es ilustrativo.
@@ -471,7 +471,7 @@ Fuentes: «Proximal Policy Optimization», §5 (ec. 9), §6.1, Tablas 3 y 5; doc
       <p><b>+ c<sub>2</sub> · S</b> pieza 4: seguir explorando (opcional)</p>
     </div>
   </div>
-  <aside class="notas">Pantalla 15 · Presenta: [por asignar] · 1 min · Notebook: bloque 2
+  <aside class="notas">Pantalla 15 · Presenta: [por asignar] · 45 s · Notebook: bloque 2
 «Todo junto: varios Bipis caminan a la vez y recogen un lote; el crítico calcula la ventaja de cada movimiento; se repasa el lote varias épocas, por minilotes, subiendo la fórmula; se guarda la política nueva, que pasa a ser la vieja, se tira el lote y vuelta a empezar.»
 Clic: «Y esta es la fórmula completa que hemos ido construyendo: cada término es una pieza.»
 Si preguntan: hiperparámetros del paper en robótica: T = 2048 pasos, Adam 3·10⁻⁴, 10 épocas, minilote 64, γ = 0,99, λ = 0,95, ε = 0,2. Los nuestros: [__]. Durante el entrenamiento se vigilan clip_fraction (qué parte del lote pasa el tope) y approx_kl (cuánto ha cambiado la política).
@@ -486,7 +486,7 @@ Fuentes: «Proximal Policy Optimization», §5 (ec. 9, Algoritmo 1), §6.1 y Tab
     <p>Hoy he cruzado la colina entera sin caerme ni una vez.</p>
     <p>Repasando, sin pasarme del tope, escuchando al crítico y sin dejar de probar… ¡he llegado a la bandera!</p>
   </div>
-  <aside class="notas">Pantalla 16 · Presenta: [por asignar] · 30 s
+  <aside class="notas">Pantalla 16 · Presenta: [por asignar] · 20 s
 Bipi cruza la colina (la cámara le sigue), cae la tarde y llega a la bandera de 300 puntos, donde lo celebran. «Esta es nuestra recreación; ahora, los datos reales.»</aside>
 </section>
 
@@ -525,7 +525,7 @@ Bipi cruza la colina (la cámara le sigue), cae la tarde y llega a la bandera de
       <figure class="hueco" style="width:780px; height:560px" data-media="media/b2_epocas.png"><p>[ DATOS PENDIENTES · CURVAS B2 ]</p><p>1 época frente a 10 por lote</p><p class="nb">NOTEBOOK · BLOQUE 3</p></figure>
     </div>
   </div>
-  <aside class="notas">Pantalla 17 · Presenta: [por asignar] · 1,5 min · Notebook: bloques 3, 4, 5 y 8
+  <aside class="notas">Pantalla 17 · Presenta: [por asignar] · 1 min · Notebook: bloques 3, 4, 5 y 8
 Todo lo de esta pantalla sale del notebook; describir SOLO lo que muestren nuestras curvas.
 Paso 0 (bloque 8): «Esta es la grabación real de nuestro mejor agente.» Dar la media de 100 episodios de evaluación. Decir que «resuelve» el entorno solo si supera 300.
 Clic (bloque 4): con recorte frente a sin recorte (ε muy grande). A la derecha, la Tabla 1 del paper (7 tareas de robótica, puntuación normalizada): sin recorte −0,39; ε 0,1 → 0,76; 0,2 → 0,82; 0,3 → 0,70. Las diferencias entre 0,1, 0,2 y 0,3 son pequeñas: no dar explicaciones causales sin datos.
@@ -546,7 +546,7 @@ Fuentes: notebook del equipo; «Proximal Policy Optimization», §6.1 y Tabla 1.
     </ol>
     <p class="grande" style="margin-top:20px">¿Preguntas?</p>
   </div>
-  <aside class="notas">Pantalla 18 · Presenta: [por asignar] · 40 s + preguntas
+  <aside class="notas">Pantalla 18 · Presenta: [por asignar] · 30 s
 Resumen: PPO es un actor-crítico que repasa cada lote varias épocas (pieza 1), recorta el premio por cambiar demasiado (pieza 2), mide la ventaja con un crítico (pieza 3) y, si hace falta, premia explorar (pieza 4). En gris, lo que se espera si se quita cada pieza: de nuestros datos solo están medidas las piezas 1 y 2 (y la 4 si se hace el bloque 7).
 Si preguntan por enero: entrenaremos PPO en Breakout desde píxeles (4 fotogramas en gris de 84×84 y una red convolucional).</aside>
 </section>
@@ -564,7 +564,7 @@ Si preguntan por enero: entrenaremos PPO en Breakout desde píxeles (4 fotograma
     </div>
     <svg viewBox="0 0 200 300" width="220" height="330"><use href="#proto-bipi"/></svg>
   </div>
-  <aside class="notas">Pantalla 19 · Presenta: [por asignar] · 30 s
+  <aside class="notas">Pantalla 19 · Presenta: [por asignar] · 15 s
 «PPO se publicó en 2017 y OpenAI lo adoptó como su algoritmo por defecto. En 2022 se usó para entrenar asistentes conversacionales con RLHF. Y en 2024 aparece GRPO, una variante sin crítico para modelos de lenguaje, que os cuenta el siguiente grupo. ¡Gracias!» Dejar en pantalla durante las preguntas.
 Fuentes: «PPO Web Page»; «Temas Avanzados de Aprendizaje por Refuerzo», diap. 82–83; «Training a Helpful and Harmless Assistant with Human Feedback», §4.1; DeepSeekMath (Shao et al., 2024), §4.1.</aside>
 </section>
