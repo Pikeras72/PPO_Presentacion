@@ -132,9 +132,9 @@
 
 <!-- =====================================================================
      GUION. Cada <section class="escena"> es una pantalla, en orden.
-     · data-tipo="terminal": la tableta de Nora. Los bloques con data-paso="n" aparecen en el clic n
+     · data-tipo="terminal": la tableta de campo. Los bloques con data-paso="n" aparecen en el clic n
        (y, si tienen data-hasta="m", desaparecen después del clic m).
-     · data-tipo="diario": página del cuaderno de Bipi. <i data-cue="x"></i> lanza la animación x al escribirse.
+     · data-tipo="diario": página del cuaderno de Bipi; su animación (data-anim) arranca al aparecer.
      · <aside class="notas"> solo se ve en la vista de ponente (tecla P).
      ===================================================================== -->
 <main id="guion">
@@ -154,9 +154,9 @@
     </div>
     <svg viewBox="0 0 200 300" width="260" height="390"><use href="#proto-bipi"/></svg>
   </div>
-  <aside class="notas">Presenta: [por asignar] · 20 s
-Guion: «Hoy os contamos PPO, Proximal Policy Optimization, con Bipi, un robot que tiene que aprender a andar en el entorno BipedalWalker. Bipi escribe su cuaderno de campo; Nora, la ingeniera que lo entrena, apunta los datos en su tableta. Iremos alternando entre los dos. Y veremos las cuatro piezas que hacen que PPO funcione.»
-Teclas: → avanza (si algo se está escribiendo, lo completa), ← vuelve, F pantalla completa, P esta vista, M pausa los efectos, A/B/C responden las votaciones.</aside>
+  <aside class="notas">Pantalla 0 · Presenta: [por asignar] · 15 s
+«Hoy os contamos PPO, Proximal Policy Optimization, con Bipi, un robot que tiene que aprender a andar en el entorno BipedalWalker. Iremos alternando su cuaderno de campo, donde vemos qué le pasa, y la tableta del equipo que lo entrena, donde está la teoría y los datos. PPO se entiende con cuatro piezas, y cada una añade algo a una fórmula.»
+Teclas: → avanza, ← vuelve, F pantalla completa, P esta vista, M pausa los efectos, A/B/C responden las votaciones. Las animaciones del robot arrancan solas al entrar en cada página: se explica mientras se mueve.</aside>
 </section>
 
 <!-- 1 · CUADERNO: DÍA 1 -->
@@ -164,51 +164,37 @@ Teclas: → avanza (si algo se está escribiendo, lo completa), ← vuelve, F pa
   <p class="dia">Día 1</p>
   <h2>¡Me han encendido!</h2>
   <div class="cuerpo">
-    <p>Me llamo Bipi. Hoy me han encendido en lo alto de la colina.<i data-cue="pie"></i></p>
-    <p>Mi meta: <em>300 puntos</em> sin caerme. Nadie me explica cómo se anda: avanzar suma puntos y caerme resta 100.</p>
-    <p>Primeros pasos…<i data-cue="pasos" data-pausa="1500"></i> y al suelo.<i data-cue="caida" data-pausa="900"></i> <s>Dos</s> <s>diez</s> cuarenta y siete veces.</p>
+    <p>Me llamo Bipi. Hoy me han encendido en el campamento, al principio del camino.</p>
+    <p>Mi meta: <em>300 puntos</em>. Nadie me explica cómo se anda: avanzar suma puntos y caerme resta 100.</p>
+    <p>Primeros pasos… y al suelo. <s>Dos</s> <s>diez</s> cuarenta y siete veces.</p>
   </div>
-  <aside class="notas">Presenta: [por asignar] · 30 s
-Dejar que se escriba la página mientras Bipi se enciende en el campamento, da sus primeros pasos y se cae (−100). Al fondo, la pancarta con la meta: 300 puntos.
-Mensaje: nadie le enseña a andar; solo recibe puntos cuando hace algo bien y se los quitan cuando hace algo mal. Eso es el aprendizaje por refuerzo.</aside>
+  <aside class="notas">Pantalla 1 · Presenta: [por asignar] · 30 s
+Mientras Bipi se enciende, da unos pasos y se cae: «Bipi empieza sin saber nada. El cartel del camino marca su meta: 300 puntos. Nadie le enseña a andar: recibe puntos si avanza y pierde 100 si se cae. Eso es el aprendizaje por refuerzo: aprender por prueba y error, solo con una puntuación.»</aside>
 </section>
 
 <!-- 2 · TABLETA: EL RETO -->
 <section class="escena" data-tipo="terminal" data-titulo="EL RETO DE BIPI">
   <div class="b" data-paso="0" data-hasta="0">
     <div class="fila"><span class="k">BIPI</span><p>robot de dos patas (entorno BipedalWalker)</p></div>
-    <div class="fila"><span class="k">VE</span><p>24 números: inclinación, velocidades, si pisa<br>el suelo y el terreno de delante (el ESTADO)</p></div>
-    <div class="fila"><span class="k">DECIDE</span><p>4 órdenes, una por motor (caderas y rodillas),<br>cada una entre −1 y 1 (la ACCIÓN)</p></div>
+    <div class="fila"><span class="k">VE</span><p>24 números: inclinación, velocidades, si pisa<br>el suelo y el terreno de delante (el ESTADO s)</p></div>
+    <div class="fila"><span class="k">DECIDE</span><p>4 órdenes, una por motor (caderas y rodillas),<br>cada una entre −1 y 1 (la ACCIÓN a)</p></div>
     <div class="fila"><span class="k">RECIBE</span><p>puntos si avanza · −100 si se cae</p></div>
     <div class="fila dest"><span class="k">META</span><p>300 puntos</p></div>
   </div>
   <div class="b" data-paso="1">
-    <div class="fila"><span class="k">MÉTODO</span><p>aprendizaje por refuerzo: prueba y error, solo con puntos</p></div>
-    <div class="fila dest"><span class="k">SU CEREBRO</span><p>la POLÍTICA (π): en cada situación,<br>qué probabilidad le da a cada movimiento</p></div>
+    <div class="fila dest"><span class="k">SU CEREBRO</span><p>la POLÍTICA π<sub>θ</sub>(a|s): en cada situación,<br>qué probabilidad le da a cada movimiento</p></div>
+    <div class="fila"><span class="k">θ</span><p>los pesos de su red neuronal: lo que se ajusta al aprender</p></div>
     <div class="fila"><span class="k">PROBLEMA</span><p>las órdenes posibles son infinitas:<br>no puede probarlas todas una a una</p></div>
-    <div class="fila"><span class="k">SOLUCIÓN</span><p>ajustar la política poco a poco: que lo que sale bien<br>sea cada vez más probable</p></div>
+    <div class="fila"><span class="k">SOLUCIÓN</span><p>ajustar θ poco a poco para que lo que sale bien<br>sea cada vez más probable</p></div>
   </div>
-  <aside class="notas">Presenta: [por asignar] · 1 min
-Guion: «Bipi es el entorno BipedalWalker. En cada instante ve 24 números: su inclinación, velocidades, si las patas tocan el suelo y un láser que mide el terreno. Eso es el estado. Decide cuatro órdenes, una por motor, entre −1 y 1: la acción. Recibe puntos por avanzar y −100 si se cae. La meta son 300 puntos.»
-Clic: «Esto es aprendizaje por refuerzo: aprende por prueba y error, solo con los puntos. Lo que aprende es una política, su cerebro: para cada situación, qué probabilidad le da a cada movimiento. Como las órdenes son números continuos, hay infinitas: no puede probarlas todas como en una tabla. Por eso se ajusta la política directamente, para que lo que sale bien se vuelva más probable.» Eso son los métodos de gradiente de política.
-Si preguntan: Gymnasium da por resuelta la versión normal con 300 puntos en 1600 pasos.
+  <aside class="notas">Pantalla 2 · Presenta: [por asignar] · 1 min · Notebook: bloque 1
+«Bipi es el entorno BipedalWalker de Gymnasium. En cada instante ve 24 números: el estado. Decide cuatro órdenes, una por motor, entre −1 y 1: la acción. Gana puntos por avanzar y pierde 100 si se cae. La meta son 300 puntos.»
+Clic: «Lo que aprende es una política, su cerebro: una red neuronal con pesos θ que, para cada situación, da una probabilidad a cada movimiento. Como las órdenes son números continuos, hay infinitas posibles: no se pueden probar todas como en una tabla. Por eso se ajustan directamente los pesos para que lo que sale bien sea más probable. Eso son los métodos de gradiente de política, y PPO es uno de ellos.»
+Si preguntan: Gymnasium da por resuelto el entorno con 300 puntos (en 1600 pasos).
 Fuentes: «2. Introducción al Aprendizaje por Refuerzo», diap. 14 y 16; «3. Procesos de Decisión de Markov», diap. 21 y 25; «Métodos Aproximados Basados en Gradiente», diap. 153; documentación de Gymnasium (BipedalWalker-v3).</aside>
 </section>
 
-<!-- 3 · CUADERNO: DÍA 2 -->
-<section class="escena" data-tipo="diario" data-anim="archivo">
-  <p class="dia">Día 2</p>
-  <h2>¡He conocido a mis antepasados!</h2>
-  <div class="cuerpo">
-    <p>Iker me ha abierto el cobertizo. Ahí guardan a los que lo intentaron antes que yo:<i data-cue="v1" data-pausa="900"></i> el viejo R-1,<i data-cue="v2" data-pausa="900"></i> AC-2<i data-cue="v3" data-pausa="900"></i> y el enorme TR-3.</p>
-    <p>Cada uno arregló algo del anterior. Y al final…<i data-cue="v4" data-pausa="1200"></i> un hueco con mi nombre.</p>
-    <p><em>No pienso quedarme ahí dentro.</em></p>
-  </div>
-  <aside class="notas">Presenta: [por asignar] · 30 s
-Leer la página mientras se encienden los faroles del cobertizo. En la tableta siguiente se cuenta qué aportó cada prototipo: son los métodos que llevaron a PPO.</aside>
-</section>
-
-<!-- 4 · TABLETA: ANTEPASADOS -->
+<!-- 3 · TABLETA: ANTEPASADOS -->
 <section class="escena" data-tipo="terminal" data-titulo="LOS ANTEPASADOS DE BIPI">
   <div class="proto b" data-paso="0">
     <svg viewBox="0 0 200 300"><use href="#proto-r1"/></svg>
@@ -220,64 +206,75 @@ Leer la página mientras se encienden los faroles del cobertizo. En la tableta s
   </div>
   <div class="proto b" data-paso="2">
     <svg viewBox="0 0 200 300"><use href="#proto-tr3"/></svg>
-    <div><p>TR-3 · «TRPO»</p><p class="tenue">+ antes de cambiar, comprueba que no se aleja demasiado</p><p class="alerta">− esa comprobación pesa tanto que casi no avanza</p></div>
+    <div><p>TR-3 · «TRPO»</p><p class="tenue">+ prohíbe alejarse demasiado de la versión anterior</p><p class="alerta">− comprobarlo pesa tanto que casi no avanza</p></div>
   </div>
   <div class="proto actual b" data-paso="3">
     <svg viewBox="0 0 200 300"><use href="#proto-bipi"/></svg>
-    <div><p>BIPI · «PPO»</p><p>+ la seguridad de TR-3, pero ligera: actor-crítico con un freno sencillo</p></div>
+    <div><p>BIPI · «PPO»</p><p>+ la seguridad de TR-3, pero ligera: un actor-crítico con un tope sencillo</p></div>
   </div>
-  <aside class="notas">Presenta: [por asignar] · 1 min (un clic por prototipo)
-R-1, REINFORCE: el método más básico de gradiente de política. Aprende la política directamente, pero sus estimaciones tienen mucho ruido (varianza): aprende a trompicones.
-AC-2, actor-crítico: añade un crítico, una segunda red que predice cuántos puntos se suelen conseguir desde cada situación. Con eso aprende de forma mucho más estable. Problema: si una actualización cambia demasiado la política, se hunde.
-TR-3, TRPO (2015): limita cuánto puede cambiar la política en cada actualización (lo mide con la divergencia KL). Funciona, pero es complicado y caro de calcular.
-Bipi, PPO (2017): consigue un límite parecido con un truco muy sencillo, el recorte, que veremos. Es un límite aproximado, sin las garantías teóricas de TRPO, pero mucho más fácil de implementar.
-Fuentes: «Métodos Aproximados Basados en Gradiente», diap. 157 (REINFORCE), 162–165 (ventaja y actor-crítico), 167–169 (TRPO); «Aproximaciones Basadas en Gradiente», diap. 138–140; «Proximal Policy Optimization», §1.</aside>
+  <aside class="notas">Pantalla 3 · Presenta: [por asignar] · 1 min (un clic por prototipo)
+R-1, REINFORCE: el método más básico de gradiente de política. Mucho ruido (varianza): aprende a trompicones.
+AC-2, actor-crítico: un crítico predice cuántos puntos se suelen conseguir y se compara con eso. Más estable, pero si una actualización cambia demasiado la política, se hunde.
+TR-3, TRPO (2015): impone una restricción: la política nueva no puede alejarse de la anterior más de un límite (medido con la divergencia KL). Funciona, pero es complicado y caro de calcular.
+Bipi, PPO (2017): no prohíbe alejarse; quita el premio por alejarse más de un tope. Es un truco muy sencillo con un efecto parecido, aunque sin las garantías teóricas de TRPO.
+Fuentes: «Métodos Aproximados Basados en Gradiente», diap. 157, 162–165, 167–169; «Aproximaciones Basadas en Gradiente», diap. 138–140; «Proximal Policy Optimization», §1 y §2.2.</aside>
 </section>
 
-<!-- 5 · CUADERNO: DÍA 3 (PIEZA 1) -->
+<!-- 4 · CUADERNO: DÍA 2 (PIEZA 1) -->
 <section class="escena" data-tipo="diario" data-anim="repaso">
-  <p class="dia">Día 3</p>
+  <p class="dia">Día 2</p>
   <h2>¡No pienso tirar ni una caminata!</h2>
   <div class="cuerpo">
-    <p>Antes usaba cada caminata una sola vez y… ¡a la papelera!<i data-cue="tira" data-pausa="4000"></i> Así aprendía lentísimo.</p>
-    <p>Ahora grabo cada caminata<i data-cue="graba" data-pausa="3400"></i> y la repaso varias veces antes de volver a salir.<i data-cue="repasa" data-pausa="2000"></i></p>
+    <p>Antes usaba cada caminata una sola vez y… ¡a la papelera! Así aprendía lentísimo.</p>
+    <p>Ahora grabo cada caminata y la repaso varias veces antes de volver a salir.</p>
     <p><em>Pieza 1</em>: ¡conseguida!</p>
   </div>
-  <aside class="notas">Presenta: [por asignar] · 40 s
-Primero, Bipi camina y tira la experiencia a la papelera: un método normal aprende una vez de cada lote de experiencia y lo descarta. Después graba una caminata (REC) y la repasa tres veces (los hologramas). Con cada repaso cambia un poco: fijaos en el color de sus ojos. Es la primera pieza de PPO: aprender varias veces de cada lote.</aside>
+  <aside class="notas">Pantalla 4 · Presenta: [por asignar] · 30 s
+Mientras se ve la animación: «Primero Bipi camina y tira lo aprendido a la papelera: los métodos básicos aprenden una sola vez de cada lote de experiencia y lo descartan. Luego graba una caminata y la repasa tres veces, los hologramas. Con cada repaso cambia un poco: mirad el color de sus ojos. Es la primera pieza de PPO: aprender varias veces de cada lote.»</aside>
 </section>
 
-<!-- 6 · TABLETA: PIEZA 1 -->
+<!-- 5 · TABLETA: PIEZA 1 + FÓRMULA -->
 <section class="escena" data-tipo="terminal" data-titulo="PIEZA 1 · REPASAR CADA LOTE">
-  <div class="b" data-paso="0">
+  <div class="b" data-paso="0" data-hasta="0">
     <div class="fila"><span class="k">PROBLEMA</span><p>salir a caminar es lo más caro,<br>y usar cada lote una sola vez es lento</p></div>
-    <div class="fila dest"><span class="k">PIEZA 1</span><p>aprender varias veces de cada lote de caminatas<br>(cada repaso es una ÉPOCA)</p></div>
-    <figure class="hueco" style="height:320px; margin-top:30px" data-media="media/b2_epocas.png"><p>[ DATOS PENDIENTES · CURVAS B2 ]</p><p>Aprender 1 vez frente a 10 veces de cada lote</p></figure>
+    <div class="fila dest"><span class="k">PIEZA 1</span><p>repasar cada lote de caminatas varias veces<br>(cada repaso es una ÉPOCA)</p></div>
+    <div class="fila"><span class="k">PERO…</span><p>esas caminatas las grabó la versión anterior de Bipi:<br>hay que tener en cuenta cuánto ha cambiado desde entonces</p></div>
   </div>
   <div class="b" data-paso="1">
-    <div class="fila"><span class="k">PERO…</span><p class="alerta">cuantas más veces repasa el mismo lote,<br>más puede cambiar de una sola vez</p></div>
+    <div class="ecuacion"><span class="et">FÓRMULA</span><p class="f">L(θ) = Ê[ <b class="nuevo">r</b> · <b class="nuevo">Â</b> ]</p></div>
+    <div class="fila"><span class="k">r</span><p>r = π<sub>θ</sub>(a|s) / π<sub>θ viejo</sub>(a|s): cuánto ha cambiado la probabilidad<br>de ese movimiento desde que se grabó</p></div>
+    <svg width="1500" height="190" viewBox="0 0 1500 190" style="margin-top:4px">
+      <g transform="translate(250,140)"><path class="trazo" d="M-120 0 A120 120 0 0 1 120 0"/><path class="aguja-r" d="M0 0 L0 -100"/><circle r="9" class="punto"/><text x="0" y="42" text-anchor="middle" font-size="32">r = 1 · igual</text></g>
+      <g transform="translate(750,140)"><path class="trazo" d="M-120 0 A120 120 0 0 1 120 0"/><path class="aguja-r" d="M0 0 L64 -82"/><circle r="9" class="punto"/><text x="0" y="42" text-anchor="middle" font-size="32">r &gt; 1 · lo hace más</text></g>
+      <g transform="translate(1250,140)"><path class="trazo" d="M-120 0 A120 120 0 0 1 120 0"/><path class="aguja-r" d="M0 0 L-64 -82"/><circle r="9" class="punto"/><text x="0" y="42" text-anchor="middle" font-size="32">r &lt; 1 · lo hace menos</text></g>
+    </svg>
+    <div class="fila"><span class="k">Â</span><p>la VENTAJA: cuánto mejor o peor de lo normal salió<br>(la calcula el crítico: pieza 3)</p></div>
   </div>
-  <aside class="notas">Presenta: [por asignar] · 1 min
-Guion: «Salir a caminar, recoger experiencia, es lo más caro. Un método normal aprende una vez de cada lote de caminatas y lo tira. PPO lo aprovecha varias veces: cada pasada se llama época.» Señalar la curva B2 cuando esté (eje X en pasos del entorno; comprobar con nuestros datos antes de afirmar que 10 épocas aprenden antes).
-Clic: «Pero ojo: cuanto más repasa el mismo lote, más puede cambiar de golpe. Y eso es lo que le pasa a Bipi mañana.»
-En el paper: 10 épocas por lote en las tareas de robótica (MuJoCo).
-Fuentes: «Métodos Aproximados Basados en Gradiente», diap. 173; «Proximal Policy Optimization», §5 (Algoritmo 1) y Tabla 3.</aside>
+  <div class="b" data-paso="2">
+    <div class="fila dest"><span class="k">RIESGO</span><p class="alerta">si un movimiento salió bien, cada repaso lo empuja más: nada frena a r</p></div>
+  </div>
+  <aside class="notas">Pantalla 5 · Presenta: [por asignar] · 1,5 min · Notebook: bloque 3 (épocas)
+«Salir a caminar, recoger experiencia, es lo más caro. PPO aprovecha cada lote varias veces: cada pasada es una época. Pero esas caminatas las grabó la versión anterior de Bipi, así que al repasarlas hay que tener en cuenta cuánto ha cambiado.»
+Clic, la fórmula: «Aquí empieza la fórmula que Bipi intenta subir al aprender. Tiene dos ingredientes. r compara la probabilidad de un movimiento ahora con la que tenía cuando lo grabó: 1 si no ha cambiado, más de 1 si ahora lo hace más, menos de 1 si lo hace menos. Â es la ventaja: si el movimiento salió mejor o peor de lo normal; la veremos con el crítico. Multiplicarlas significa: haz más lo que salió mejor de lo normal y menos lo que salió peor.»
+Clic: «El problema: si un movimiento salió bien, cada repaso empuja a hacerlo más, y nada frena a r.»
+Matiz si preguntan: Ê es la media sobre el lote. Este objetivo es el «sustituto» (surrogate) de TRPO; usar r permite aprender con datos de la política anterior (muestreo por importancia). En el paper, 10 épocas por lote en robótica.
+Fuentes: «Métodos Aproximados Basados en Gradiente», diap. 168 y 173; «Proximal Policy Optimization», §2.2 (ec. 6) y §5.</aside>
 </section>
 
-<!-- 7 · CUADERNO: DÍA 4 -->
+<!-- 6 · CUADERNO: DÍA 3 -->
 <section class="escena" data-tipo="diario" data-anim="caida">
-  <p class="dia">Día 4</p>
-  <h2>¡Me pasé repasando! … ¡PUM!</h2>
+  <p class="dia">Día 3</p>
+  <h2>¡Paso gigante… y al suelo!</h2>
   <div class="cuerpo">
-    <p>Repasé tanto que me creí imparable.<i data-cue="rapido" data-pausa="300"></i> Cambié mi forma de andar de golpe…<i data-cue="cambio" data-pausa="600"></i></p>
-    <p><span class="grande">¡Error!</span><i data-cue="suelo" data-pausa="1700"></i> Al fondo del barranco.</p>
-    <p>Y como aprendo de lo que vivo, ahora solo vivo caídas.<i data-cue="bucle"></i></p>
+    <p>Repasé tanto que me creí imparable. Cambié mi forma de andar de golpe: ¡un paso gigante!</p>
+    <p>Se me enganchó el pie… y al suelo.</p>
+    <p>Y como aprendo de lo que vivo, ahora solo vivo caídas.</p>
   </div>
-  <aside class="notas">Presenta: [por asignar] · 30 s
-Bipi repasa demasiado, cambia su forma de andar de golpe y se cae por el barranco. Y desde ahí solo recoge caídas: −100, −100, −100. Es justo el problema que resuelve PPO. Lo siguiente es una votación.</aside>
+  <aside class="notas">Pantalla 6 · Presenta: [por asignar] · 30 s
+Mientras se ve: «Bipi repasa tanto que su forma de andar cambia de golpe: da un paso gigante, se le engancha el pie y se cae. Y desde ahí solo recoge caídas: −100, −100, −100.» Lo siguiente es una votación.</aside>
 </section>
 
-<!-- 8 · TABLETA: INCIDENCIA + VOTACIÓN 1 -->
+<!-- 7 · TABLETA: INCIDENCIA + VOTACIÓN 1 -->
 <section class="escena" data-tipo="terminal" data-titulo="INCIDENCIA · ¿QUÉ HA FALLADO?">
   <div class="b" data-paso="0" data-hasta="0">
     <div class="fila"><span class="k">QUÉ PASÓ</span><p>tras una sola actualización, su forma de andar<br>era completamente distinta</p></div>
@@ -289,169 +286,121 @@ Bipi repasa demasiado, cambia su forma de andar de golpe y se cae por el barranc
     <div class="ops col"><button data-op="A">A · Le faltaban caminatas: entrenó poco</button><button data-op="B">B · Cambió demasiado en una sola actualización</button><button data-op="C">C · Mala suerte: le tocó un terreno difícil</button></div>
     <p class="veredicto"></p>
     <div class="just" hidden>
-      <p>Repasó tanto el mismo lote que su política cambió muchísimo de golpe.</p>
+      <p>Repasó tanto el mismo lote que su política cambió muchísimo de golpe: r se disparó.</p>
       <p>Y como aprende de lo que vive, con una política peor solo vive caídas: se hunde (COLAPSO).</p>
     </div>
   </div>
-  <aside class="notas">Presenta: [por asignar] · 1,5 min
-Guion: «Bipi andaba bien. Tras una sola actualización, su forma de andar era completamente distinta, y desde entonces solo se cae.»
-Clic: VOTACIÓN A MANO ALZADA. Leerla, dejar votar y hacer clic en la opción más votada (o pulsar A/B/C). Respuesta: B. Cada actualización cambia la política; si en una cambia demasiado, puede empeorar mucho. Y como PPO aprende de la experiencia que genera su propia política (on-policy), con una política peor genera peores experiencias y le cuesta salir del agujero: la política colapsa.
-Fuentes: «Métodos Aproximados Basados en Gradiente», diap. 167 («el valor de α es muy sensible y actualizaciones muy grandes llevan al colapso»); «Proximal Policy Optimization», §2.1; «PPO Web Page».</aside>
+  <aside class="notas">Pantalla 7 · Presenta: [por asignar] · 1 min · Notebook: bloque 4 (sin recorte)
+«Bipi andaba bien. Tras una sola actualización, su forma de andar era otra, y desde entonces solo se cae.»
+Clic: VOTACIÓN A MANO ALZADA. Leerla, dejar votar y hacer clic en la opción más votada (o pulsar A/B/C). Respuesta: B. Si la fórmula premia sin límite, una actualización puede cambiar la política muchísimo. Y como PPO aprende de la experiencia que genera su propia política (on-policy), con una política peor genera peores experiencias y le cuesta salir: colapso.
+Fuentes: «Métodos Aproximados Basados en Gradiente», diap. 167; «Proximal Policy Optimization», §2.1 y §3.</aside>
 </section>
 
-<!-- 9 · TABLETA: EL CAMBIO r -->
-<section class="escena" data-tipo="terminal" data-titulo="¿CUÁNTO HA CAMBIADO? EL COCIENTE r">
-  <div class="b" data-paso="0">
-    <div class="fila"><span class="k">PREGUNTA</span><p>para cada movimiento del lote: ¿lo hace ahora más<br>o menos que cuando grabó la caminata?</p></div>
-    <p class="formula" style="margin-left:306px">r = probabilidad ahora / probabilidad al grabar</p>
-    <svg width="1500" height="230" viewBox="0 0 1500 230" style="margin-top:6px">
-      <g transform="translate(250,170)"><path class="trazo" d="M-140 0 A140 140 0 0 1 140 0"/><path class="aguja-r" d="M0 0 L0 -118"/><circle r="10" class="punto"/><text x="0" y="48" text-anchor="middle" font-size="36">r = 1 · igual</text></g>
-      <g transform="translate(750,170)"><path class="trazo" d="M-140 0 A140 140 0 0 1 140 0"/><path class="aguja-r" d="M0 0 L76 -96"/><circle r="10" class="punto"/><text x="0" y="48" text-anchor="middle" font-size="36">r &gt; 1 · lo hace más</text></g>
-      <g transform="translate(1250,170)"><path class="trazo" d="M-140 0 A140 140 0 0 1 140 0"/><path class="aguja-r" d="M0 0 L-76 -96"/><circle r="10" class="punto"/><text x="0" y="48" text-anchor="middle" font-size="36">r &lt; 1 · lo hace menos</text></g>
-    </svg>
-  </div>
-  <div class="b" data-paso="1">
-    <div class="fila"><span class="k">EJEMPLO</span><p>r = 1,4 → ahora lo hace un 40 % más que entonces</p></div>
-    <div class="fila dest"><span class="k">RIESGO</span><p>si algo salió bien, querrá hacerlo cada vez más:<br>sin freno, la aguja de r se dispara</p></div>
-  </div>
-  <aside class="notas">Presenta: [por asignar] · 1 min
-Guion: «Para frenar a Bipi primero hay que medir cuánto ha cambiado. Las caminatas del lote las grabó su versión anterior, y en cada repaso cambia. Así que, para cada movimiento grabado, PPO compara la probabilidad de hacerlo ahora con la que tenía al grabarlo. Ese cociente es r. Si vale 1, no ha cambiado; si es mayor que 1, ahora lo hace más; si es menor, menos.»
-Clic: «Si vale 1,4, lo hace un 40 % más. El riesgo: si un movimiento salió bien, el aprendizaje empuja a hacerlo cada vez más, y nada frena a r. ¿Cómo paramos esa aguja?»
-Notación: r = π_nueva(a|s) / π_antigua(a|s); el objetivo sin límite es r·Â (Â es la ventaja, que veremos con el crítico: cuánto mejor o peor de lo normal salió el movimiento).
-Fuentes: «Métodos Aproximados Basados en Gradiente», diap. 168 y 173; «Proximal Policy Optimization», §3 (ec. 6).</aside>
-</section>
-
-<!-- 10 · CUADERNO: DÍA 5 (PIEZA 2) -->
-<section class="escena" data-tipo="diario" data-anim="cuerda">
-  <p class="dia">Día 5</p>
-  <h2>¡Me han atado a una estaca!</h2>
+<!-- 8 · CUADERNO: DÍA 4 (PIEZA 2) -->
+<section class="escena" data-tipo="diario" data-anim="recorte">
+  <p class="dia">Día 4</p>
+  <h2>¡Se acabaron las monedas!</h2>
   <div class="cuerpo">
-    <p>Nora ha clavado una estaca<i data-cue="estaca" data-pausa="1400"></i> y me ha atado con una cuerda: marca cuánto puedo cambiar de una vez.</p>
-    <p>Mientras tengo cuerda, cada mejora me sube la nota.<i data-cue="sube" data-pausa="2400"></i> Si tiro de más, la nota ya no sube:<i data-cue="tensa" data-pausa="1800"></i> no gano nada pasándome.<i data-cue="atras"></i></p>
+    <p>Hoy hay monedas en el camino: cada una es premio por cambiar en la buena dirección.</p>
+    <p>Pero solo llegan hasta la línea del tope. Puedo pasarla… pero ahí ya no gano nada.</p>
+    <p>Entonces, ¿para qué pasarme?</p>
   </div>
-  <aside class="notas">Presenta: [por asignar] · 30 s
-La cuerda representa cuánto puede cambiar Bipi en una actualización. El tablón «NOTA» es lo que intenta subir al aprender (no son los puntos del camino). Mientras le queda cuerda, la nota sube; al tensarla, ya no sube. Como pasarse no da nada, al aprender no tiene ningún motivo para alejarse más.</aside>
+  <aside class="notas">Pantalla 8 · Presenta: [por asignar] · 40 s
+Mientras se ve: «Lo que Bipi recorre aquí no son metros: es cuánto cambia su forma de andar, el r de antes. La línea de salida es r = 1, sin cambios. Las monedas son la nota que gana al cambiar en la buena dirección, y solo hay hasta el tope, r = 1,2. Bipi puede pasar la línea, nadie se lo prohíbe, pero allí la nota ya no sube. Así que no tiene ningún motivo para pasarse.»
+Diferencia con TRPO: TRPO es como atarle una cuerda (prohíbe alejarse); PPO no prohíbe nada, solo quita el premio por alejarse más.</aside>
 </section>
 
-<!-- 11 · TABLETA: PIEZA 2 (EL RECORTE) -->
-<section class="escena" data-tipo="terminal" data-titulo="PIEZA 2 · LA CUERDA (EL RECORTE)">
+<!-- 9 · TABLETA: PIEZA 2 (EL RECORTE) -->
+<section class="escena" data-tipo="terminal" data-titulo="PIEZA 2 · EL RECORTE">
+  <div class="b" data-paso="0">
+    <div class="ecuacion peq"><span class="et">ANTES</span><p class="f viejo">L = Ê[ r · Â ]</p></div>
+    <div class="ecuacion"><span class="et">AHORA</span><p class="f">L<sup>CLIP</sup> = Ê[ mín( r · Â , <b class="nuevo">recorte(r, 1−ε, 1+ε)</b> · Â ) ]</p></div>
+  </div>
   <div class="b" data-paso="0" data-hasta="0">
-    <div class="fila dest"><span class="k">PIEZA 2</span><p>r solo cuenta dentro de un margen: entre 0,8 y 1,2<br>(ε = 0,2: un 20 % arriba o abajo)</p></div>
-    <div class="fila"><span class="k">FUERA</span><p>mejorar más ya no sube la nota de aprendizaje</p></div>
+    <div class="fila dest"><span class="k">RECORTE</span><p>con ε = 0,2, r solo puntúa entre 0,8 y 1,2: no limita<br>cuánto cambia Bipi, sino el PREMIO por cambiar más</p></div>
   </div>
   <div class="b" data-paso="0">
-    <div style="display:flex; gap:70px; margin-top:22px">
-      <svg width="700" height="270" viewBox="0 0 700 270">
-        <text x="0" y="28" font-size="32">MOVIMIENTO MEJOR DE LO NORMAL</text>
-        <rect class="zona" x="420" y="50" width="270" height="170"/>
-        <path class="eje" d="M20 220 H690 M20 220 V50"/>
-        <path class="trazo" d="M20 220 L420 90 L690 90"/>
-        <circle cx="353" cy="112" r="10" class="punto"/>
-        <text x="28" y="72" font-size="28">NOTA</text>
-        <text x="200" y="98" font-size="28">EMPUJA →</text>
-        <text x="320" y="256" font-size="28">1</text><text x="404" y="256" font-size="28" class="amb">1,2</text><text x="540" y="256" font-size="28">CAMBIO r →</text>
-        <text x="436" y="150" font-size="30" class="amb">YA NO SUMA</text>
+    <div class="graficas">
+      <svg width="740" height="320" viewBox="0 0 740 320">
+        <text x="0" y="26" font-size="30" class="amb">Â &gt; 0 · SALIÓ MEJOR DE LO NORMAL</text>
+        <rect class="zona" x="430" y="50" width="280" height="210"/>
+        <text x="570" y="86" text-anchor="middle" font-size="28" class="amb">YA NO SUMA</text>
+        <path class="eje" d="M70 260 H720 M70 260 V44"/>
+        <path class="trazo" d="M70 260 L430 104 L710 104"/>
+        <circle cx="370" cy="130" r="10" class="punto"/>
+        <text x="300" y="196" font-size="28">empuja →</text>
+        <text x="370" y="296" text-anchor="middle" font-size="28">1</text>
+        <text x="430" y="296" text-anchor="middle" font-size="28" class="amb">1,2</text>
+        <text x="720" y="296" text-anchor="end" font-size="28">r →</text>
+        <text x="44" y="160" text-anchor="middle" font-size="28" transform="rotate(-90 44 160)">nota</text>
       </svg>
-      <svg width="700" height="270" viewBox="0 0 700 270">
-        <text x="0" y="28" font-size="32">MOVIMIENTO PEOR DE LO NORMAL</text>
-        <rect class="zona" x="20" y="50" width="200" height="170"/>
-        <path class="eje" d="M20 220 H690 M20 220 V50"/>
-        <path class="trazo" d="M20 110 L220 110 L690 200"/>
-        <circle cx="324" cy="130" r="10" class="punto"/>
-        <text x="28" y="72" font-size="28">NOTA</text>
-        <text x="330" y="114" font-size="28">← EMPUJA</text>
-        <text x="200" y="256" font-size="28" class="amb">0,8</text><text x="316" y="256" font-size="28">1</text><text x="540" y="256" font-size="28">CAMBIO r →</text>
-        <text x="34" y="200" font-size="30" class="amb">YA NO SUMA</text>
+      <svg width="740" height="320" viewBox="0 0 740 320">
+        <text x="0" y="26" font-size="30" class="amb">Â &lt; 0 · SALIÓ PEOR DE LO NORMAL</text>
+        <rect class="zona" x="70" y="50" width="240" height="210"/>
+        <text x="190" y="86" text-anchor="middle" font-size="28" class="amb">YA NO SUMA</text>
+        <path class="eje" d="M70 260 H720 M70 260 V44"/>
+        <path class="trazo" d="M70 128 L310 128 L710 238"/>
+        <circle cx="370" cy="145" r="10" class="punto"/>
+        <text x="330" y="210" font-size="28">← empuja</text>
+        <text x="310" y="296" text-anchor="middle" font-size="28" class="amb">0,8</text>
+        <text x="370" y="296" text-anchor="middle" font-size="28">1</text>
+        <text x="720" y="296" text-anchor="end" font-size="28">r →</text>
+        <text x="44" y="160" text-anchor="middle" font-size="28" transform="rotate(-90 44 160)">nota</text>
       </svg>
     </div>
   </div>
   <div class="b" data-paso="1">
-    <div class="fila dest"><span class="k">EL TRUCO</span><p>PPO se queda con la nota MÁS BAJA de las dos:<br>la de con cuerda y la de sin cuerda (el mínimo)</p></div>
-    <div class="fila"><span class="k">RESULTADO</span><p>lo bueno se frena en la cuerda;<br>un error se corrige siempre, entero</p></div>
+    <div class="fila dest"><span class="k">EL MÍNIMO</span><p>PPO calcula la nota con y sin recorte y se queda con la MÁS BAJA</p></div>
+    <div class="fila"><span class="k">RESULTADO</span><p>lo bueno deja de premiarse pasado el tope;<br>un error que se ha disparado se corrige entero</p></div>
   </div>
-  <aside class="notas">Presenta: [por asignar] · 2 min (pieza central)
-Guion: «Segunda pieza, la clave de PPO. El cambio r solo cuenta dentro de un margen, normalmente entre 0,8 y 1,2: un 20 % arriba o abajo (ε = 0,2). Al aprender, Bipi intenta subir una nota: r multiplicado por la ventaja, que dice si el movimiento salió mejor o peor de lo normal. Fuera del margen, la nota se recorta: mejorar más ya no la sube.»
-Gráficas (Figura 1 del paper). Cómo leerlas: el punto es el punto de partida (r = 1, Bipi aún no ha cambiado ese movimiento). El aprendizaje empuja hacia donde la nota sube. Si el movimiento fue mejor de lo normal, la nota sube al hacerlo más probable, pero a partir de 1,2 es plana: ya no hay nada que ganar y el aprendizaje deja de empujar (el gradiente es cero). Si fue peor de lo normal, la nota sube hacia la izquierda (hacerlo menos probable) y a partir de 0,8 se queda plana. Hacia la derecha la línea baja y nunca se aplana: hacer más un movimiento malo siempre empeora la nota.
-Clic: «El truco es que PPO calcula la nota con cuerda y sin cuerda y se queda con la más baja: el mínimo. Así, lo bueno se frena en la cuerda, pero si un movimiento malo se ha disparado (por ejemplo, r = 1,4), se corrige entero: es un freno automático. Por eso se dice que el objetivo es pesimista (una cota inferior).»
-Ejemplo numérico si preguntan (ventaja −10): r = 1 → −10; r = 0,8 → −8; r = 0,5 → −8 (recortado); r = 1,4 → −14 (sin recortar, se corrige).
-Notación: L = media[ mín( r·Â , recorte(r, 1−ε, 1+ε)·Â ) ].
-Fuentes: «Métodos Aproximados Basados en Gradiente», diap. 172; «Proximal Policy Optimization», §3 (ec. 7, figuras 1 y 2); «Notebook métodos de aproximación de políticas (solución)»; «PPO Web Page» (ε suele ser 0,1 o 0,2).</aside>
+  <aside class="notas">Pantalla 9 · Presenta: [por asignar] · 2 min (pieza central) · Notebook: bloques 4 y 5
+«Segunda pieza, la clave de PPO. La fórmula cambia así: r · Â se compara con una versión recortada, donde r no puede valer menos de 1−ε ni más de 1+ε. Con ε = 0,2, entre 0,8 y 1,2. Ojo: no impide que Bipi cambie más; lo que hace es que cambiar más ya no dé más nota. Esa es la diferencia con TRPO, que sí lo prohíbe.»
+Gráficas (figura 1 del paper). El punto es el inicio, r = 1. Izquierda, movimiento mejor de lo normal: la nota sube al hacerlo más probable hasta 1,2; a partir de ahí es plana, ya no hay nada que ganar y el aprendizaje deja de empujar (gradiente cero). Derecha, movimiento peor de lo normal: la nota sube al hacerlo menos probable hasta 0,8 y luego es plana; hacia la derecha la línea baja y nunca se aplana.
+Clic: «El truco es el mínimo: PPO se queda con la nota más baja de las dos, la recortada y la sin recortar. Por eso el premio por lo bueno tiene tope, pero si un movimiento malo se ha disparado, por ejemplo r = 1,4, la penalización no se recorta y se corrige entera. Es una estimación pesimista.»
+Ejemplo numérico si preguntan (ventaja −10): r = 1 → −10; r = 0,8 → −8; r = 0,5 → −8 (recortado); r = 1,4 → −14 (no se recorta).
+Fuentes: «Métodos Aproximados Basados en Gradiente», diap. 172; «Proximal Policy Optimization», §3 (ec. 7, figuras 1 y 2); «PPO Web Page».</aside>
 </section>
 
-<!-- 12 · TABLETA: LA DUDA DE α -->
+<!-- 10 · TABLETA: LA DUDA DE α -->
 <section class="escena" data-tipo="terminal" data-titulo="¿Y SI BAJAMOS α?">
   <div class="b" data-paso="0">
     <p class="medio">¿No bastaría con aprender más despacio?</p>
-    <p class="tenue">Es decir, bajar α, la tasa de aprendizaje: lo grande que es cada paso al aprender.</p>
+    <p class="tenue">Es decir, bajar α, la tasa de aprendizaje: lo grande que es cada paso al ajustar θ.</p>
   </div>
   <div class="b" data-paso="1">
     <p class="medio alerta">NO DEL TODO.</p>
-    <div class="fila"><span class="k">BAJAR α</span><p>frena todos los cambios por igual, también los buenos:<br>aprende mucho más lento. Y un paso pequeño puede<br>seguir cambiando mucho su forma de andar.</p></div>
-    <div class="fila dest"><span class="k">LA CUERDA</span><p>solo frena lo que ya se ha pasado del margen.<br>No sustituye a α: se usan juntos.</p></div>
-    <figure class="hueco" style="height:180px; margin-top:20px" data-media="media/b5_alfa.png"><p>[ DATOS PENDIENTES · CURVAS B5 ]</p><p>Sin cuerda pero con α diez veces menor, frente a PPO</p></figure>
+    <div class="fila"><span class="k">BAJAR α</span><p>frena todos los cambios por igual, también los buenos:<br>aprende más lento. Y un paso pequeño en θ puede<br>seguir cambiando mucho su forma de andar.</p></div>
+    <div class="fila dest"><span class="k">EL RECORTE</span><p>solo quita el premio a lo que ya ha pasado el tope.<br>No sustituye a α: se usan juntos.</p></div>
+    <figure class="hueco" style="height:180px; margin-top:20px" data-media="media/b5_alfa.png"><p>[ DATOS PENDIENTES · CURVAS B5 ]</p><p>Sin recorte pero con α diez veces menor, frente a PPO</p><p class="nb">NOTEBOOK · BLOQUE 6</p></figure>
   </div>
-  <aside class="notas">Presenta: [por asignar] · 1,5 min (sin votación)
-Es la duda más habitual al ver PPO: ¿por qué no basta con un paso de aprendizaje más pequeño?
-Clic: «No del todo. α decide cuánto se mueven los pesos de la red en cada paso, y lo hace igual para todo: también frena los cambios buenos, así que Bipi aprende más despacio. Además, un mismo paso pequeño en los pesos puede cambiar mucho o casi nada el comportamiento, según la zona; por eso TRPO y PPO miden el cambio en el comportamiento (r) y no en los pesos. La cuerda solo frena lo que ya se ha pasado del margen. Y no sustituye a α: se usan las dos cosas.»
-Matices si preguntan: el paper entrena con Adam y α = 3·10⁻⁴. El recorte no es un muro: las demás experiencias comparten la red y pueden arrastrar un movimiento más allá de la cuerda; por eso se vigila la divergencia KL. En el paper, ajustar α según la KL queda por debajo de PPO en casi todos los entornos (§6.2).
-Curva B5: describir solo lo que muestren nuestros datos.
-Fuentes: «Métodos Aproximados Basados en Gradiente», diap. 167; «Proximal Policy Optimization», §2.1, §3, §6.2 y Tabla 3; «PPO Web Page».</aside>
+  <aside class="notas">Pantalla 10 · Presenta: [por asignar] · 1 min (sin votación) · Notebook: bloque 6
+Es la duda más habitual al ver PPO.
+Clic: «No del todo. α decide cuánto se mueven los pesos en cada paso, y lo hace igual para todo: también frena los cambios buenos. Además, un paso pequeño en los pesos puede cambiar mucho o casi nada el comportamiento, según la zona; por eso PPO mide el cambio en el comportamiento, con r, y no en los pesos. Y no sustituye a α: se usan las dos cosas.»
+Curva B5: describir solo lo que muestren nuestros datos. El paper usa Adam con α = 3·10⁻⁴.
+Fuentes: «Métodos Aproximados Basados en Gradiente», diap. 167; «Proximal Policy Optimization», §2.1, §3, §6.2 y Tabla 3.</aside>
 </section>
 
-<!-- 13 · TABLETA: RESULTADOS -->
-<section class="escena" data-tipo="terminal" data-titulo="RESULTADOS · ¿DÓNDE ATAR LA CUERDA?">
-  <div class="b" data-paso="0" data-hasta="0">
-    <figure class="hueco" style="height:520px; margin-top:16px" data-media="media/b1_comparacion.png"><p>[ DATOS PENDIENTES · CURVAS B1 ]</p><p>Nuestro Bipi con cuerda (ε = 0,2) y sin cuerda</p></figure>
-  </div>
-  <div class="b" data-paso="1">
-    <div style="display:flex; gap:60px; align-items:flex-start; margin-top:10px">
-      <svg width="820" height="440" viewBox="0 0 820 440">
-        <text x="0" y="30" font-size="30">ESTUDIO ORIGINAL · PUNTUACIÓN MEDIA</text>
-        <path class="eje" d="M40 300 H800"/>
-        <rect class="barra mala" x="70" y="300" width="130" height="78"/>
-        <rect class="barra" x="250" y="148" width="130" height="152"/>
-        <rect class="barra mejor" x="430" y="136" width="130" height="164"/>
-        <rect class="barra" x="610" y="160" width="130" height="140"/>
-        <text x="135" y="410" text-anchor="middle" font-size="30" class="amb">−0,39</text>
-        <text x="315" y="136" text-anchor="middle" font-size="30">0,76</text>
-        <text x="495" y="124" text-anchor="middle" font-size="30" class="amb">0,82</text>
-        <text x="675" y="148" text-anchor="middle" font-size="30">0,70</text>
-        <text x="135" y="282" text-anchor="middle" font-size="26">sin cuerda</text>
-        <text x="315" y="340" text-anchor="middle" font-size="28">ε = 0,1</text>
-        <text x="495" y="340" text-anchor="middle" font-size="28">ε = 0,2</text>
-        <text x="675" y="340" text-anchor="middle" font-size="28">ε = 0,3</text>
-      </svg>
-      <figure class="hueco" style="width:640px; height:400px" data-media="media/b3_epsilon.png"><p>[ DATOS PENDIENTES · CURVAS B3 ]</p><p>Nuestro Bipi con ε = 0,1 · 0,2 · 0,3</p></figure>
-    </div>
-    <p class="nota-pie">En el estudio original, 0,2 fue la mejor opción, por poco. Sin cuerda, la media cayó por debajo de cero.</p>
-  </div>
-  <aside class="notas">Presenta: [por asignar] · 1 min
-B1: describir SOLO lo que muestren nuestras curvas (con recorte ε = 0,2 frente a sin recorte, ε = 10, con 10 épocas). No afirmar que sin recorte se desploma si no ocurre.
-Clic: barras de la Tabla 1 del paper (7 tareas de robótica simulada × 3 semillas, puntuación normalizada): sin recorte −0,39; ε = 0,1 → 0,76; ε = 0,2 → 0,82; ε = 0,3 → 0,70. Las diferencias entre 0,1, 0,2 y 0,3 son pequeñas: no dar una explicación causal (no decir que con 0,1 «va tímido» o que con 0,3 «oscila» salvo que lo muestren nuestras curvas B3). La media sin recorte sale negativa sobre todo por un entorno (HalfCheetah).
-Para la memoria: semilla [__], pasos [__], α [__], épocas 10, versión de Stable-Baselines3 [__].
-Fuentes: experimentos propios; «Proximal Policy Optimization», §6.1 y Tabla 1.</aside>
-</section>
-
-<!-- 14 · CUADERNO: DÍA 6 (PIEZA 3) -->
+<!-- 11 · CUADERNO: DÍA 5 (PIEZA 3) -->
 <section class="escena" data-tipo="diario" data-anim="critico">
-  <p class="dia">Día 6</p>
+  <p class="dia">Día 5</p>
   <h2>¿Zancadón de campeón?</h2>
   <div class="cuerpo">
     <p>Aún me tambaleo. Y me dan puntos igual por un paso torpe que por uno bueno: ¿cómo sé cuál fue mejor?</p>
-    <p>Ahora me acompaña un crítico: una vocecita que me dice cuántos puntos suelo sacar en cada tramo.<i data-cue="espera" data-pausa="2300"></i></p>
-    <p>Probé un zancadón…<i data-cue="zancada" data-pausa="1100"></i> ¡+18!<i data-cue="puntos" data-pausa="1800"></i> Ocho más de lo normal.</p>
+    <p>Ahora me acompaña un crítico: una vocecita que me dice cuántos puntos suelo sacar en cada tramo.</p>
+    <p>Probé un zancadón… ¡+18! Ocho más de lo normal.</p>
   </div>
-  <aside class="notas">Presenta: [por asignar] · 40 s
-Bipi aún se tambalea. Los puntos por sí solos no dicen si un paso fue bueno: pueden venir de la suerte o del tramo. El crítico es la «vocecita»: predice cuántos puntos suele sacar en ese tramo (la marca verde, +10). Bipi prueba un zancadón y saca +18: ocho más de lo normal. Eso es la ventaja: +8. Es la tercera pieza.</aside>
+  <aside class="notas">Pantalla 11 · Presenta: [por asignar] · 30 s
+Mientras se ve: «Bipi aún se tambalea, y los puntos por sí solos no dicen si un paso fue bueno: pueden venir de la suerte o del tramo. El crítico es su vocecita: predice cuántos puntos suele sacar en ese tramo, +10, la marca de arriba. Bipi prueba un zancadón y saca +18: ocho más de lo normal. Esa diferencia es la ventaja, la Â de la fórmula.»</aside>
 </section>
 
-<!-- 15 · TABLETA: PIEZA 3 + VOTACIÓN 2 -->
+<!-- 12 · TABLETA: PIEZA 3 + VOTACIÓN 2 -->
 <section class="escena" data-tipo="terminal" data-titulo="PIEZA 3 · EL CRÍTICO Y LA VENTAJA">
   <div class="b" data-paso="0" data-hasta="0">
-    <div class="fila"><span class="k">ACTOR</span><p>decide qué hacer (la política)</p></div>
-    <div class="fila"><span class="k">CRÍTICO</span><p>predice cuántos puntos suele sacar<br>desde cada situación</p></div>
-    <div class="fila dest"><span class="k">VENTAJA</span><p>puntos obtenidos − puntos esperados</p></div>
-    <div class="fila"><span class="k">EJEMPLO</span><p>+18 − (+10) = +8 → hacerlo más a menudo</p></div>
+    <div class="fila"><span class="k">CRÍTICO</span><p>una segunda red, V(s): predice cuántos puntos<br>suele sacar desde cada situación</p></div>
+    <div class="fila dest"><span class="k">VENTAJA</span><p>Â = lo obtenido − lo esperado: +18 − 10 = +8</p></div>
+    <div class="ecuacion peq"><span class="et">ANTES</span><p class="f viejo">L<sup>CLIP</sup> = Ê[ mín( r·Â , recorte(r, 1−ε, 1+ε)·Â ) ]</p></div>
+    <div class="ecuacion"><span class="et">AHORA</span><p class="f">L = L<sup>CLIP</sup> <b class="nuevo">− c<sub>1</sub> · (V(s) − puntos reales)²</b></p></div>
+    <div class="fila"><span class="k">NUEVO</span><p>se resta el error del crítico: así aprende a predecir bien</p></div>
   </div>
   <div class="b consulta" data-paso="1" data-correcta="B">
     <p class="etq">VOTACIÓN A MANO ALZADA</p>
@@ -459,151 +408,165 @@ Bipi aún se tambalea. Los puntos por sí solos no dicen si un paso fue bueno: p
     <div class="ops"><button data-op="A">A · Hacerlo menos: perdió puntos</button><button data-op="B">B · Hacerlo más a menudo</button></div>
     <p class="veredicto"></p>
     <div class="just" hidden>
-      <p>Esperaba perder 50 y perdió 20: le fue mejor de lo normal (ventaja +30).</p>
+      <p>Esperaba perder 50 y perdió 20: le fue mejor de lo normal (Â = −20 − (−50) = +30).</p>
       <p>PPO refuerza lo que sale mejor de lo esperado, aunque haya perdido puntos.</p>
     </div>
   </div>
-  <aside class="notas">Presenta: [por asignar] · 1,5 min
-Guion: «Tercera pieza. PPO es un actor-crítico: el actor es la política, decide qué hacer; el crítico predice cuántos puntos se suelen sacar desde cada situación. La ventaja es la diferencia entre lo que pasó y lo que se esperaba: +18 menos 10, +8. Si es positiva, ese movimiento se vuelve más probable; si es negativa, menos. Sin crítico, Bipi no distinguiría un buen paso de un golpe de suerte.»
-Clic: VOTACIÓN A MANO ALZADA. Leerla, dejar votar y hacer clic en la opción más votada (o pulsar A/B). Respuesta: B. Es la trampa típica: el movimiento le hizo perder puntos, pero menos de lo que suele perder en ese tramo, así que su ventaja es positiva (−20 − (−50) = +30) y PPO lo hará más a menudo. Lo que cuenta no es el signo de los puntos, sino la comparación con lo esperado.
-Si preguntan por la notación: ventaja Â = Q(s, a) − V(s). PPO la estima con GAE, que mezcla varios pasos para que tenga menos ruido (λ = 0,95 en el paper).
-Fuentes: «Métodos Aproximados Basados en Gradiente», diap. 162, 165 y 173; «Proximal Policy Optimization», §5 (ec. 10–12).</aside>
+  <aside class="notas">Pantalla 12 · Presenta: [por asignar] · 1,5 min · Notebook: bloque 2 (métricas del crítico)
+«Tercera pieza. PPO es un actor-crítico: el actor es la política; el crítico es otra red que predice cuántos puntos se suelen sacar desde cada situación. La ventaja es lo que pasó menos lo que se esperaba: +18 menos 10, +8. Así se separa un buen movimiento de un golpe de suerte.»
+La fórmula: «Se añade un término: el error del crítico al cuadrado, con signo menos, porque queremos que sea pequeño. c₁ solo dice cuánto pesa (en el paper, 1 cuando actor y crítico comparten red; en robótica no la comparten y el crítico se entrena aparte).»
+Clic: VOTACIÓN A MANO ALZADA. Respuesta: B. El movimiento perdió puntos, pero menos de lo que suele perder en ese tramo: ventaja +30. Lo que cuenta no es el signo de los puntos, sino la comparación con lo esperado.
+Si preguntan: Â = Q(s, a) − V(s); PPO la estima con GAE (λ = 0,95 en el paper), que mezcla varios pasos para que tenga menos ruido.
+Fuentes: «Métodos Aproximados Basados en Gradiente», diap. 162, 165 y 173; «Proximal Policy Optimization», §5 (ec. 9–12).</aside>
 </section>
 
-<!-- 16 · CUADERNO: DÍA 7 (PIEZA 4) -->
+<!-- 13 · CUADERNO: DÍA 6 (PIEZA 4) -->
 <section class="escena" data-tipo="diario" data-anim="entropia">
-  <p class="dia">Día 7</p>
+  <p class="dia">Día 6</p>
   <h2>¡Me he vuelto una cucaracha!</h2>
   <div class="cuerpo">
-    <p>He encontrado un truco: si me arrastro, nunca me caigo.<i data-cue="arrastra" data-pausa="2600"></i> +0,1… +0,1… Seguro, pero no llego a ninguna parte.</p>
-    <p>Hoy me dan un premio extra por probar cosas nuevas.<i data-cue="bonus" data-pausa="1300"></i> ¡Arriba!<i data-cue="levanta"></i></p>
+    <p>He encontrado un truco: si me arrastro, nunca me caigo. +0,1… +0,1… Seguro, pero no llego a ninguna parte.</p>
+    <p>Hoy me dan un premio extra por probar cosas nuevas. ¡Arriba!</p>
   </div>
-  <aside class="notas">Presenta: [por asignar] · 30 s
-Bipi descubre que arrastrándose nunca recibe el −100: gana muy poquito, pero seguro. Se ha quedado con lo cómodo y ya no prueba nada nuevo. Le dan un premio extra por probar cosas nuevas y se levanta. Es la cuarta pieza.</aside>
+  <aside class="notas">Pantalla 13 · Presenta: [por asignar] · 30 s
+Mientras se ve: «Bipi descubre que arrastrándose nunca se lleva el −100: gana muy poquito, pero seguro. Se ha quedado con lo cómodo y ya no prueba nada nuevo. Le dan un premio extra por probar cosas nuevas y se levanta. Es la cuarta pieza.»</aside>
 </section>
 
-<!-- 17 · TABLETA: PIEZA 4 -->
+<!-- 14 · TABLETA: PIEZA 4 -->
 <section class="escena" data-tipo="terminal" data-titulo="PIEZA 4 · PREMIO POR EXPLORAR">
   <div class="b" data-paso="0">
     <div class="fila"><span class="k">PROBLEMA</span><p>encuentra algo seguro (arrastrarse, sin −100)<br>y deja de probar alternativas</p></div>
-    <div class="fila dest"><span class="k">PIEZA 4</span><p>un bonus por no estar demasiado seguro<br>de lo que va a hacer (la ENTROPÍA)</p></div>
-    <div class="fila"><span class="k">EFECTO</span><p>sigue probando movimientos nuevos<br>y puede salir del atasco</p></div>
-    <div class="fila"><span class="k">OPCIONAL</span><p class="tenue">en el estudio original no se usó en tareas de robótica<br>como esta; sí en los videojuegos de Atari</p></div>
+    <div class="fila dest"><span class="k">PIEZA 4</span><p>un bonus por no estar demasiado seguro<br>de lo que va a hacer: la ENTROPÍA S</p></div>
+    <div class="ecuacion peq"><span class="et">ANTES</span><p class="f viejo">L = L<sup>CLIP</sup> − c<sub>1</sub> · L<sup>VF</sup></p></div>
+    <div class="ecuacion"><span class="et">AHORA</span><p class="f">L = L<sup>CLIP</sup> − c<sub>1</sub> · L<sup>VF</sup> <b class="nuevo">+ c<sub>2</sub> · S[π<sub>θ</sub>]</b></p></div>
+    <div class="fila"><span class="k">OPCIONAL</span><p class="tenue">en el estudio original, c<sub>2</sub> = 0 en robótica (sí se usó en Atari)</p></div>
   </div>
-  <aside class="notas">Presenta: [por asignar] · 1 min
-Guion: «Cuarta pieza. Si Bipi encuentra algo que no sale mal, como arrastrarse, puede quedarse ahí y dejar de probar. La entropía mide lo repartidas que están las probabilidades de la política: si es alta, todavía duda y prueba cosas distintas. Sumar un pequeño bonus por entropía premia no estar demasiado seguro, así sigue explorando.»
-Matiz: es una pieza opcional. En el paper, en las tareas de robótica (MuJoCo) el coeficiente de entropía es 0; en Atari usan 0,01. En Stable-Baselines3 también viene a 0 por defecto. El ejemplo de arrastrarse es ilustrativo: describir solo lo que veamos en nuestros entrenamientos.
-Fuentes: «Proximal Policy Optimization», §5 (ec. 9), Tablas 3 y 5; documentación de Stable-Baselines3 (PPO, ent_coef).</aside>
+  <aside class="notas">Pantalla 14 · Presenta: [por asignar] · 1 min · Notebook: bloque 7 (opcional)
+«Cuarta pieza. Si Bipi encuentra algo que no sale mal, como arrastrarse, puede quedarse ahí. La entropía mide lo repartidas que están las probabilidades de la política: alta significa que todavía duda y prueba cosas distintas. La fórmula suma un pequeño bonus de entropía, c₂ · S, que premia no estar demasiado seguro: así sigue explorando.»
+L^VF es el error del crítico de la pantalla anterior.
+Matiz: es opcional. En el paper, en las tareas de robótica (MuJoCo) no se usa; en Atari, c₂ = 0,01. En Stable-Baselines3, ent_coef vale 0 por defecto. El ejemplo de arrastrarse es ilustrativo.
+Fuentes: «Proximal Policy Optimization», §5 (ec. 9), §6.1, Tablas 3 y 5; documentación de Stable-Baselines3 (ent_coef).</aside>
 </section>
 
-<!-- 18 · TABLETA: EL CICLO -->
-<section class="escena" data-tipo="terminal" data-titulo="EL CICLO COMPLETO">
+<!-- 15 · TABLETA: EL CICLO -->
+<section class="escena" data-tipo="terminal" data-titulo="TODO JUNTO: EL CICLO DE PPO">
   <div class="b" data-paso="0">
-    <svg width="1600" height="360" viewBox="0 0 1600 360" style="margin-top:16px">
+    <svg width="1600" height="350" viewBox="0 0 1600 350" style="margin-top:10px">
       <rect class="trazo caja" x="10" y="30" width="360" height="150" rx="20"/><text x="36" y="84" font-size="40" class="tit">1. CAMINAR</text><text x="36" y="128" font-size="32">varios Bipis a la vez</text><text x="36" y="162" font-size="32">recogen un lote</text>
       <path class="trazo" d="M380 105 H430 M414 91 L432 105 L414 119"/>
-      <rect class="trazo caja" x="440" y="30" width="360" height="150" rx="20"/><text x="466" y="84" font-size="40" class="tit">2. EVALUAR</text><text x="466" y="128" font-size="32">el crítico calcula</text><text x="466" y="162" font-size="32">la ventaja</text>
+      <rect class="trazo caja" x="440" y="30" width="360" height="150" rx="20"/><text x="466" y="84" font-size="40" class="tit">2. EVALUAR</text><text x="466" y="128" font-size="32">el crítico calcula</text><text x="466" y="162" font-size="32">la ventaja Â</text>
       <path class="trazo" d="M810 105 H860 M844 91 L862 105 L844 119"/>
-      <rect class="trazo caja" x="870" y="30" width="360" height="150" rx="20"/><text x="896" y="84" font-size="40" class="tit">3. REPASAR</text><text x="896" y="128" font-size="32">varias épocas,</text><text x="896" y="162" font-size="32">sin pasar la cuerda</text>
+      <rect class="trazo caja" x="870" y="30" width="360" height="150" rx="20"/><text x="896" y="84" font-size="40" class="tit">3. REPASAR</text><text x="896" y="128" font-size="32">K épocas subiendo L</text><text x="896" y="162" font-size="32">por minilotes</text>
       <path class="trazo" d="M1240 105 H1290 M1274 91 L1292 105 L1274 119"/>
-      <rect class="trazo caja" x="1300" y="30" width="290" height="150" rx="20"/><text x="1326" y="84" font-size="40" class="tit">4. GUARDAR</text><text x="1326" y="128" font-size="32">política nueva;</text><text x="1326" y="162" font-size="32">el lote se tira</text>
+      <rect class="trazo caja" x="1300" y="30" width="290" height="150" rx="20"/><text x="1326" y="84" font-size="40" class="tit">4. GUARDAR</text><text x="1326" y="128" font-size="32">θ viejo ← θ;</text><text x="1326" y="162" font-size="32">el lote se tira</text>
       <path class="trazo" d="M1445 190 V290 H190 V200 M174 218 L190 196 L206 218"/>
-      <text x="640" y="336" font-size="38" class="amb">Y VUELTA A EMPEZAR</text>
+      <text x="640" y="334" font-size="38" class="amb">Y VUELTA A EMPEZAR</text>
     </svg>
   </div>
-  <div class="b" data-paso="1" style="--col:430px">
-    <p>LA NOTA TOTAL QUE INTENTA SUBIR AL REPASAR:</p>
-    <p class="formula">nota de la cuerda − error del crítico + bonus por explorar</p>
-    <div class="fila"><span class="k">NOTA DE LA CUERDA</span><p>la que acabamos de ver (con el recorte)</p></div>
-    <div class="fila"><span class="k">ERROR DEL CRÍTICO</span><p>se resta: queremos que prediga bien</p></div>
-    <div class="fila"><span class="k">BONUS POR EXPLORAR</span><p>opcional: premia seguir probando</p></div>
+  <div class="b" data-paso="1">
+    <div class="ecuacion"><span class="et">FÓRMULA</span><p class="f">L = L<sup>CLIP</sup> − c<sub>1</sub> · L<sup>VF</sup> + c<sub>2</sub> · S</p></div>
+    <div class="leyenda">
+      <p><b>L<sup>CLIP</sup></b> piezas 1 y 2: repasar con r y premio con tope</p>
+      <p><b>− c<sub>1</sub> · L<sup>VF</sup></b> pieza 3: el crítico aprende a predecir</p>
+      <p><b>+ c<sub>2</sub> · S</b> pieza 4: seguir explorando (opcional)</p>
+    </div>
   </div>
-  <aside class="notas">Presenta: [por asignar] · 1 min
-Guion: «Todo junto: varios Bipis caminan a la vez y recogen un lote; el crítico calcula la ventaja de cada movimiento; Bipi repasa el lote varias épocas, por minilotes, sin pasar la cuerda; guarda la política nueva, tira el lote y vuelve a empezar.» En el paper: N copias del entorno × T pasos, ventajas con GAE, K épocas por minilotes con Adam.
-Clic: «Lo que optimiza al repasar es una nota con tres partes: la nota con el recorte, menos el error del crítico (queremos que sea pequeño) y, opcionalmente, el bonus de entropía. Actor y crítico aprenden a la vez.»
-Si preguntan: hiperparámetros MuJoCo del paper: T 2048, Adam 3·10⁻⁴, 10 épocas, minilote 64, γ 0,99, λ 0,95, ε 0,2. Los nuestros: [__]. Durante el entrenamiento se puede vigilar clip_fraction (qué parte del lote toca la cuerda) y approx_kl (cuánto ha cambiado la política).
-Fuentes: «Proximal Policy Optimization», §5 (ec. 9, Algoritmo 1), §6.1, Tablas 3 y 5; «Métodos Aproximados Basados en Gradiente», diap. 173.</aside>
+  <aside class="notas">Pantalla 15 · Presenta: [por asignar] · 1 min · Notebook: bloque 2
+«Todo junto: varios Bipis caminan a la vez y recogen un lote; el crítico calcula la ventaja de cada movimiento; se repasa el lote varias épocas, por minilotes, subiendo la fórmula; se guarda la política nueva, que pasa a ser la vieja, se tira el lote y vuelta a empezar.»
+Clic: «Y esta es la fórmula completa que hemos ido construyendo: cada término es una pieza.»
+Si preguntan: hiperparámetros del paper en robótica: T = 2048 pasos, Adam 3·10⁻⁴, 10 épocas, minilote 64, γ = 0,99, λ = 0,95, ε = 0,2. Los nuestros: [__]. Durante el entrenamiento se vigilan clip_fraction (qué parte del lote pasa el tope) y approx_kl (cuánto ha cambiado la política).
+Fuentes: «Proximal Policy Optimization», §5 (ec. 9, Algoritmo 1), §6.1 y Tabla 3.</aside>
 </section>
 
-<!-- 19 · CUADERNO: DÍA 40 -->
+<!-- 16 · CUADERNO: DÍA 40 -->
 <section class="escena" data-tipo="diario" data-anim="meta">
   <p class="dia">Día 40</p>
   <h2>¡La bandera de 300!</h2>
   <div class="cuerpo">
-    <p>Hoy he cruzado la colina entera<i data-cue="recorrido" data-pausa="3000"></i> sin caerme ni una vez.</p>
-    <p>Repasando, sin pasarme de la cuerda, escuchando al crítico y sin dejar de probar… ¡he llegado a la bandera!<i data-cue="meta" data-pausa="800"></i></p>
+    <p>Hoy he cruzado la colina entera sin caerme ni una vez.</p>
+    <p>Repasando, sin pasarme del tope, escuchando al crítico y sin dejar de probar… ¡he llegado a la bandera!</p>
   </div>
-  <aside class="notas">Presenta: [por asignar] · 30 s
-Bipi cruza la colina con paso seguro (la cámara le sigue), cae la tarde y llega a la bandera de 300 puntos; Nora e Iker lo celebran. Es nuestra recreación: en la siguiente pantalla, la grabación real y nuestro resultado.</aside>
+  <aside class="notas">Pantalla 16 · Presenta: [por asignar] · 30 s
+Bipi cruza la colina (la cámara le sigue), cae la tarde y llega a la bandera de 300 puntos, donde lo celebran. «Esta es nuestra recreación; ahora, los datos reales.»</aside>
 </section>
 
-<!-- 20 · TABLETA: GRABACIÓN REAL -->
-<section class="escena" data-tipo="terminal" data-titulo="GRABACIÓN REAL · BIPI ENTRENADO CON PPO">
-  <div class="b" data-paso="0">
-    <figure class="hueco" style="height:600px; margin-top:12px" data-media="media/final.mp4" data-tipo="video"><p>[ DATOS PENDIENTES · VÍDEO FINAL ]</p><p>Grabación real del mejor agente</p></figure>
-    <div class="fila"><span class="k">UMBRAL</span><p>300 puntos (criterio oficial de Gymnasium)</p></div>
-    <div class="fila dest"><span class="k">NUESTRO BIPI</span><p>[__] puntos de media</p></div>
+<!-- 17 · TABLETA: RESULTADOS -->
+<section class="escena" data-tipo="terminal" data-titulo="RESULTADOS DEL NOTEBOOK">
+  <div class="b" data-paso="0" data-hasta="0">
+    <figure class="hueco" style="height:500px; margin-top:8px" data-media="media/final.mp4" data-tipo="video"><p>[ DATOS PENDIENTES · VÍDEO FINAL ]</p><p>Grabación real de nuestro mejor Bipi</p><p class="nb">NOTEBOOK · BLOQUE 8</p></figure>
+    <div class="fila"><span class="k">UMBRAL</span><p>300 puntos (criterio de Gymnasium)</p></div>
+    <div class="fila dest"><span class="k">NUESTRO BIPI</span><p>[__] puntos de media en 100 episodios</p></div>
   </div>
-  <aside class="notas">Presenta: [por asignar] · 40 s
-«Hasta ahora era nuestra recreación. Esta es la grabación real de nuestro mejor agente, entrenado con PPO.» Dar el refuerzo medio en evaluación. Solo decir que «resuelve» el entorno si supera los 300 puntos (Gymnasium: 300 puntos en 1600 pasos).</aside>
+  <div class="b" data-paso="1" data-hasta="1">
+    <div class="graficas">
+      <figure class="hueco" style="width:780px; height:520px" data-media="media/b1_comparacion.png"><p>[ DATOS PENDIENTES · CURVAS B1 ]</p><p>Con recorte (ε = 0,2) y sin recorte</p><p class="nb">NOTEBOOK · BLOQUE 4</p></figure>
+      <svg width="760" height="460" viewBox="0 0 760 460">
+        <text x="0" y="30" font-size="28">ESTUDIO ORIGINAL · PUNTUACIÓN MEDIA</text>
+        <path class="eje" d="M20 300 H750"/>
+        <rect class="barra mala" x="40" y="300" width="130" height="78"/>
+        <rect class="barra" x="220" y="148" width="130" height="152"/>
+        <rect class="barra mejor" x="400" y="136" width="130" height="164"/>
+        <rect class="barra" x="580" y="160" width="130" height="140"/>
+        <text x="105" y="410" text-anchor="middle" font-size="30" class="amb">−0,39</text>
+        <text x="285" y="136" text-anchor="middle" font-size="30">0,76</text>
+        <text x="465" y="124" text-anchor="middle" font-size="30" class="amb">0,82</text>
+        <text x="645" y="148" text-anchor="middle" font-size="30">0,70</text>
+        <text x="105" y="282" text-anchor="middle" font-size="26">sin recorte</text>
+        <text x="285" y="340" text-anchor="middle" font-size="28">ε = 0,1</text>
+        <text x="465" y="340" text-anchor="middle" font-size="28">ε = 0,2</text>
+        <text x="645" y="340" text-anchor="middle" font-size="28">ε = 0,3</text>
+      </svg>
+    </div>
+    <p class="nota-pie">En el estudio original, 0,2 fue la mejor opción, por poco; sin recorte, la media cayó por debajo de cero.</p>
+  </div>
+  <div class="b" data-paso="2">
+    <div class="graficas">
+      <figure class="hueco" style="width:780px; height:560px" data-media="media/b3_epsilon.png"><p>[ DATOS PENDIENTES · CURVAS B3 ]</p><p>ε = 0,1 · 0,2 · 0,3</p><p class="nb">NOTEBOOK · BLOQUE 5</p></figure>
+      <figure class="hueco" style="width:780px; height:560px" data-media="media/b2_epocas.png"><p>[ DATOS PENDIENTES · CURVAS B2 ]</p><p>1 época frente a 10 por lote</p><p class="nb">NOTEBOOK · BLOQUE 3</p></figure>
+    </div>
+  </div>
+  <aside class="notas">Pantalla 17 · Presenta: [por asignar] · 1,5 min · Notebook: bloques 3, 4, 5 y 8
+Todo lo de esta pantalla sale del notebook; describir SOLO lo que muestren nuestras curvas.
+Paso 0 (bloque 8): «Esta es la grabación real de nuestro mejor agente.» Dar la media de 100 episodios de evaluación. Decir que «resuelve» el entorno solo si supera 300.
+Clic (bloque 4): con recorte frente a sin recorte (ε muy grande). A la derecha, la Tabla 1 del paper (7 tareas de robótica, puntuación normalizada): sin recorte −0,39; ε 0,1 → 0,76; 0,2 → 0,82; 0,3 → 0,70. Las diferencias entre 0,1, 0,2 y 0,3 son pequeñas: no dar explicaciones causales sin datos.
+Clic (bloques 5 y 3): nuestro barrido de ε y la comparación de 1 frente a 10 épocas (eje X en pasos del entorno, mismo presupuesto).
+Fuentes: notebook del equipo; «Proximal Policy Optimization», §6.1 y Tabla 1.</aside>
 </section>
 
-<!-- 21 · TABLETA: SI QUITAS UNA PIEZA -->
-<section class="escena" data-tipo="terminal" data-titulo="SI QUITAS UNA PIEZA…">
-  <div class="b" data-paso="0" style="--col:400px">
-    <div class="fila"><span class="k">SIN REPASAR</span><p>aprende, pero mucho más lento</p></div>
-    <div class="fila"><span class="k">SIN CUERDA</span><p>cambios bruscos: puede acabar cayéndose en bucle</p></div>
-    <div class="fila"><span class="k">SIN CRÍTICO</span><p>no distingue un buen paso de la suerte: mucho ruido</p></div>
-    <div class="fila"><span class="k">SIN BONUS</span><p>puede quedarse atascado en algo «seguro»</p></div>
-    <div class="fila dest" style="margin-top:44px"><span class="k">LAS CUATRO</span><p>una marcha estable, paso a paso, sin pasarse</p></div>
-  </div>
-  <aside class="notas">Presenta: [por asignar] · 40 s
-Resumen de las cuatro piezas a partir de lo que falla si quitas cada una. Ojo: son los riesgos de cada caso, no resultados garantizados. De nuestros experimentos solo tenemos medido «sin cuerda» (B1) y «menos épocas» (B2); el resto es lo que esperamos según la teoría. El bonus de entropía es opcional y en el paper no se usa en este tipo de tareas.</aside>
-</section>
-
-<!-- 22 · TABLETA: LO QUE VINO DESPUÉS -->
-<section class="escena" data-tipo="terminal" data-titulo="LO QUE VINO DESPUÉS">
-  <div class="b" data-paso="0">
-    <div class="fila dest"><span class="k">2017 · PPO</span><p>se convierte en el método por defecto de OpenAI</p></div>
-    <div class="fila"><span class="k">2022 · RLHF</span><p>PPO entrena asistentes conversacionales<br>con las preferencias de personas</p></div>
-    <div class="fila"><span class="k">2024 · GRPO</span><p>una variante de PPO sin crítico, para modelos de lenguaje</p></div>
-    <p class="medio" style="margin-top:44px"><span class="inv">EL SIGUIENTE GRUPO OS LO CUENTA</span></p>
-  </div>
-  <aside class="notas">Presenta: [por asignar] · 40 s
-«PPO se publicó en 2017 y OpenAI lo adoptó como su algoritmo por defecto. En 2022 se usó para entrenar asistentes conversacionales con RLHF, aprendizaje por refuerzo a partir de preferencias humanas. Y en 2024 aparece GRPO, una variante sin crítico para modelos de lenguaje; de eso os habla el siguiente grupo.»
-Si preguntan por la variante del paper con penalización KL en lugar de recorte: funcionó peor (mejor media 0,74 frente a 0,82).
-Fuentes: «PPO Web Page»; «Métodos Aproximados Basados en Gradiente», diap. 171; «Proximal Policy Optimization», §4 y Tabla 1; «Temas Avanzados de Aprendizaje por Refuerzo», diap. 82–83; «Training a Helpful and Harmless Assistant with Human Feedback», §4.1; DeepSeekMath (Shao et al., 2024), §4.1.</aside>
-</section>
-
-<!-- 23 · CUADERNO: ÚLTIMA PÁGINA -->
+<!-- 18 · CUADERNO: ÚLTIMA PÁGINA -->
 <section class="escena" data-tipo="diario" data-anim="ultima">
   <p class="dia">Última página</p>
-  <h2>Aprendí a avanzar sin pasarme</h2>
+  <h2>Mis cuatro piezas</h2>
   <div class="cuerpo">
     <ol>
-      <li><b>1.</b> Repaso cada caminata varias veces.</li>
-      <li><b>2.</b> Nunca cambio demasiado de golpe.</li>
-      <li><b>3.</b> Escucho al crítico y sigo probando.</li>
+      <li><b>1.</b> Repaso cada lote varias veces. <span class="sin">Sin esto, aprendo lento.</span></li>
+      <li><b>2.</b> Pasado el tope, cambiar más no da premio. <span class="sin">Sin esto, me caigo en bucle.</span></li>
+      <li><b>3.</b> Escucho al crítico. <span class="sin">Sin él, confundo acierto y suerte.</span></li>
+      <li><b>4.</b> Sigo probando cosas nuevas. <span class="sin">Sin esto, me atasco.</span></li>
     </ol>
-    <p class="grande" style="margin-top:30px">¿Preguntas?<i data-cue="mira"></i></p>
+    <p class="grande" style="margin-top:20px">¿Preguntas?</p>
   </div>
-  <aside class="notas">Presenta: [por asignar] · 30 s + preguntas
-Las ideas clave: PPO es un actor-crítico que reutiliza cada lote varias épocas; recorta cuánto puede cambiar la política para no romperse al aprender de sí misma; y usa la ventaja (mejor o peor de lo esperado) para decidir qué reforzar. Abrir turno de preguntas.
+  <aside class="notas">Pantalla 18 · Presenta: [por asignar] · 40 s + preguntas
+Resumen: PPO es un actor-crítico que repasa cada lote varias épocas (pieza 1), recorta el premio por cambiar demasiado (pieza 2), mide la ventaja con un crítico (pieza 3) y, si hace falta, premia explorar (pieza 4). En gris, lo que se espera si se quita cada pieza: de nuestros datos solo están medidas las piezas 1 y 2 (y la 4 si se hace el bloque 7).
 Si preguntan por enero: entrenaremos PPO en Breakout desde píxeles (4 fotogramas en gris de 84×84 y una red convolucional).</aside>
 </section>
 
-<!-- 24 · TABLETA: CIERRE -->
+<!-- 19 · TABLETA: CIERRE -->
 <section class="escena" data-tipo="terminal" data-titulo="¡GRACIAS!">
   <div class="b portada" data-paso="0">
-    <div>
-      <p class="tenue">RECURSOS EXTERNOS</p>
-      <p>· Gymnasium: entorno BipedalWalker-v3</p>
-      <p>· Stable-Baselines3: implementación de PPO</p>
-      <p>· Shao et al. (2024), DeepSeekMath: GRPO</p>
+    <div style="--col:250px">
+      <p class="tenue">LO QUE VINO DESPUÉS</p>
+      <div class="fila dest"><span class="k">2017 · PPO</span><p>método por defecto de OpenAI</p></div>
+      <div class="fila"><span class="k">2022 · RLHF</span><p>PPO entrena asistentes con preferencias humanas</p></div>
+      <div class="fila"><span class="k">2024 · GRPO</span><p>una variante sin crítico: os la cuenta el siguiente grupo</p></div>
+      <p class="tenue" style="margin-top:40px">RECURSOS EXTERNOS</p>
+      <p>Gymnasium (BipedalWalker-v3) · Stable-Baselines3 · Shao et al. (2024), DeepSeekMath</p>
     </div>
-    <svg viewBox="0 0 200 300" width="240" height="360"><use href="#proto-bipi"/></svg>
+    <svg viewBox="0 0 200 300" width="220" height="330"><use href="#proto-bipi"/></svg>
   </div>
-  <aside class="notas">Dejar en pantalla durante las preguntas.</aside>
+  <aside class="notas">Pantalla 19 · Presenta: [por asignar] · 30 s
+«PPO se publicó en 2017 y OpenAI lo adoptó como su algoritmo por defecto. En 2022 se usó para entrenar asistentes conversacionales con RLHF. Y en 2024 aparece GRPO, una variante sin crítico para modelos de lenguaje, que os cuenta el siguiente grupo. ¡Gracias!» Dejar en pantalla durante las preguntas.
+Fuentes: «PPO Web Page»; «Temas Avanzados de Aprendizaje por Refuerzo», diap. 82–83; «Training a Helpful and Harmless Assistant with Human Feedback», §4.1; DeepSeekMath (Shao et al., 2024), §4.1.</aside>
 </section>
 
 </main>

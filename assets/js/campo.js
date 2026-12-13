@@ -11,10 +11,12 @@ window.Lab = (() => {
   const azar = () => { semilla = (semilla * 16807) % 2147483647; return (semilla - 1) / 2147483646; };
 
   // posiciones de cada tramo
-  const VITRINAS = [1830, 2090, 2350, 2610], PAPELERA = 3310, BORDE_IZQ = 5420, BORDE_DER = 6010, FONDO_BARRANCO = 300;
-  const ESTACA = 6760, CUERDA = 470, TABLON = 7420, MARCADOR = 9010, BANDERA = 12000, ROCA = 12880;
+  const VITRINAS = [1830, 2090, 2350, 2610], PAPELERA = 3310;
+  const SALIDA = 6720, TOPE = 7130, TABLON = 7470, MARCADOR = 9010, BANDERA = 12000, ROCA = 12880;
+  const MONEDAS = [6810, 6880, 6950, 7020, 7090];
   const capas = {}, vitrinas = [], fantasmas = [];
-  let aguja, bipi, barraNota, igual, cuerdaTrazo, estacaG, bandera, gente = {};
+  let aguja, bipi, barraNota, igual, bandera, gente = {};
+  const monedas = [];
   const fondoCapas = {};
 
   /* ---------- fondo con parallax: cielo, nubes, colinas lejanas ---------- */
@@ -92,7 +94,6 @@ window.Lab = (() => {
     h += `<path d="${d} L${W} ${S} Z" fill="url(#prado)"/>`;
     // árboles y arbustos sobre el prado
     for (let x = 120; x < W; x += 260 + azar() * 380) {
-      if (Math.abs(x - BORDE_IZQ - 300) < 420) continue;
       const y = 760 + azar() * 40, e = .55 + azar() * .4;
       if (azar() < .5) {
         h += `<g transform="translate(${x},${y}) scale(${e})"><rect x="-10" y="-120" width="20" height="124" fill="#7a5236" stroke="${TINTA}" stroke-width="5"/>
@@ -120,17 +121,7 @@ window.Lab = (() => {
         h += `<path d="M${x - 12} ${S + 2} q3 ${-a} 6 ${-a * 1.1} q2 ${a * .5} 3 ${a * 1.1} q4 ${-a * .7} 9 ${-a * .9} q-1 ${a * .5} 1 ${a * .9}" fill="#6aa444"/>`;
       }
     };
-    tramo(0, BORDE_IZQ);
-    tramo(BORDE_DER, W);
-    // el barranco
-    h += `<path d="M${BORDE_IZQ - 4} ${S} L${BORDE_IZQ + 30} ${S + 120} L${BORDE_IZQ + 10} ${S + 220} L${BORDE_IZQ + 46} ${ALTO} L${BORDE_IZQ - 4} ${ALTO} Z" fill="#7d5a37"/>
-      <path d="M${BORDE_DER + 4} ${S} L${BORDE_DER - 34} ${S + 90} L${BORDE_DER - 10} ${S + 200} L${BORDE_DER - 40} ${ALTO} L${BORDE_DER + 4} ${ALTO} Z" fill="#7d5a37"/>`;
-    h += `<path d="M${BORDE_IZQ} ${S} L${BORDE_IZQ + 30} ${S + 120} L${BORDE_IZQ + 10} ${S + 220} L${BORDE_IZQ + 46} ${ALTO} L${BORDE_DER - 40} ${ALTO} L${BORDE_DER - 10} ${S + 200} L${BORDE_DER - 34} ${S + 90} L${BORDE_DER} ${S} Z" fill="url(#hueco-barranco)"/>
-      <path d="M${BORDE_IZQ - 2} ${S} L${BORDE_IZQ + 30} ${S + 120} L${BORDE_IZQ + 10} ${S + 220} L${BORDE_IZQ + 46} ${ALTO}" fill="none" stroke="${TINTA}" stroke-width="5"/>
-      <path d="M${BORDE_DER + 2} ${S} L${BORDE_DER - 34} ${S + 90} L${BORDE_DER - 10} ${S + 200} L${BORDE_DER - 40} ${ALTO}" fill="none" stroke="${TINTA}" stroke-width="5"/>
-      <path d="M${BORDE_IZQ + 20} ${S + 60} l40 6 M${BORDE_IZQ + 22} ${S + 160} l50 -4 M${BORDE_DER - 50} ${S + 140} l-40 8 M${BORDE_DER - 30} ${S + 60} l-44 4" stroke="#7d5a37" stroke-width="4"/>
-      <path d="M${BORDE_IZQ + 30} ${S + FONDO_BARRANCO + 40} Q${(BORDE_IZQ + BORDE_DER) / 2} ${S + FONDO_BARRANCO + 10} ${BORDE_DER - 30} ${S + FONDO_BARRANCO + 40} L${BORDE_DER - 30} ${ALTO} L${BORDE_IZQ + 30} ${ALTO} Z" fill="#3a2a1d"/>`;
-    for (let k = 0; k < 7; k++) { const x = BORDE_IZQ + 70 + k * 80, y = S + FONDO_BARRANCO + 46; h += `<ellipse cx="${x}" cy="${y}" rx="${18 + azar() * 20}" ry="${8 + azar() * 6}" fill="#5d4532" stroke="${TINTA}" stroke-width="3"/>`; }
+    tramo(0, W);
 
     // carteles de madera
     const cartel = (x, y, texto, w = 360, tam = 34, color = "#3a2614") => {
@@ -139,25 +130,23 @@ window.Lab = (() => {
         <text x="${x + w / 2}" y="${y + 46}" text-anchor="middle" font-family="Lilita" font-size="${tam}" fill="${color}">${texto}</text></g>`;
     };
     cartel(3700, 600, "TRAMO DE REPASO", 360, 30);
-    cartel(5060, 600, "¡OJO: BARRANCO!", 340, 32, "#9c2b1f");
     cartel(10960, 600, "→ 300 PUNTOS", 300, 32);
 
-    // campamento: tienda, mesa con portátil, estación de carga y pancarta
+    // campamento: tienda, estación de carga y, al empezar el camino, el cartel de la meta
     h += `<g>
-      <path d="M-40 ${S} L120 560 L300 ${S} Z" fill="#e2593a" stroke="${TINTA}" stroke-width="6"/>
-      <path d="M120 560 L170 ${S} L70 ${S} Z" fill="#9c3420" stroke="${TINTA}" stroke-width="5"/>
-      <path d="M120 560 L120 520" stroke="${TINTA}" stroke-width="6"/><path d="M120 520 l34 12 l-34 12 z" fill="#f2b631" stroke="${TINTA}" stroke-width="4"/>
-      <rect x="760" y="${S - 10}" width="170" height="16" rx="6" fill="#3b4248" stroke="${TINTA}" stroke-width="4"/>
-      <rect x="760" y="${S - 6}" width="170" height="5" fill="#ee7a2d"/>
-      <path d="M770 ${S - 6} C 740 820, 690 800, 640 760" stroke="${TINTA}" stroke-width="8" fill="none"/>
-      <rect x="600" y="700" width="70" height="${S - 700}" rx="8" fill="#3b4248" stroke="${TINTA}" stroke-width="5"/>
-      <rect x="612" y="716" width="46" height="34" rx="5" fill="#1c2a33"/><path d="M620 734 h14 l-6 -10 v20 l-6 -10" stroke="#7dffb0" stroke-width="3" fill="none"/>
-      <g transform="translate(250,-150)">
-        <rect x="-6" y="530" width="12" height="${S - 380}" fill="#8a6038" stroke="${TINTA}" stroke-width="4"/>
-        <rect x="414" y="530" width="12" height="${S - 380}" fill="#8a6038" stroke="${TINTA}" stroke-width="4"/>
-        <path d="M6 546 Q210 562 414 546 L414 620 Q210 636 6 620 Z" fill="#f3ead6" stroke="${TINTA}" stroke-width="5"/>
-        <text x="210" y="604" text-anchor="middle" font-family="Lilita" font-size="46" fill="#9c2b1f">META: 300 PUNTOS</text>
-      </g></g>`;
+      <path d="M-160 ${S} L20 560 L200 ${S} Z" fill="#e2593a" stroke="${TINTA}" stroke-width="6"/>
+      <path d="M20 560 L70 ${S} L-30 ${S} Z" fill="#9c3420" stroke="${TINTA}" stroke-width="5"/>
+      <path d="M20 560 L20 520" stroke="${TINTA}" stroke-width="6"/><path d="M20 520 l34 12 l-34 12 z" fill="#f2b631" stroke="${TINTA}" stroke-width="4"/>
+      <rect x="500" y="${S - 10}" width="190" height="16" rx="6" fill="#3b4248" stroke="${TINTA}" stroke-width="4"/>
+      <rect x="500" y="${S - 6}" width="190" height="5" fill="#ee7a2d"/>
+      <path d="M510 ${S - 6} C 480 820, 450 800, 420 760" stroke="${TINTA}" stroke-width="8" fill="none"/>
+      <rect x="380" y="700" width="70" height="${S - 700}" rx="8" fill="#3b4248" stroke="${TINTA}" stroke-width="5"/>
+      <rect x="392" y="716" width="46" height="34" rx="5" fill="#1c2a33"/><path d="M400 734 h14 l-6 -10 v20 l-6 -10" stroke="#7dffb0" stroke-width="3" fill="none"/>
+      <rect x="1052" y="600" width="16" height="${S - 600}" fill="#8a6038" stroke="${TINTA}" stroke-width="4"/>
+      <path d="M960 540 L1160 536 L1200 580 L1160 624 L960 628 Z" fill="#d6a868" stroke="${TINTA}" stroke-width="5"/>
+      <text x="1068" y="574" text-anchor="middle" font-family="Lilita" font-size="28" fill="#3a2614">META</text>
+      <text x="1068" y="610" text-anchor="middle" font-family="Lilita" font-size="30" fill="#9c2b1f">300 PUNTOS</text>
+    </g>`;
     // cobertizo de prototipos
     h += `<g>
       <path d="M1680 520 L2220 330 L2760 520 Z" fill="#9c3420" stroke="${TINTA}" stroke-width="6"/>
@@ -190,12 +179,22 @@ window.Lab = (() => {
       vitrinas.push({ luz, sombra, farol });
     });
 
-    // estaca y cuerda (tramo de la pieza 2)
-    capas.cuerda = mk("g", {}, svg);
-    estacaG = mk("g", {}, capas.cuerda);
-    mk("path", { d: `M${ESTACA - 12} ${S + 30} L${ESTACA - 12} ${S - 90} L${ESTACA + 12} ${S - 90} L${ESTACA + 12} ${S + 30} L${ESTACA} ${S + 50} Z`, fill: "#8a6038", stroke: TINTA, "stroke-width": 5 }, estacaG);
-    mk("rect", { x: ESTACA - 18, y: S - 100, width: 36, height: 16, rx: 4, fill: "#6c4a2a", stroke: TINTA, "stroke-width": 4 }, estacaG);
-    cuerdaTrazo = mk("path", { d: "", fill: "none", stroke: "#e0a530", "stroke-width": 7, "stroke-linecap": "round", opacity: 0 }, capas.cuerda);
+    // tramo de la pieza 2: monedas de premio hasta la línea del tope; más allá, nada
+    capas.recorte = mk("g", { opacity: 0 }, svg);
+    mk("path", { d: `M${TOPE} ${S + 4} H${TOPE + 360} V${S + 60} H${TOPE} Z`, fill: "#c2412d", opacity: .16 }, capas.recorte);
+    mk("path", { d: `M${SALIDA} ${S - 4} V${S + 62}`, stroke: "#ffffff", "stroke-width": 6, "stroke-dasharray": "12 9" }, capas.recorte);
+    const t1 = mk("text", { x: SALIDA, y: S + 100, "text-anchor": "middle", "font-family": "Lilita", "font-size": 30, fill: "#ffffff", stroke: TINTA, "stroke-width": 6, "paint-order": "stroke" }, capas.recorte); t1.textContent = "r = 1";
+    mk("rect", { x: TOPE - 7, y: S - 200, width: 14, height: 262, fill: "#f3ead6", stroke: TINTA, "stroke-width": 4 }, capas.recorte);
+    mk("path", { d: `M${TOPE + 7} ${S - 198} L${TOPE + 90} ${S - 176} L${TOPE + 7} ${S - 154} Z`, fill: "#f2b631", stroke: TINTA, "stroke-width": 4 }, capas.recorte);
+    const t2 = mk("text", { x: TOPE, y: S + 100, "text-anchor": "middle", "font-family": "Lilita", "font-size": 30, fill: "#f2b631", stroke: TINTA, "stroke-width": 6, "paint-order": "stroke" }, capas.recorte); t2.textContent = "TOPE: 1,2";
+    const t3 = mk("text", { x: TOPE + 180, y: S + 42, "text-anchor": "middle", "font-family": "Lilita", "font-size": 28, fill: "#9c2b1f" }, capas.recorte); t3.textContent = "SIN PREMIO";
+    MONEDAS.forEach(x => {
+      const m = mk("g", {}, capas.recorte);
+      mk("circle", { cx: 0, cy: 0, r: 22, fill: "#f2b631", stroke: TINTA, "stroke-width": 4 }, m);
+      mk("circle", { cx: 0, cy: 0, r: 13, fill: "none", stroke: "#c98f22", "stroke-width": 3 }, m);
+      const tx = mk("text", { x: 0, y: 9, "text-anchor": "middle", "font-family": "Lilita", "font-size": 24, fill: "#8a5a10" }, m); tx.textContent = "+";
+      m._x = x; monedas.push(m);
+    });
     // tablón de la «nota»
     capas.nota = mk("g", { opacity: 0 }, svg);
     mk("rect", { x: TABLON - 8, y: 470, width: 16, height: S - 470, fill: "#8a6038", stroke: TINTA, "stroke-width": 4 }, capas.nota);
@@ -203,7 +202,7 @@ window.Lab = (() => {
     const tn = mk("text", { x: TABLON, y: 274, "text-anchor": "middle", "font-family": "Lilita", "font-size": 34, fill: "#3a2614" }, capas.nota); tn.textContent = "NOTA";
     mk("rect", { x: TABLON - 40, y: 290, width: 80, height: 180, rx: 6, fill: "#dfd2b4", stroke: TINTA, "stroke-width": 4 }, capas.nota);
     barraNota = mk("rect", { x: TABLON - 36, y: 466, width: 72, height: 0, rx: 4, fill: "#3fb7a6" }, capas.nota);
-    igual = mk("text", { x: TABLON, y: 540, "text-anchor": "middle", "font-family": "Lilita", "font-size": 42, fill: "#c2412d", stroke: "#f3ead6", "stroke-width": 8, "paint-order": "stroke", opacity: 0 }, capas.nota); igual.textContent = "¡YA NO SUBE!";
+    igual = mk("text", { x: TABLON, y: 212, "text-anchor": "middle", "font-family": "Lilita", "font-size": 42, fill: "#c2412d", stroke: "#f3ead6", "stroke-width": 8, "paint-order": "stroke", opacity: 0 }, capas.nota); igual.textContent = "¡YA NO SUBE!";
 
     // marcador del crítico (tramo 4)
     capas.marcador = mk("g", { transform: `translate(${MARCADOR},360)` }, svg);
@@ -238,9 +237,9 @@ window.Lab = (() => {
 
     // personajes
     capas.gente = mk("g", {}, svg);
-    gente.noraCamp = Personas.crear(capas.gente, "nora", 360, S - 24, .8);
-    gente.ikerCamp = Personas.crear(capas.gente, "iker", 470, S - 34, .76);
-    gente.noraCuerda = Personas.crear(capas.gente, "nora", 6560, S - 24, .8);
+    gente.noraCamp = Personas.crear(capas.gente, "nora", 170, S - 24, .8);
+    gente.ikerCamp = Personas.crear(capas.gente, "iker", 280, S - 34, .76);
+    gente.noraRecorte = Personas.crear(capas.gente, "nora", 6540, S - 24, .8);
     gente.ikerCritico = Personas.crear(capas.gente, "iker", 8820, S - 30, .76);
     gente.noraMeta = Personas.crear(capas.gente, "nora", 12290, S - 24, .8, { espejo: true });
     gente.ikerMeta = Personas.crear(capas.gente, "iker", 12400, S - 34, .76, { espejo: true });
@@ -255,7 +254,6 @@ window.Lab = (() => {
       aplicarCamara();
       bipi.render(t);
       fantasmas.forEach(f => f.raiz.style.display !== "none" && f.render(t));
-      dibujarCuerda();
       moverNubes(t);
     });
     iniciarPolen();
@@ -283,18 +281,6 @@ window.Lab = (() => {
       const x = ((n._x + t * n._v - cam.x * 0.06) % 5600 + 5600) % 5600 - 400;
       n.setAttribute("transform", `translate(${x.toFixed(1)},${n._y}) scale(${n._e})`);
     }
-  }
-
-  /* ---------- la cuerda: de la estaca a la cintura de Bipi ---------- */
-  const cuerdaEst = { visible: 0, tension: 0 };
-  function dibujarCuerda() {
-    if (!cuerdaEst.visible) return;
-    const x0 = ESTACA, y0 = S - 80;
-    const x1 = bipi.st.x - 6, y1 = bipi.caderaY() - 40 * bipi.st.escala;
-    const dist = Math.hypot(x1 - x0, y1 - y0);
-    const flojo = Math.max(0, CUERDA - dist);
-    const comba = Math.min(160, flojo * 0.9) * (1 - cuerdaEst.tension);
-    cuerdaTrazo.setAttribute("d", `M${x0} ${y0} Q${(x0 + x1) / 2} ${Math.max(y0, y1) + comba} ${x1} ${y1}`);
   }
 
   /* ---------- efectos ---------- */
@@ -353,16 +339,15 @@ window.Lab = (() => {
 
   /* ---------- estado por defecto de todo lo que se anima ---------- */
   function reiniciar() {
-    gsap.killTweensOf([bipi.st, bipi.st.ov, cam, aguja, cuerdaEst, estacaG, ...vitrinas.flatMap(v => [v.luz, v.sombra, v.farol]), ...fantasmas.flatMap(f => [f.st, f.st.ov])]);
+    gsap.killTweensOf([bipi.st, bipi.st.ov, cam, aguja, capas.recorte, ...monedas, ...vitrinas.flatMap(v => [v.luz, v.sombra, v.farol]), ...fantasmas.flatMap(f => [f.st, f.st.ov])]);
     Object.assign(bipi.st, { x: 0, y: 0, rot: 0, px: 50, py: 220, dir: 1, libre: false, andar: 0, inclin: 0, cabeza: 0, visor: 1, visorMix: 0, luz: "#7dffb0", opacidad: 1, temblor: 0, dy: 0, wP: 0, wB: 0 });
     Object.assign(bipi.st.ov, { hA: 0, kA: 0, hB: 0, kB: 0, sA: 0, eA: 0, sB: 0, eB: 0 });
     bipi.reiniciarFase();
     Object.assign(cam, { y: 540, z: 1, sx: 0, sy: 0, seguir: false });
     vitrinas.forEach(v => { v.luz.setAttribute("opacity", 0); v.sombra.setAttribute("opacity", .78); v.farol.setAttribute("fill", "#5a4a32"); });
     gsap.set(aguja, { rotation: -120, svgOrigin: "0 0" });
-    Object.assign(cuerdaEst, { visible: 0, tension: 0 });
-    cuerdaTrazo.setAttribute("opacity", 0); cuerdaTrazo.setAttribute("stroke", "#e0a530");
-    gsap.set(estacaG, { y: 0, opacity: 1 });
+    gsap.set(capas.recorte, { opacity: 0 });
+    monedas.forEach(m => gsap.set(m, { x: m._x, y: S - 150, scale: 1, opacity: 1, rotation: 0 }));
     gsap.killTweensOf([capas.nota, barraNota, igual]);
     gsap.set(capas.nota, { opacity: 0 }); gsap.set(barraNota, { attr: { y: 466, height: 0 }, fill: "#3fb7a6" }); gsap.set(igual, { opacity: 0 });
     fantasmas.forEach(f => { f.raiz.style.display = "none"; Object.assign(f.st, { opacidad: 0, andar: 0, temblor: 0, visorMix: 0, libre: false, rot: 0, dir: 1 }); f.reiniciarFase(); });
@@ -411,7 +396,7 @@ window.Lab = (() => {
       foco: 640,
       preparar() {
         const r = P();
-        Object.assign(r.st, { x: 850, wP: 1, wB: 1, inclin: 24, cabeza: 30, visor: 0, luz: "#2b3238" });
+        Object.assign(r.st, { x: 600, wP: 1, wB: 1, inclin: 24, cabeza: 30, visor: 0, luz: "#2b3238" });
         Object.assign(r.st.ov, agachado, { sA: -16, eA: -52, sB: -6, eB: -52 });
       },
       inicio() {
@@ -431,7 +416,7 @@ window.Lab = (() => {
         },
         pasos() {
           const r = P(), tl = gsap.timeline();
-          tl.add(R.andar(r, 1060, 2.1, { amp: .75, ease: "sine.inOut" }), 0);
+          tl.add(R.andar(r, 860, 2.1, { amp: .75, ease: "sine.inOut" }), 0);
           tl.add(R.pose(r, { sA: -55, eA: -25, sB: 45, eB: -30 }, { dur: .4, wB: .8 }), 0);
           tl.to(r.st, { keyframes: [{ inclin: 9, duration: .35 }, { inclin: -7, duration: .4 }, { inclin: 11, duration: .35 }, { inclin: -4, duration: .4 }, { inclin: 6, duration: .3 }], ease: "sine.inOut" }, 0);
           return tl;
@@ -530,38 +515,41 @@ window.Lab = (() => {
         rapido() {
           const r = P(), tl = gsap.timeline();
           tl.to(r.st, { andar: 1.3, inclin: 9, duration: .3 }, 0);
-          tl.to(r.st, { x: 5290, duration: .9, ease: "none" }, 0);
+          tl.to(r.st, { x: 5250, duration: .8, ease: "none" }, 0);
           return tl;
         },
-        cambio() {
+        gigante() {
           const r = P(), tl = gsap.timeline();
-          tl.add(R.pose(r, { hA: -66, kA: 4, hB: 52, kB: 76, sA: -150, eA: -10, sB: 80, eB: -20 }, { dur: .16, ease: "power3.out" }), 0);
-          tl.to(r.st, { x: 5360, inclin: 17, temblor: 6, duration: .38, ease: "power1.out" }, 0);
-          tl.to(r.st, { andar: 0, duration: .2 }, 0);
-          tl.call(() => flotar(5330, 380, "¡CAMBIO TOTAL!", "#c2412d", 46), null, .1);
+          tl.to(r.st, { andar: 0, duration: .15 }, 0);
+          tl.add(R.pose(r, { hA: -80, kA: 6, hB: 62, kB: 18, sA: 70, eA: -10, sB: -80, eB: -20 }, { dur: .22, ease: "power3.out" }), 0);
+          tl.to(r.st, { x: 5520, inclin: 16, duration: .5, ease: "power2.out" }, .05);
+          tl.to(r.st, { dy: -40, duration: .25, yoyo: true, repeat: 1, ease: "sine.out" }, .05);
+          tl.call(() => flotar(5420, 360, "¡PASO GIGANTE!", "#c2412d", 50), null, .1);
+          tl.call(() => golpe(5560, .4), null, .55);
+          // el pie de atrás se engancha: tropieza
+          tl.to(r.st, { temblor: 5, inclin: 24, duration: .25 }, .6);
+          tl.add(R.pose(r, { hB: 40, kB: 70, sA: -150, sB: -130 }, { dur: .25 }), .6);
           return tl;
         },
         suelo() {
           const r = P(), tl = gsap.timeline();
           R.soltar(tl, r, 66, 222, 0);
           tl.to(r.st, { temblor: 0, duration: .1 }, 0);
-          tl.to(r.st, { x: 5420, duration: .5, ease: "power1.out" }, 0);
-          tl.to(r.st, { rot: 84, duration: .9, ease: "power2.in" }, 0);
-          tl.to(r.st, { y: "+=" + FONDO_BARRANCO, duration: .9, ease: "power2.in" }, .05);
+          tl.to(r.st, { rot: 84, duration: .7, ease: "power2.in" }, 0);
+          tl.to(r.st, { y: () => r.caderaPose({ hA: -8, kA: 8, hB: 6, kB: 10 }), duration: .7, ease: "power2.in" }, 0);
           tl.add(R.pose(r, tumbado, { dur: .45 }), 0);
           tl.to(r.st, { inclin: 4, duration: .4 }, 0);
-          tl.to(cam, { z: 1.04, y: 860, duration: 1.2, ease: "power2.inOut" }, 0);
-          tl.call(() => { golpe(r.st.x + 240, 1.3, S + FONDO_BARRANCO); chispas(r.st.x + 320, S + FONDO_BARRANCO - 40); flotar(r.st.x + 240, S + FONDO_BARRANCO - 200, "−100"); }, null, .95);
-          tl.to(r.st, { rot: 79, duration: .12, ease: "power1.out" }, .95).to(r.st, { rot: 84, duration: .3, ease: "bounce.out" });
-          tl.to(r.st, { keyframes: [{ visor: .1, duration: .07 }, { visor: .9, duration: .07 }, { visor: .2, duration: .1 }, { visor: .5, duration: .2 }] }, .98);
-          tl.set(r.st, { luz: "#ff4a3a" }, 1);
-          tl.to(r.st, { cabeza: 8, duration: .4, ease: "power2.out" }, 1);
+          tl.call(() => { golpe(r.st.x + 240, 1.2); chispas(r.st.x + 320, S - 40); flotar(r.st.x + 240, S - 200, "−100"); }, null, .72);
+          tl.to(r.st, { rot: 79, duration: .12, ease: "power1.out" }, .72).to(r.st, { rot: 84, duration: .3, ease: "bounce.out" });
+          tl.to(r.st, { keyframes: [{ visor: .1, duration: .07 }, { visor: .9, duration: .07 }, { visor: .2, duration: .1 }, { visor: .5, duration: .2 }] }, .75);
+          tl.set(r.st, { luz: "#ff4a3a" }, .8);
+          tl.to(r.st, { cabeza: 8, duration: .4, ease: "power2.out" }, .8);
           return tl;
         },
         bucle() {
           const r = P(), tl = gsap.timeline();
           [0, 1, 2].forEach(k => {
-            tl.call(() => flotar(r.st.x + 120 + k * 120, S + FONDO_BARRANCO - 160 - k * 50, "−100", "#c2412d", 54), null, k * .7);
+            tl.call(() => flotar(r.st.x + 120 + k * 140, S - 200 - k * 60, "−100", "#c2412d", 54), null, k * .7);
             tl.to(r.st, { keyframes: [{ visor: .2, duration: .06 }, { visor: .6, duration: .1 }] }, k * .7);
           });
           return tl;
@@ -569,51 +557,49 @@ window.Lab = (() => {
       },
     },
 
-    cuerda: {
+    recorte: {
       foco: 7050,
-      preparar() {
-        Object.assign(P().st, { x: 6880 });
-        gsap.set(estacaG, { y: -520, opacity: 0 });
-      },
+      preparar() { Object.assign(P().st, { x: SALIDA - 40 }); },
       inicio() { return gsap.timeline(); },
       cues: {
-        estaca() {
-          const r = P(), tl = gsap.timeline();
-          tl.to(estacaG, { opacity: 1, duration: .1 }, 0);
-          tl.to(estacaG, { y: 0, duration: .5, ease: "power3.in" }, 0);
-          tl.call(() => golpe(ESTACA, .6), null, .5);
-          tl.set(cuerdaEst, { visible: 1 }, .6);
-          tl.to(cuerdaTrazo, { attr: { opacity: 1 }, duration: .3 }, .6);
-          tl.to(capas.nota, { opacity: 1, duration: .5 }, .9);
-          tl.to(r.st, { cabeza: 12, dir: 1, duration: .4 }, .6).to(r.st, { cabeza: 0, duration: .5 }, 1.3);
+        tope() {
+          const tl = gsap.timeline();
+          tl.to(capas.recorte, { opacity: 1, duration: .5 }, 0);
+          tl.to(capas.nota, { opacity: 1, duration: .5 }, .2);
+          monedas.forEach((m, i) => tl.from(m, { y: S - 400, opacity: 0, duration: .45, ease: "bounce.out" }, .2 + i * .08));
+          monedas.forEach((m, i) => tl.call(() => { m._flota = gsap.to(m, { y: S - 162, duration: .9, yoyo: true, repeat: -1, ease: "sine.inOut" }); }, null, 1 + i * .12));
           return tl;
         },
         sube() {
-          const r = P(), tl = gsap.timeline();
-          tl.add(R.andar(r, ESTACA + CUERDA - 30, 2.4, { ease: "power1.inOut" }), 0);
-          tl.to(barraNota, { attr: { y: 296, height: 170 }, duration: 2.4, ease: "power1.inOut" }, 0);
+          const r = P(), tl = gsap.timeline(), x0 = SALIDA - 40, x1 = TOPE - 20, T = 2.6;
+          tl.add(R.andar(r, x1, T, { ease: "none" }), 0);
+          monedas.forEach((m, i) => {
+            const t = Math.max(0, (m._x - 30 - x0) / (x1 - x0) * T);
+            tl.call(() => m._flota && m._flota.kill(), null, t);
+            tl.to(m, { x: TABLON, y: 300, scale: .4, rotation: 180, duration: .55, ease: "power2.in" }, t);
+            tl.to(m, { opacity: 0, duration: .1 }, t + .5);
+            tl.to(barraNota, { attr: { y: 466 - 34 * (i + 1), height: 34 * (i + 1) }, duration: .25 }, t + .55);
+          });
           return tl;
         },
-        tensa() {
+        pasa() {
           const r = P(), tl = gsap.timeline();
-          tl.to(cuerdaEst, { tension: 1, duration: .25 }, 0);
-          tl.set(cuerdaTrazo, { attr: { stroke: "#c2412d" } }, .2);
-          tl.add(R.pose(r, { hA: -40, kA: 30, hB: 34, kB: 20, sA: 50, eA: -20, sB: 60, eB: -20 }, { dur: .4 }), 0);
-          tl.to(r.st, { inclin: 18, temblor: 3, x: "+=24", duration: .5, ease: "power2.out" }, 0);
-          tl.to(igual, { opacity: 1, duration: .2 }, .4);
-          tl.to(igual, { opacity: .3, duration: .3, yoyo: true, repeat: 3 }, .6);
-          tl.to(barraNota, { fill: "#c2412d", duration: .2 }, .4);
-          tl.to(r.st, { cabeza: 14, duration: .5 }, 1.3);
+          tl.add(R.andar(r, TOPE + 130, 1.6, { ease: "power1.inOut" }), 0);
+          tl.to(igual, { opacity: 1, duration: .2 }, .9);
+          tl.to(igual, { opacity: .3, duration: .3, yoyo: true, repeat: 3 }, 1.1);
+          tl.to(barraNota, { fill: "#c2412d", duration: .2 }, .9);
+          tl.to(r.st, { keyframes: [{ cabeza: 12, duration: .3 }, { cabeza: -8, duration: .35 }, { cabeza: 10, duration: .3 }, { cabeza: 0, duration: .3 }] }, 1.7);
+          tl.add(R.pose(r, { sA: -40, eA: -110, sB: -30, eB: -110 }, { dur: .3 }), 1.7);
+          tl.to(r.st, { wB: 0, duration: .4 }, 2.8);
           return tl;
         },
-        atras() {
+        vuelve() {
           const r = P(), tl = gsap.timeline();
-          tl.to(r.st, { temblor: 0, inclin: 0, wP: 0, wB: 0, duration: .4 }, 0);
-          tl.to(cuerdaEst, { tension: 0, duration: .5 }, .2);
-          tl.set(cuerdaTrazo, { attr: { stroke: "#e0a530" } }, .3);
+          tl.to(r.st, { dir: -1, duration: .35 }, 0);
+          tl.add(R.andar(r, TOPE - 30, 1.3), .35);
+          tl.to(r.st, { dir: 1, duration: .35 }, 1.7);
           tl.to(barraNota, { fill: "#3fb7a6", duration: .3 }, .4);
           tl.to(igual, { opacity: 0, duration: .3 }, .4);
-          tl.to(r.st, { keyframes: [{ cabeza: 9, duration: .25 }, { cabeza: 0, duration: .25 }, { cabeza: 7, duration: .22 }, { cabeza: 0, duration: .3 }] }, .8);
           return tl;
         },
       },
@@ -751,12 +737,15 @@ window.Lab = (() => {
     },
   };
 
-  /* ---------- control desde la presentación ---------- */
-  let maestro = gsap.timeline({ paused: true }), actual = null, lanzadas = [];
+  /* ---------- control desde la presentación ----------
+     La animación arranca en cuanto aparece la página: primero «inicio» y después cada «cue» en orden,
+     una tras otra (con una pausa breve), mientras quien presenta va contando la página. */
+  let maestro = gsap.timeline({ paused: true }), actual = null;
+  const PAUSA = .45;
   function entrar(nombre) {
     maestro.kill();
     reiniciar();
-    actual = nombre; lanzadas = [];
+    actual = nombre;
     const e = escenas[nombre];
     cam.x = e.foco;
     cam.cielo = e.cielo || 0;
@@ -765,24 +754,17 @@ window.Lab = (() => {
     aplicarCamara();
     bipi.render(0);
   }
-  function iniciar() {
+  function montar() {
     const e = escenas[actual];
-    if (e.inicio) maestro.add(e.inicio(), 0);
-    maestro.play();
+    if (e.inicio) maestro.add(e.inicio(), .3);
+    for (const c of Object.keys(e.cues)) maestro.add(e.cues[c](), maestro.duration() + PAUSA);
   }
-  function cue(nombre) {
-    const e = escenas[actual];
-    if (!e || !e.cues[nombre] || lanzadas.includes(nombre)) return;
-    lanzadas.push(nombre);
-    maestro.add(e.cues[nombre](), Math.max(maestro.time(), Math.min(maestro.duration(), maestro.time() + 0.05)));
-    maestro.play();
-  }
-  function completarActual(lista) {
-    const e = escenas[actual];
-    for (const c of lista || Object.keys(e.cues)) if (!lanzadas.includes(c)) { lanzadas.push(c); maestro.add(e.cues[c](), maestro.duration()); }
+  function iniciar() { montar(); maestro.play(); }
+  function completar() {
+    montar();
     maestro.progress(1, true);
     if (actual === "meta") cam.seguir = true;
   }
 
-  return { construir, entrar, iniciar, cue, completar: completarActual, escenas };
+  return { construir, entrar, iniciar, completar, escenas };
 })();

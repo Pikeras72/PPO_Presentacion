@@ -63,12 +63,12 @@ body { -webkit-font-smoothing: antialiased; }
 #pagina .c { opacity: 0; transition: opacity .18s ease-out; }
 #pagina .c.v { opacity: 1; }
 #pagina .cuerpo s { text-decoration: none; position: relative; color: #6a6a74; }
-#pagina .cuerpo s::after { content: ""; position: absolute; left: -4px; right: -4px; top: 54%; height: 4px; background: #2a2a33; border-radius: 2px; transform: scaleX(0) rotate(-4deg); transform-origin: left; transition: transform .3s ease-out; }
-#pagina .cuerpo s.tachado::after { transform: scaleX(1) rotate(-4deg); }
+#pagina .cuerpo s::after { content: ""; position: absolute; left: -4px; right: -4px; top: 54%; height: 4px; background: #2a2a33; border-radius: 2px; transform: rotate(-4deg); }
 #pagina .cuerpo em { font-style: normal; color: var(--tinta-roja); }
 #pagina .cuerpo .grande { font-family: var(--f-titulo); font-size: 64px; color: var(--tinta-roja); }
 #pagina .cuerpo ol { list-style: none; margin-top: 8px; }
 #pagina .cuerpo li + li { margin-top: 16px; }
+#pagina .cuerpo li .sin { display: block; font-size: 36px; color: #7a7a84; }
 #pagina .cuerpo li b { font-family: var(--f-titulo); font-weight: 400; color: var(--naranja); }
 
 /* ===================== La tableta ===================== */
@@ -142,7 +142,21 @@ body { -webkit-font-smoothing: antialiased; }
 #term .hueco { border: 3px dashed #5f7684; border-radius: 18px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: var(--tenue); overflow: hidden; background: rgba(255, 255, 255, .03); }
 #term .hueco p:first-child { font-weight: 700; animation: cursor 1.8s steps(1) infinite; }
 #term .hueco.cargado { border-style: solid; background: #ffffff; }
-#term .hueco.cargado > p { display: none; }
+#term .hueco { position: relative; }
+#term .hueco.cargado > p:not(.nb) { display: none; }
+#term .hueco .nb { position: absolute; right: 14px; bottom: 8px; font-size: 22px; font-weight: 700; letter-spacing: 2px; color: var(--mostaza); animation: none !important; background: rgba(22, 35, 44, .85); padding: 2px 10px; border-radius: 8px; }
+#term .hueco p:first-child.nb { animation: none; }
+#term .graficas { display: flex; gap: 60px; align-items: flex-start; margin-top: 18px; }
+#term .ecuacion { display: grid; grid-template-columns: var(--col, 300px) 1fr; column-gap: 26px; align-items: center; margin-top: 16px; }
+#term .ecuacion .et { font-family: var(--f-titulo); font-size: 36px; color: var(--tenue); }
+#term .ecuacion .f { display: inline-block; justify-self: start; border: 3px solid var(--turquesa); border-radius: 16px; padding: 6px 26px; font-size: 46px; font-weight: 700; color: #ffffff; white-space: nowrap; }
+#term .ecuacion.peq .f { font-size: 34px; border-color: rgba(169, 188, 198, .4); padding: 2px 20px; }
+#term .ecuacion .f.viejo { color: var(--tenue); font-weight: 400; }
+#term .ecuacion .nuevo { color: var(--mostaza); }
+#term sub, #term sup { font-size: .6em; line-height: 0; }
+#term .leyenda { margin-top: 26px; }
+#term .leyenda p { margin-top: 14px; }
+#term .leyenda b { display: inline-block; min-width: 300px; color: var(--mostaza); }
 #term .hueco img, #term .hueco video { width: 100%; height: 100%; object-fit: contain; }
 
 #term .consulta .etq { font-family: var(--f-titulo); font-size: 34px; letter-spacing: 2px; color: var(--naranja); }

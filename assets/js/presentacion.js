@@ -1,5 +1,6 @@
-/* Bipi y las cuatro piezas — navegación, cuaderno escrito a mano, tableta de campo y vista de ponente.
-   Teclas: → / espacio / AvPág avanzar (si algo se está escribiendo, lo completa) · ← / RePág volver ·
+/* Bipi y las cuatro piezas — navegación, cuaderno de Bipi, tableta de campo y vista de ponente.
+   El texto aparece completo al instante; las animaciones del robot arrancan al entrar cada página.
+   Teclas: → / espacio / AvPág avanzar · ← / RePág volver ·
            A / B / C responder la votación · F pantalla completa · P vista de ponente · M pausar efectos · H ocultar progreso. */
 (() => {
   "use strict";
@@ -26,134 +27,20 @@
   const pagina = document.querySelector("#pagina .contenido");
   const negro = document.getElementById("negro");
 
-  /* ---------- máquina de escribir de la terminal ---------- */
-  const cursor = document.createElement("span"); cursor.className = "cursor";
-  function teclear(raiz, cps = 95) {
-    const eventos = [];
-    (function recorrer(n) {
-      for (const h of [...n.childNodes]) {
-        if (h.nodeType === 3) {
-          if (!h.textContent.trim()) continue;
-          eventos.push({ t: "txt", n: h, s: h.textContent, i: 0 }); h.textContent = "";
-        } else if (h.nodeType === 1) {
-          if (h.hidden) continue;
-          if (h.matches("svg, .hueco, .ops")) { h.classList.add("mostrar"); eventos.push({ t: "ver", el: h }); }
-          else recorrer(h);
-        }
-      }
-    })(raiz);
-    let k = 0, acumulado = 0, ultimo = performance.now(), espera = 0, vivo = true;
-    const ctl = { activo: true, fin, alTerminar: null };
-    function ver(el, inmediato) {
-      el.classList.add("v");
-      el.querySelectorAll?.(".trazo").forEach(p => {
-        const L = p.getTotalLength ? p.getTotalLength() : 0;
-        if (!L) return;
-        if (inmediato) gsap.set(p, { strokeDasharray: "none" });
-        else gsap.fromTo(p, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: 1.1, ease: "power2.inOut", onComplete: () => gsap.set(p, { strokeDasharray: "none" }) });
-      });
-      if (el.matches(".hueco")) cargarMedia(el);
-    }
-    function paso(ahora) {
-      if (!vivo) return;
-      const dt = ahora - ultimo; ultimo = ahora;
-      if (espera > 0) { espera -= dt; requestAnimationFrame(paso); return; }
-      acumulado += dt * cps / 1000;
-      while (k < eventos.length && acumulado >= 1) {
-        const e = eventos[k];
-        if (e.t === "ver") { ver(e.el); e.el.after(cursor); k++; espera = 250; acumulado = 0; break; }
-        const n = Math.min(Math.floor(acumulado), e.s.length - e.i);
-        e.i += n; acumulado -= n;
-        e.n.textContent = e.s.slice(0, e.i);
-        e.n.after(cursor);
-        if (e.i >= e.s.length) { k++; espera = 55; acumulado = 0; break; }
-      }
-      if (k >= eventos.length) return terminar();
-      requestAnimationFrame(paso);
-    }
-    function terminar() {
-      vivo = false; ctl.activo = false;
-      raiz.appendChild(cursor);
-      if (ctl.alTerminar) ctl.alTerminar();
-    }
-    function fin() {
-      if (!vivo) return;
-      for (; k < eventos.length; k++) {
-        const e = eventos[k];
-        if (e.t === "txt") e.n.textContent = e.s; else ver(e.el, true);
-      }
-      terminar();
-    }
-    if (!eventos.length) { ctl.activo = false; vivo = false; return ctl; }
-    requestAnimationFrame(paso);
-    return ctl;
+  /* ---------- aparición de bloques (sin efecto de escritura) ---------- */
+  function ver(el, inmediato) {
+    el.querySelectorAll(".trazo").forEach(p => {
+      const L = p.getTotalLength ? p.getTotalLength() : 0;
+      if (!L || inmediato) return;
+      gsap.fromTo(p, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: .9, ease: "power2.inOut", onComplete: () => gsap.set(p, { strokeDasharray: "none" }) });
+    });
+    el.querySelectorAll(".hueco").forEach(cargarMedia);
+    if (el.matches(".hueco")) cargarMedia(el);
   }
-
-  /* ---------- escritura a mano del diario ---------- */
-  function escribirDiario(cont, op) {
-    const cola = [];
-    const envolver = (nodo, enTitulo) => {
-      for (const h of [...nodo.childNodes]) {
-        if (h.nodeType === 3) {
-          if (!h.textContent.trim() && h.textContent.includes("\n")) continue;
-          const f = document.createDocumentFragment();
-          for (const ch of h.textContent.replace(/\s+/g, " ")) {
-            const sp = document.createElement("span"); sp.className = "c"; sp.textContent = ch; f.append(sp);
-            cola.push({ t: "c", el: sp, ch, titulo: enTitulo });
-          }
-          h.replaceWith(f);
-        } else if (h.nodeType === 1) {
-          if (h.matches("i[data-cue]")) { cola.push({ t: "cue", nombre: h.dataset.cue, pausa: +(h.dataset.pausa || 350) }); continue; }
-          envolver(h, enTitulo);
-          if (h.tagName === "S") cola.push({ t: "tachar", el: h });
-          if (["P", "LI"].includes(h.tagName)) cola.push({ t: "pausa", ms: 300 });
-        }
-      }
-    };
-    const dia = cont.querySelector(".dia"), h2 = cont.querySelector("h2"), sub = cont.querySelector(".subrayado path"), cuerpo = cont.querySelector(".cuerpo");
-    envolver(h2, true);
-    cola.push({ t: "subrayar" });
-    cola.push({ t: "pausa", ms: 350 });
-    envolver(cuerpo, false);
-    const L = sub.getTotalLength();
-    gsap.set(sub, { strokeDasharray: L, strokeDashoffset: L });
-    gsap.set(dia, { opacity: 0 });
-
-    let k = 0, vivo = true, temporizador = null;
-    const ctl = { activo: true, fin };
-    gsap.to(dia, { opacity: 1, duration: .5 });
-    const siguiente = () => {
-      if (!vivo) return;
-      if (k >= cola.length) { vivo = false; ctl.activo = false; return; }
-      const e = cola[k++];
-      let ms = 0;
-      if (e.t === "c") {
-        e.el.classList.add("v");
-        const base = e.titulo ? 34 : 27;
-        ms = base + (Math.random() - 0.5) * 22;
-        if (",;:".includes(e.ch)) ms += 140;
-        if (".!?…".includes(e.ch)) ms += 260;
-      } else if (e.t === "cue") { op.cue(e.nombre); ms = e.pausa; }
-      else if (e.t === "tachar") { setTimeout(() => e.el.classList.add("tachado"), 120); ms = 420; }
-      else if (e.t === "subrayar") { gsap.to(sub, { strokeDashoffset: 0, duration: .5, ease: "power2.out" }); ms = 300; }
-      else if (e.t === "pausa") ms = e.ms;
-      temporizador = setTimeout(siguiente, ms);
-    };
-    function fin() {
-      if (!vivo) return;
-      vivo = false; ctl.activo = false; clearTimeout(temporizador);
-      const pendientes = [];
-      for (; k < cola.length; k++) {
-        const e = cola[k];
-        if (e.t === "c") e.el.classList.add("v");
-        else if (e.t === "tachar") e.el.classList.add("tachado");
-        else if (e.t === "cue") pendientes.push(e.nombre);
-      }
-      gsap.killTweensOf([sub, dia]); gsap.set(sub, { strokeDashoffset: 0 }); gsap.set(dia, { opacity: 1 });
-      op.completar(pendientes);
-    }
-    temporizador = setTimeout(siguiente, op.retraso || 500);
-    return ctl;
+  function mostrarBloques(bloques, inmediato) {
+    bloques = bloques.filter(Boolean);
+    bloques.forEach(b => ver(b, inmediato));
+    if (!inmediato) gsap.fromTo(bloques, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .35, stagger: .08, ease: "power2.out", clearProps: "transform" });
   }
 
   /* ---------- medios de los huecos ---------- */
@@ -209,19 +96,13 @@
   function montarTerminal(i, k, instantaneo) {
     const s = escenas[i];
     const tit = s.dataset.titulo;
-    term.innerHTML = `<div class="cab"><span>TABLETA DE CAMPO · PROYECTO BIPI</span><span>N. FERRER · I. SANZ</span></div>`
+    term.innerHTML = `<div class="cab"><span>TABLETA DE CAMPO · PROYECTO BIPI</span><span>PPO · APRENDIZAJE POR REFUERZO</span></div>`
       + (tit ? `<h3>${tit}</h3>` : "")
       + [...s.children].filter(c => !c.matches(".notas")).map(c => c.outerHTML).join("");
     visibilidadBloques(k);
-    if (instantaneo) {
-      term.querySelectorAll(".hueco").forEach(cargarMedia);
-      term.appendChild(cursor);
-      escritorGrupo = null;
-      return;
-    }
-    // la cabecera y el título se teclean, después los bloques del paso actual
-    const nuevos = [term.querySelector("h3"), ...term.querySelectorAll(`[data-paso="${k}"]`)].filter(Boolean);
-    escribirBloques(nuevos);
+    const visibles = [...term.querySelectorAll("[data-paso]")].filter(b => !b.classList.contains("oculto"));
+    if (instantaneo) { mostrarBloques(visibles, true); return; }
+    mostrarBloques([term.querySelector("h3"), ...visibles], false);
   }
   function visibilidadBloques(k) {
     term.querySelectorAll("[data-paso]").forEach(b => {
@@ -229,33 +110,6 @@
       b.classList.toggle("oculto", !(+b.dataset.paso <= k && k <= hasta));
     });
   }
-  function escribirBloques(bloques) {
-    // teclea varios bloques seguidos; los que esperan turno quedan ocultos hasta entonces
-    const cola = [...bloques];
-    cola.forEach(b => { b.style.visibility = "hidden"; });
-    let actual = null;
-    const ultimo = bloques[bloques.length - 1];
-    const uno = () => {
-      const b = cola.shift();
-      if (!b) { actual = null; if (ultimo) ultimo.appendChild(cursor); return; }
-      b.style.visibility = "";
-      actual = teclear(b, b.matches("h3") ? 70 : 95);
-      actual.alTerminar = uno;
-      if (!actual.activo) uno();
-    };
-    escritorGrupo = {
-      get activo() { return !!(actual && actual.activo) || cola.length > 0; },
-      fin() {
-        if (actual) actual.fin();
-        while (cola.length) { const b = cola.shift(); b.style.visibility = ""; teclear(b).fin(); }
-        actual = null;
-        if (ultimo) ultimo.appendChild(cursor);
-      },
-    };
-    uno();
-  }
-  let escritorGrupo = null;
-
   function montarDiario(i, instantaneo) {
     const s = escenas[i];
     Lab.entrar(s.dataset.anim);
@@ -266,16 +120,12 @@
     pagina.append(dia, h2);
     pagina.insertAdjacentHTML("beforeend", `<svg class="subrayado" viewBox="0 0 590 24" preserveAspectRatio="none"><path d="M4 14 C 90 4, 190 22, 300 12 S 500 6, 586 15"/></svg>`);
     pagina.append(cuerpo);
-    gsap.fromTo("#pagina", { x: 60, opacity: 0, rotation: 3 }, { x: 0, opacity: 1, rotation: 1.5, duration: instantaneo ? 0 : .7, ease: "power3.out" });
-    const op = { cue: n => Lab.cue(n), completar: lista => Lab.completar(lista), retraso: 700 };
-    if (instantaneo) {
-      Lab.iniciar();
-      const e = escribirDiario(pagina, op); e.fin();
-      escritorGrupo = null;
-      return;
-    }
+    gsap.fromTo("#pagina", { x: 60, opacity: 0, rotation: 3 }, { x: 0, opacity: 1, rotation: 1.5, duration: instantaneo ? 0 : .6, ease: "power3.out" });
+    const sub = pagina.querySelector(".subrayado path"), L = sub.getTotalLength();
+    if (instantaneo) { Lab.completar(); return; }
+    gsap.fromTo(sub, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: .5, delay: .4, ease: "power2.out" });
+    gsap.from(pagina.querySelectorAll(".cuerpo > *"), { opacity: 0, y: 10, duration: .35, stagger: .08, delay: .3, ease: "power2.out" });
     Lab.iniciar();
-    escritorGrupo = escribirDiario(pagina, op);
   }
 
   /* ---------- navegación ---------- */
@@ -284,8 +134,6 @@
     const antes = cur;
     const deTerminal = antes >= 0 && tipo(antes) === "terminal";
     cur = n; paso = Math.min(k, pasosMax[n]);
-    if (escritorGrupo && escritorGrupo.activo) escritorGrupo.fin();
-    escritorGrupo = null;
     actualizar();
 
     if (tipo(n) === "terminal") {
@@ -310,12 +158,11 @@
 
   function siguiente() {
     if (ocupado || cur < 0) return;
-    if (escritorGrupo && escritorGrupo.activo) { escritorGrupo.fin(); return; }
     if (tipo(cur) === "terminal" && paso < pasosMax[cur]) {
       paso++;
       const b = [...term.querySelectorAll(`[data-paso="${paso}"]`)];
       visibilidadBloques(paso);
-      escribirBloques(b);
+      mostrarBloques(b, false);
       actualizar();
       return;
     }
@@ -339,7 +186,7 @@
     v.textContent = op === ok ? `Respuesta ${op}: ¡correcto!` : `Respuesta ${op}: no. La buena era la ${ok}.`;
     v.className = "veredicto " + (op === ok ? "" : "alerta");
     j.hidden = false;
-    escribirBloques([v, j]);
+    mostrarBloques([v, j], false);
     gsap.fromTo(c.querySelector(op === ok ? ".correcta" : ".mal"), { scale: 1.12 }, { scale: 1, duration: .5, ease: "elastic.out(1, .4)" });
   }
   term.addEventListener("click", e => {
