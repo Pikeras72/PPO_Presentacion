@@ -9,7 +9,7 @@
 <link rel="preload" href="assets/fonts/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/estilo.css?v=20261213g">
+<link rel="stylesheet" href="assets/css/estilo.css?v=20261214a">
 </head>
 <body>
 
@@ -180,6 +180,7 @@ Mientras Bipi se enciende, da unos pasos y se cae: «Bipi empieza sin saber nada
     <div class="fila"><span class="k">DECIDE</span><p>4 órdenes, una por motor (caderas y rodillas),<br>cada una entre −1 y 1 (la ACCIÓN a)</p></div>
     <div class="fila"><span class="k">RECIBE</span><p>puntos si avanza · −100 si se cae</p></div>
     <div class="fila dest"><span class="k">META</span><p>300 puntos</p></div>
+    <figure class="entorno-real"><img src="media/entorno_real.gif" alt="BipedalWalker-v3 con acciones al azar: arranca y se cae hacia atrás"><figcaption>el entorno real · acciones al azar</figcaption></figure>
   </div>
   <div class="b" data-paso="1">
     <div class="fila dest"><span class="k">SU CEREBRO</span><p>la POLÍTICA π<sub>θ</sub>(a|s): en cada situación,<br>qué probabilidad le da a cada movimiento</p></div>
@@ -204,13 +205,13 @@ Fuentes: «2. Introducción al Aprendizaje por Refuerzo», diap. 14 y 16 · «3.
     <div class="fila" style="--col:300px"><span class="k">«PROXIMAL»</span><p>cada mejora deja la política nueva próxima a la anterior:<br>aprende a pasos seguros, sin cambiar de golpe</p></div>
   </div>
   <div class="b" data-paso="1">
-    <div class="fila dest" style="--col:300px"><span class="k">SU IDEA NUEVA</span><p>el RECORTE: no premia los cambios que pasan de un tope.<br>Gracias a él puede repasar cada lote varias veces</p></div>
+    <div class="fila dest" style="--col:300px"><span class="k">SU IDEA NUEVA</span><p>el RECORTE: los cambios que pasan de un tope ya no suman nota.<br>Gracias a él puede repasar cada lote varias veces</p></div>
     <div class="fila" style="--col:300px"><span class="k">LO QUE REÚNE</span><p>el actor-crítico, la ventaja y la entropía ya existían.<br>PPO es el conjunto, con el recorte como pieza propia</p></div>
     <div class="fila" style="--col:300px"><span class="k">HOY</span><p>construiremos PPO idea a idea. Cada idea será una pieza<br>que se le instala a Bipi y añade un término a la fórmula</p></div>
   </div>
   <aside class="notas">Pantalla 3 · Presenta: [por asignar] · 40 s · Notebook: —
 «Antes de seguir, qué es PPO. Son las siglas de Proximal Policy Optimization, un método actor-crítico que ajusta la política, el cerebro de Bipi, para que gane más puntos. Aprende con un ciclo: camina un rato, guarda lo que le pasa y mejora con eso. Y es "proximal" porque cada mejora deja la política nueva cerca de la anterior: aprende a pasos seguros.»
-Clic: «¿Qué tiene de nuevo? El recorte: deja de premiar los cambios que pasan de un tope, y gracias a eso puede repasar cada lote varias veces sin romperse. El actor-crítico, la ventaja y la entropía ya existían. PPO es el conjunto, y su pieza propia es el recorte. Hoy vamos a construir PPO idea a idea: cada idea será una pieza que le instalamos a Bipi y que añade un término a la fórmula.»
+Clic: «¿Qué tiene de nuevo? El recorte: los cambios que pasan de un tope ya no suman nota, y gracias a eso puede repasar cada lote varias veces sin romperse. El actor-crítico, la ventaja y la entropía ya existían. PPO es el conjunto, y su pieza propia es el recorte. Hoy vamos a construir PPO idea a idea: cada idea será una pieza que le instalamos a Bipi y que añade un término a la fórmula.»
 Si preguntan: lo publicaron Schulman y otros en 2017. El método completo es el Algoritmo 1 del paper. Es un método on-policy de gradiente de política, de la familia actor-crítico.
 Fuentes: «Proximal Policy Optimization», resumen, §1, §3 y §5 (Algoritmo 1) · «Métodos Aproximados Basados en Gradiente», diap. 162–173.</aside>
 </section>
@@ -247,7 +248,7 @@ Fuentes: «Proximal Policy Optimization», resumen, §1, §3 y §5 (Algoritmo 1)
     <div class="tarjeta der actual b" data-paso="3" data-hasta="3">
       <div class="tcab"><svg viewBox="0 0 200 300"><use href="#proto-bipi"/></svg><div><p class="nom">BIPI · PPO</p><p class="anio">2017</p></div></div>
       <p class="et">CÓMO LO MEJORA</p>
-      <p>la misma idea de no alejarse, pero sin límite que comprobar: recorta el premio. Cálculo sencillo y repasa cada lote varias épocas</p>
+      <p>la misma idea de no alejarse, pero sin límite que comprobar: recorta la nota. Cálculo sencillo y repasa cada lote varias épocas</p>
       <p class="f">máx Ê[ mín( r·Â , recorte(r, 1−ε, 1+ε)·Â ) ]</p>
       <p class="et bien">RESULTADO</p>
       <p>en robótica simulada supera a TRPO y A2C en casi todas las tareas del paper, y es mucho más simple</p>
@@ -257,7 +258,7 @@ Fuentes: «Proximal Policy Optimization», resumen, §1, §3 y §5 (Algoritmo 1)
 «Antes de PPO hubo varios intentos de enseñar una política. El primero, REINFORCE (Williams, 1992): Bipi juega un intento entero y luego refuerza todo lo que hizo en proporción a los puntos totales. El problema es que esos puntos dependen mucho del azar, así que aprende a trompicones y necesita muchísimos intentos.»
 Clic: «El actor-crítico lo mejora. Un crítico aprende a predecir cuántos puntos son normales en cada situación, y en vez de los puntos totales se usa la ventaja: cuánto mejor o peor de lo normal salió. Hay mucho menos ruido. La idea es de Barto, Sutton y Anderson (1983) y su versión moderna con redes, A2C y A3C, es de 2016. Pero no controla cuánto cambia la política: un paso grande la hunde, y cada lote se usa una sola vez.»
 Clic: «TRPO (Schulman y otros, 2015) ataca justo eso: la política nueva no puede alejarse de la anterior más de un límite, medido con la divergencia KL. Funciona, pero cumplir ese límite exige cálculos de segundo orden, es complejo y lento, y no admite que el actor y el crítico compartan la misma red.»
-Clic: «PPO (Schulman y otros, 2017) mantiene la idea de no alejarse, pero sin límite que comprobar: recorta el premio por alejarse. Se calcula con un gradiente normal y permite repasar cada lote varias épocas. En el paper, en robótica simulada, supera a TRPO y A2C en casi todas las tareas. Cada uno arregló el fallo del anterior, y PPO junta lo bueno de todos.»
+Clic: «PPO (Schulman y otros, 2017) mantiene la idea de no alejarse, pero sin límite que comprobar: deja de dar nota por alejarse más. Se calcula con un gradiente normal y permite repasar cada lote varias épocas. En el paper, en robótica simulada, supera a TRPO y A2C en casi todas las tareas. Cada uno arregló el fallo del anterior, y PPO junta lo bueno de todos.»
 Matiz: TRPO hace una sola actualización por lote. Las fórmulas son orientativas: REINFORCE usa el retorno G, el actor-crítico la ventaja Â, TRPO el objetivo sustituto Ê[r·Â] con restricción de KL y PPO el objetivo recortado. La KL mide cuánto se diferencian dos distribuciones de probabilidad: aquí, lo que haría la política nueva frente a la vieja en cada estado.
 Fuentes: Williams (1992) · Barto, Sutton y Anderson (1983) · Mnih y otros (2016), A3C · «Trust Region Policy Optimization» (2015) · «Proximal Policy Optimization», §1, §2 y §6.1 · «Métodos Aproximados Basados en Gradiente», diap. 157, 162–165 y 167–169.</aside>
 </section>
@@ -345,13 +346,13 @@ Fuentes: «Métodos Aproximados Basados en Gradiente», diap. 167 · «Proximal 
   <p class="dia">Día 4</p>
   <h2>¡Se acabaron las monedas!</h2>
   <div class="cuerpo">
-    <p>Hoy hay monedas en el camino: cada una es premio por cambiar en la buena dirección.</p>
+    <p>Hoy hay monedas en el camino: cada una suma nota por cambiar en la buena dirección.</p>
     <p>Pero solo llegan hasta la línea del tope. Puedo pasarla… pero ahí ya no gano nada.</p>
     <p>Entonces, ¿para qué pasarme?</p>
   </div>
   <aside class="notas">Pantalla 9 · Presenta: [por asignar] · 30 s
 Mientras se ve: «Lo que Bipi recorre aquí no son metros: es cuánto cambia su forma de andar, el r de antes. La línea de salida es r = 1, sin cambios. Las monedas son la nota que gana al cambiar en la buena dirección, y solo hay hasta el tope, r = 1,2. Bipi puede pasar la línea, nadie se lo prohíbe, pero allí la nota ya no sube. Así que no tiene ningún motivo para pasarse.»
-Diferencia con TRPO: TRPO es como atarle una cuerda (prohíbe alejarse). PPO no prohíbe nada, solo quita el premio por alejarse más.
+Diferencia con TRPO: TRPO es como atarle una cuerda (prohíbe alejarse). PPO no prohíbe nada, solo deja de dar nota por alejarse más.
 Pieza instalada: un indicador en el pecho. Su aguja es r: sube mientras Bipi cambia, y al pasar el tope entra en la zona roja, pero la nota del tablón ya no sube.</aside>
 </section>
 
@@ -362,7 +363,7 @@ Pieza instalada: un indicador en el pecho. Su aguja es r: sube mientras Bipi cam
     <div class="ecuacion"><span class="et">AHORA</span><p class="f">L<sup>CLIP</sup> = Ê[ mín( r · Â , <b class="nuevo">recorte(r, 1−ε, 1+ε)</b> · Â ) ]</p></div>
   </div>
   <div class="b" data-paso="0" data-hasta="0">
-    <div class="fila dest"><span class="k">RECORTE</span><p>con ε = 0,2, r solo puntúa entre 0,8 y 1,2: no limita<br>cuánto cambia Bipi, sino el PREMIO por cambiar más</p></div>
+    <div class="fila dest"><span class="k">RECORTE</span><p>se recorta r: si salió bien (Â &gt; 0), no puntúa pasado 1,2<br>y si salió mal (Â &lt; 0), no puntúa por debajo de 0,8</p></div>
   </div>
   <div class="b" data-paso="0">
     <div class="graficas">
@@ -396,12 +397,12 @@ Pieza instalada: un indicador en el pecho. Su aguja es r: sube mientras Bipi cam
   </div>
   <div class="b" data-paso="1">
     <div class="fila dest"><span class="k">EL MÍNIMO</span><p>PPO calcula la nota con y sin recorte y se queda con la MÁS BAJA</p></div>
-    <div class="fila"><span class="k">RESULTADO</span><p>lo bueno deja de premiarse pasado el tope<br>y un error que se ha disparado se corrige entero</p></div>
+    <div class="fila"><span class="k">RESULTADO</span><p>lo bueno deja de sumar nota pasado el tope<br>y un error que se ha disparado se corrige entero</p></div>
   </div>
   <aside class="notas">Pantalla 10 · Presenta: [por asignar] · 1,5 min (pieza central) · Notebook: bloques 4 y 5
 «Segunda pieza, la clave de PPO. La fórmula cambia así: r · Â se compara con una versión recortada, donde r no puede valer menos de 1−ε ni más de 1+ε. Con ε = 0,2, entre 0,8 y 1,2. Ojo: no impide que Bipi cambie más. Lo que hace es que cambiar más ya no dé más nota. Esa es la diferencia con TRPO, que sí lo prohíbe.»
 Gráficas (figura 1 del paper). El punto es el inicio, r = 1. Izquierda, movimiento mejor de lo normal: la nota sube al hacerlo más probable hasta 1,2. A partir de ahí es plana, ya no hay nada que ganar y el aprendizaje deja de empujar (gradiente cero). Derecha, movimiento peor de lo normal: la nota sube al hacerlo menos probable hasta 0,8 y luego es plana. Hacia la derecha la línea baja y nunca se aplana.
-Clic: «El truco es el mínimo: PPO se queda con la nota más baja de las dos, la recortada y la sin recortar. Por eso el premio por lo bueno tiene tope, pero si un movimiento malo se ha disparado, por ejemplo r = 1,4, la penalización no se recorta y se corrige entera. Es una estimación pesimista.»
+Clic: «El truco es el mínimo: PPO se queda con la nota más baja de las dos, la recortada y la sin recortar. Por eso la nota por lo bueno tiene tope, pero si un movimiento malo se ha disparado, por ejemplo r = 1,4, la penalización no se recorta y se corrige entera. Es una estimación pesimista.»
 Ejemplo numérico si preguntan (ventaja −10): r = 1 → −10 · r = 0,8 → −8 · r = 0,5 → −8 (recortado) · r = 1,4 → −14 (no se recorta).
 Fuentes: «Métodos Aproximados Basados en Gradiente», diap. 172 · «Proximal Policy Optimization», §3 (ec. 7, figuras 1 y 2) · «PPO Web Page».</aside>
 </section>
@@ -415,7 +416,7 @@ Fuentes: «Métodos Aproximados Basados en Gradiente», diap. 172 · «Proximal 
   <div class="b" data-paso="1">
     <p class="medio alerta">NO DEL TODO.</p>
     <div class="fila"><span class="k">BAJAR α</span><p>frena todos los cambios por igual, también los buenos:<br>aprende más lento. Y un paso pequeño en θ puede<br>seguir cambiando mucho su forma de andar.</p></div>
-    <div class="fila dest"><span class="k">EL RECORTE</span><p>solo quita el premio a lo que ya ha pasado el tope.<br>No sustituye a α: se usan juntos.</p></div>
+    <div class="fila dest"><span class="k">EL RECORTE</span><p>solo quita la nota a lo que ya ha pasado el tope.<br>No sustituye a α: se usan juntos.</p></div>
     <figure class="hueco" style="height:180px; margin-top:20px" data-media="media/b5_alfa.png"><p>[ DATOS PENDIENTES · CURVAS B5 ]</p><p>Sin recorte pero con α diez veces menor, frente a PPO</p><p class="nb">NOTEBOOK · BLOQUE 6</p></figure>
   </div>
   <aside class="notas">Pantalla 11 · Presenta: [por asignar] · 45 s (sin votación) · Notebook: bloque 6
@@ -502,7 +503,7 @@ No confundir con el «bonus por curiosidad» o recompensa intrínseca (ICM, RND)
 <section class="escena" data-concepto="Algoritmo PPO completo · entornos en paralelo" data-tipo="terminal" data-titulo="TODO JUNTO: EL CICLO DE PPO">
   <div class="b" data-paso="0">
     <svg width="1600" height="350" viewBox="0 0 1600 350" style="margin-top:10px">
-      <rect class="trazo caja" x="10" y="30" width="360" height="150" rx="20"/><text x="36" y="84" font-size="40" class="tit">1. CAMINAR</text><text x="36" y="128" font-size="32">varios Bipis a la vez</text><text x="36" y="162" font-size="32">recogen un lote</text>
+      <rect class="trazo caja" x="10" y="30" width="360" height="150" rx="20"/><text x="36" y="84" font-size="40" class="tit">1. CAMINAR</text><text x="36" y="128" font-size="32">32 copias de Bipi</text><text x="36" y="162" font-size="32">recogen un lote</text>
       <path class="trazo" d="M380 105 H430 M414 91 L432 105 L414 119"/>
       <rect class="trazo caja" x="440" y="30" width="360" height="150" rx="20"/><text x="466" y="84" font-size="40" class="tit">2. EVALUAR</text><text x="466" y="128" font-size="32">el crítico calcula</text><text x="466" y="162" font-size="32">la ventaja Â</text>
       <path class="trazo" d="M810 105 H860 M844 91 L862 105 L844 119"/>
@@ -516,14 +517,14 @@ No confundir con el «bonus por curiosidad» o recompensa intrínseca (ICM, RND)
   <div class="b" data-paso="1">
     <div class="ecuacion"><span class="et">FÓRMULA</span><p class="f">L = L<sup>CLIP</sup> − c<sub>1</sub> · L<sup>VF</sup> + c<sub>2</sub> · S</p></div>
     <div class="leyenda">
-      <p><b>L<sup>CLIP</sup></b> piezas 1 y 2: repasar con r y premio con tope</p>
+      <p><b>L<sup>CLIP</sup></b> piezas 1 y 2: repasar con r y nota con tope</p>
       <p><b>− c<sub>1</sub> · L<sup>VF</sup></b> pieza 3: el crítico aprende a predecir</p>
       <p><b>+ c<sub>2</sub> · S</b> pieza 4: seguir explorando (opcional)</p>
     </div>
     <div class="fila dest" style="--col:330px"><span class="k">LO NUEVO DE PPO</span><p>el recorte, que permite repasar cada lote varias épocas.<br>El actor-crítico, la ventaja y la entropía ya existían.</p></div>
   </div>
   <aside class="notas">Pantalla 16 · Presenta: [por asignar] · 45 s · Notebook: bloque 2
-«Todo junto: varios Bipis caminan a la vez y recogen un lote. El crítico calcula la ventaja de cada movimiento. Se repasa el lote varias épocas, por minilotes, subiendo la fórmula. Se guarda la política nueva, que pasa a ser la vieja, se tira el lote y vuelta a empezar.»
+«Todo junto: 32 copias del mismo Bipi, con los mismos pesos, caminan a la vez y recogen un lote de pasos. El crítico calcula la ventaja de cada movimiento. Se repasa el lote varias épocas, por minilotes, subiendo la fórmula. Se guarda la política nueva, que pasa a ser la vieja, se tira el lote y vuelta a empezar.»
 Clic: «Y esta es la fórmula completa que hemos ido construyendo: cada término es una pieza.»
 Si preguntan: hiperparámetros del paper en robótica: T = 2048 pasos, Adam 3·10⁻⁴, 10 épocas, minilote 64, γ = 0,99, λ = 0,95, ε = 0,2. Los nuestros: [__]. Durante el entrenamiento se vigilan clip_fraction (qué parte del lote pasa el tope) y approx_kl (cuánto ha cambiado la política).
 Fuentes: «Proximal Policy Optimization», §5 (ec. 9, Algoritmo 1), §6.1 y Tabla 3.
@@ -549,6 +550,9 @@ Bipi cruza la colina (la cámara le sigue), cae la tarde y llega a la bandera de
     <div class="fila"><span class="k">UMBRAL</span><p>300 puntos (criterio de Gymnasium)</p></div>
     <div class="fila dest"><span class="k">NUESTRO BIPI</span><p>[__] puntos de media en 100 episodios</p></div>
   </div>
+  <div class="b" data-paso="1" data-hasta="2">
+    <p class="diseno">DISEÑO · cada experimento cambia un solo parámetro · 1 M de pasos · 1 semilla · recompensa sin exploración</p>
+  </div>
   <div class="b" data-paso="1" data-hasta="1">
     <div class="graficas">
       <figure class="hueco" style="width:780px; height:520px" data-media="media/b1_comparacion.png"><p>[ DATOS PENDIENTES · CURVAS B1 ]</p><p>Con recorte (ε = 0,2) y sin recorte</p><p class="nb">NOTEBOOK · BLOQUE 4</p></figure>
@@ -571,17 +575,24 @@ Bipi cruza la colina (la cámara le sigue), cae la tarde y llega a la bandera de
     </div>
     <p class="nota-pie">En el estudio original, 0,2 fue la mejor opción, por poco. Sin recorte, la media cayó por debajo de cero.</p>
   </div>
-  <div class="b" data-paso="2">
+  <div class="b" data-paso="2" data-hasta="2">
     <div class="graficas">
       <figure class="hueco" style="width:780px; height:560px" data-media="media/b3_epsilon.png"><p>[ DATOS PENDIENTES · CURVAS B3 ]</p><p>ε = 0,1 · 0,2 · 0,3</p><p class="nb">NOTEBOOK · BLOQUE 5</p></figure>
       <figure class="hueco" style="width:780px; height:560px" data-media="media/b2_epocas.png"><p>[ DATOS PENDIENTES · CURVAS B2 ]</p><p>1 época frente a 10 por lote</p><p class="nb">NOTEBOOK · BLOQUE 3</p></figure>
     </div>
   </div>
-  <aside class="notas">Pantalla 18 · Presenta: [por asignar] · 1 min · Notebook: bloques 3, 4, 5 y 8
+  <div class="b" data-paso="3">
+    <div class="fila dest"><span class="k">HEMOS VISTO</span><p>[__] completar con el notebook: recorte, épocas y α</p></div>
+    <div class="fila"><span class="k">LIMITACIONES</span><p>una sola semilla (el paper usa 3) y 1 M de pasos<br>por experimento: solo 15 actualizaciones</p></div>
+    <div class="fila"><span class="k">EN ENERO</span><p>PPO en Breakout (Atari) desde píxeles: el agente<br>aprende a ver y a decidir a la vez, con 3 semillas</p></div>
+  </div>
+  <aside class="notas">Pantalla 18 · Presenta: [por asignar] · 1 min 20 s · Notebook: bloques 3, 4, 5, 8 y 10
 Todo lo de esta pantalla sale del notebook. Describir SOLO lo que muestren nuestras curvas.
 Paso 0 (bloque 8): «Esta es la grabación real de nuestro mejor agente.» Dar la media de 100 episodios de evaluación. Decir que «resuelve» el entorno solo si supera 300.
 Clic (bloque 4): con recorte frente a sin recorte (ε muy grande). A la derecha, la Tabla 1 del paper (7 tareas de robótica, puntuación normalizada): sin recorte −0,39 · ε 0,1 → 0,76 · 0,2 → 0,82 · 0,3 → 0,70. Las diferencias entre 0,1, 0,2 y 0,3 son pequeñas: no dar explicaciones causales sin datos.
 Clic (bloques 5 y 3): nuestro barrido de ε y la comparación de 1 frente a 10 épocas (eje X en pasos del entorno, mismo presupuesto).
+Paso 1, la línea de diseño: «Cada experimento cambia un solo parámetro respecto a la base, con el mismo presupuesto: 1 millón de pasos y una semilla. Medimos la recompensa sin exploración, usando la acción media de la política.»
+Paso 3, conclusiones: completar «HEMOS VISTO» con lo que digan las curvas del notebook (bloque 10). «Limitaciones: una sola semilla, cuando el paper usa tres, y un presupuesto corto: con lotes de 65 536 pasos, un millón de pasos son solo 15 actualizaciones. En enero, PPO en Breakout desde píxeles: el agente tiene que aprender a la vez a ver y a decidir.»
 Fuentes: notebook del equipo · «Proximal Policy Optimization», §6.1 y Tabla 1.</aside>
 </section>
 
@@ -592,14 +603,14 @@ Fuentes: notebook del equipo · «Proximal Policy Optimization», §6.1 y Tabla 
   <div class="cuerpo">
     <ol>
       <li><b>1.</b> Repaso cada lote varias veces. <span class="sin">Sin esto, aprendo lento.</span></li>
-      <li><b>2.</b> Pasado el tope, cambiar más no da premio. <span class="sin">Sin esto, me caigo en bucle.</span></li>
+      <li><b>2.</b> Pasado el tope, cambiar más no sube la nota. <span class="sin">Sin esto, me caigo en bucle.</span></li>
       <li><b>3.</b> Escucho al crítico. <span class="sin">Sin él, confundo acierto y suerte.</span></li>
       <li><b>4.</b> Sigo probando cosas nuevas. <span class="sin">Sin esto, me atasco.</span></li>
     </ol>
     <p class="grande" style="margin-top:20px">¿Preguntas?</p>
   </div>
   <aside class="notas">Pantalla 19 · Presenta: [por asignar] · 30 s
-Resumen: PPO es un actor-crítico que repasa cada lote varias épocas (pieza 1), recorta el premio por cambiar demasiado (pieza 2), mide la ventaja con un crítico (pieza 3) y, si hace falta, premia explorar (pieza 4). En gris, lo que se espera si se quita cada pieza: de nuestros datos solo están medidas las piezas 1 y 2 (y la 4 si se hace el bloque 7).
+Resumen: PPO es un actor-crítico que repasa cada lote varias épocas (pieza 1), deja de dar nota por cambiar demasiado (pieza 2), mide la ventaja con un crítico (pieza 3) y, si hace falta, premia explorar (pieza 4). En gris, lo que se espera si se quita cada pieza: de nuestros datos solo están medidas las piezas 1 y 2 (y la 4 si se hace el bloque 7).
 Si preguntan por enero: entrenaremos PPO en Breakout desde píxeles (4 fotogramas en gris de 84×84 y una red convolucional).</aside>
 </section>
 
@@ -623,10 +634,10 @@ Fuentes: «PPO Web Page» · «Temas Avanzados de Aprendizaje por Refuerzo», di
 
 </main>
 
-<script src="assets/vendor/gsap.min.js?v=20261213g"></script>
-<script src="assets/js/robot.js?v=20261213g"></script>
-<script src="assets/js/personas.js?v=20261213g"></script>
-<script src="assets/js/campo.js?v=20261213g"></script>
-<script src="assets/js/presentacion.js?v=20261213g"></script>
+<script src="assets/vendor/gsap.min.js?v=20261214a"></script>
+<script src="assets/js/robot.js?v=20261214a"></script>
+<script src="assets/js/personas.js?v=20261214a"></script>
+<script src="assets/js/campo.js?v=20261214a"></script>
+<script src="assets/js/presentacion.js?v=20261214a"></script>
 </body>
 </html>

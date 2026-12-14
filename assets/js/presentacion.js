@@ -23,6 +23,7 @@
   addEventListener("resize", ajustar); ajustar();
 
   const crt = document.getElementById("crt"), term = document.getElementById("term");
+  const placa = document.querySelector("#crt .placa");
   const encendido = crt.querySelector(".encendido"), destello = crt.querySelector(".destello"), marco = crt.querySelector(".tableta");
   const pagina = document.querySelector("#pagina .contenido");
   const negro = document.getElementById("negro");
@@ -99,6 +100,7 @@
     term.innerHTML = `<div class="cab"><span>TABLETA DE CAMPO · PROYECTO BIPI</span><span class="concepto">CONCEPTO · ${s.dataset.concepto || ""}</span></div>`
       + (tit ? `<h3>${tit}</h3>` : "")
       + [...s.children].filter(c => !c.matches(".notas")).map(c => c.outerHTML).join("");
+    placa.textContent = i ? `PROYECTO BIPI · ${i}` : "PROYECTO BIPI";
     visibilidadBloques(k);
     const visibles = [...term.querySelectorAll("[data-paso]")].filter(b => !b.classList.contains("oculto"));
     if (instantaneo) { mostrarBloques(visibles, true); return; }
@@ -121,6 +123,7 @@
     pagina.insertAdjacentHTML("beforeend", `<svg class="subrayado" viewBox="0 0 590 24" preserveAspectRatio="none"><path d="M4 14 C 90 4, 190 22, 300 12 S 500 6, 586 15"/></svg>`);
     pagina.append(cuerpo);
     if (s.dataset.concepto) pagina.insertAdjacentHTML("beforeend", `<p class="etiqueta">${s.dataset.concepto}</p>`);
+    pagina.insertAdjacentHTML("beforeend", `<p class="num-pag">${i}</p>`);
     gsap.fromTo("#pagina", { x: 60, opacity: 0, rotation: 3 }, { x: 0, opacity: 1, rotation: 1.5, duration: instantaneo ? 0 : .6, ease: "power3.out" });
     const sub = pagina.querySelector(".subrayado path"), L = sub.getTotalLength();
     if (instantaneo) { Lab.completar(); return; }
