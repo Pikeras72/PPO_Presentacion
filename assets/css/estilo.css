@@ -227,3 +227,17 @@ body.ponente { overflow: auto; background: #16232c; color: #eef2f0; font-family:
 
 /* Número de pantalla, discreto */
 #pagina .num-pag { position: absolute; right: 2px; bottom: -36px; font-family: var(--f-mano); font-size: 28px; color: rgba(42, 42, 51, .45); }
+
+/* Pantalla 3: casos reales de PPO */
+#term .casos { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 36px; margin: 26px 0 22px; }
+#term .caso { display: flex; gap: 22px; align-items: center; border: 3px solid rgba(169, 188, 198, .45); border-radius: 20px; padding: 16px 22px; background: rgba(255, 255, 255, .03); }
+#term .caso svg { flex: none; width: 120px; height: 90px; }
+#term .caso svg * { fill: none; stroke: var(--turquesa); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+#term .caso .nom { font-family: var(--f-titulo); font-size: 30px; letter-spacing: 1px; color: var(--mostaza); }
+#term .caso p { font-size: 29px; line-height: 1.25; }
+
+/* Día 6: vídeo real pegado en el cuaderno */
+#pagina .foto-real { margin: 8px 0 0 60px; width: 300px; transform: rotate(-2deg); background: #ffffff; padding: 10px 10px 6px; box-shadow: 0 6px 14px rgba(0, 0, 0, .18); position: relative; }
+#pagina .foto-real::before { content: ""; position: absolute; left: 50%; top: -14px; width: 110px; height: 28px; margin-left: -55px; background: rgba(242, 182, 49, .75); transform: rotate(3deg); }
+#pagina .foto-real video { display: block; width: 280px; height: auto; }
+#pagina .foto-real figcaption { font-family: var(--f-mano); font-size: 22px; text-align: center; margin-top: 4px; color: #2a2a33; }

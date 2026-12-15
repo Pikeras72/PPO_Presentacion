@@ -124,6 +124,7 @@
     pagina.append(cuerpo);
     if (s.dataset.concepto) pagina.insertAdjacentHTML("beforeend", `<p class="etiqueta">${s.dataset.concepto}</p>`);
     pagina.insertAdjacentHTML("beforeend", `<p class="num-pag">${i}</p>`);
+    pagina.querySelectorAll("video").forEach(v => { v.muted = true; v.play().catch(() => {}); });
     gsap.fromTo("#pagina", { x: 60, opacity: 0, rotation: 3 }, { x: 0, opacity: 1, rotation: 1.5, duration: instantaneo ? 0 : .6, ease: "power3.out" });
     const sub = pagina.querySelector(".subrayado path"), L = sub.getTotalLength();
     if (instantaneo) { Lab.completar(); return; }
