@@ -241,3 +241,10 @@ body.ponente { overflow: auto; background: #16232c; color: #eef2f0; font-family:
 #pagina .foto-real::before { content: ""; position: absolute; left: 50%; top: -14px; width: 110px; height: 28px; margin-left: -55px; background: rgba(242, 182, 49, .75); transform: rotate(3deg); }
 #pagina .foto-real video { display: block; width: 280px; height: auto; }
 #pagina .foto-real figcaption { font-family: var(--f-mano); font-size: 22px; text-align: center; margin-top: 4px; color: #2a2a33; }
+
+/* Pantalla 11: ejemplos animados del recorte */
+#term svg .punto.act { fill: var(--mostaza); stroke: #ffffff; stroke-width: 4; }
+#term svg .punto.act.mal { fill: #e0685a; }
+#term svg .fantasma { fill: none; stroke: var(--tenue); stroke-width: 4; stroke-dasharray: 10 9; }
+#term svg .fantasma-p { fill: none; stroke: var(--tenue); stroke-width: 3; stroke-dasharray: 5 4; }
+#term svg text.tenue-svg { fill: var(--tenue); }

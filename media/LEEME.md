@@ -14,3 +14,5 @@ Guarda aquí las figuras y el vídeo que genera el notebook (bloque 9) con estos
 
 Recomendaciones: gráficas PNG con fondo blanco, de unos 1800 px de ancho, media de varias semillas con su banda de desviación,
 vídeo de 10–20 s en MP4 (H.264) de menos de 10 MB.
+
+También en esta carpeta, para la memoria y el documento de teoría (no salen en la presentación): `b1_diagnostico.png` (approx_kl y clip_fraction con y sin recorte), `base_metricas.png` (métricas del PPO base), `aleatorio.gif` (agente al azar del bloque 1). `b4_entropia.png` se comenta en la pantalla 16 con un dato, sin la gráfica.
