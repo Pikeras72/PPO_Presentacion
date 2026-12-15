@@ -17,7 +17,7 @@ Versión anterior (laboratorio retrofuturista): https://github.com/Pikeras72/Pre
 4. Los antepasados: REINFORCE, actor-crítico y TRPO.
 5. **Pieza 1 · repasar cada lote** (épocas) y el cociente r: la fórmula empieza como L = Ê[r·Â].
 6. El paso gigante: Bipi cambia demasiado de golpe y se cae (votación).
-7. **Pieza 2 · el recorte**: las monedas solo llegan hasta el tope; pasarlo no está prohibido, pero ya no da premio. Gráficas del paper y la duda de bajar α.
+7. **Pieza 2 · el recorte**: las monedas solo llegan hasta el tope, y pasarlo no está prohibido, pero ya no da premio. Gráficas del paper y la duda de bajar α.
 8. **Pieza 3 · el crítico** y la ventaja (votación): la fórmula resta el error del crítico.
 9. **Pieza 4 · el premio por explorar** (entropía): la fórmula suma el bonus.
 10. El ciclo completo, la bandera de 300, los resultados del notebook y el cierre.

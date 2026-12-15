@@ -12,5 +12,5 @@ Guarda aquí las figuras y el vídeo que genera el notebook (bloque 9) con estos
 | `b3_epsilon.png` | 5 | 19 · Resultados (paso 2) | ε = 0,1 · 0,2 · 0,3 |
 | `b2_epocas.png` | 3 | 19 · Resultados (paso 2) | 1 época frente a 10 por lote. Eje X en pasos del entorno |
 
-Recomendaciones: gráficas PNG con fondo blanco, de unos 1800 px de ancho; media de varias semillas con su banda de desviación;
+Recomendaciones: gráficas PNG con fondo blanco, de unos 1800 px de ancho, media de varias semillas con su banda de desviación,
 vídeo de 10–20 s en MP4 (H.264) de menos de 10 MB.
