@@ -9,7 +9,7 @@
 <link rel="preload" href="assets/fonts/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/estilo.css?v=20261218a">
+<link rel="stylesheet" href="assets/css/estilo.css?v=20261218b">
 </head>
 <body>
 
@@ -658,7 +658,7 @@ Es lo esperado y lo que aparece en todas las semillas, sin excepción.</aside>
   <aside class="notas">Pantalla 22 · Presenta: Diego · 35 s · Notebook: bloque 5
 «Si el recorte es tan importante, ¿cuánto tope ponemos? En el paper, en robótica, 0,2 era el mejor, pero por poco.»
 Clic: «A nosotros no nos sale igual: 0,3 es el mejor, +73, y 0,1 el peor, −26. Es lo que NO esperábamos. Creemos que es porque con solo 16 actualizaciones un tope más ancho deja avanzar más en cada una.»
-Nuestra explicación (hipótesis, no lo hemos medido aparte): con 1 M de pasos solo hay 16 actualizaciones. Un tope estrecho (0,1) frena cada actualización y no le da tiempo a avanzar. Uno ancho (0,3) avanza más por actualización. El paper entrena más tiempo y en otras tareas, donde 0,2 compensa mejor estabilidad y velocidad.
+Nuestra explicación (hipótesis, no lo hemos medido aparte): con 1 M de pasos solo hay 16 actualizaciones. Un tope estrecho (0,1) frena cada actualización y no le da tiempo a avanzar. Uno ancho (0,3) avanza más por actualización. El paper usa el mismo millón de pasos, pero con lotes de 2048 pasos: unas 490 actualizaciones frente a nuestras 16. Con tantas actualizaciones, 0,2 equilibra mejor estabilidad y velocidad.
 Matiz: 0,3 gana en 4 de 6 semillas, no en todas, y la sombra se solapa. Con más pasos podría cambiar.</aside>
 </section>
 
@@ -700,14 +700,10 @@ Por esto hemos entrenado un segundo agente final con entropía (pantalla 26).</a
     <div class="fila corta"><span class="k">UMBRAL</span><p>300 puntos de media (criterio de Gymnasium)</p></div>
     <div class="fila corta dest"><span class="k">NUESTRO BIPI</span><p>anda: <b class="amb">287,7 ± 2,2</b> puntos de media en 100 episodios</p></div>
   </div>
-  <div class="b" data-paso="1">
-    <div class="fila corta"><span class="k">OTRA SEMILLA</span><p>230,7 ± 121,6: también anda, pero a veces se cae</p></div>
-  </div>
   <aside class="notas">Pantalla 25 · Presenta: Diego · 35 s · Notebook: bloque 8
 «Con todo esto, entrenamos el agente final con PPO base, pero cinco veces más: 5 millones de pasos, unas 76 actualizaciones. Esta es la grabación real.»
 «Ya no se arrastra: anda. En 100 episodios de evaluación saca 287,7 de media, muy cerca de los 300 que Gymnasium pide para dar el entorno por resuelto, y casi sin variación (± 2,2).»
-Clic: «Con otra semilla sale 230,7, pero con ± 121: casi siempre llega, pero algunos episodios se cae. Otra vez, la semilla importa.»
-Por qué 5 M y no 1 M: las ablaciones a 1 M solo sirven para comparar piezas. Andar necesita muchas más actualizaciones. En la curva del entrenamiento largo, el salto llega pasados los 2 M de pasos.
+Por qué 5 M y no 1 M: las ablaciones a 1 M solo sirven para comparar piezas. Andar necesita muchas más actualizaciones.
 No decir que resuelve el entorno: 287,7 no llega a 300.</aside>
 </section>
 
@@ -718,15 +714,15 @@ No decir que resuelve el entorno: 287,7 no llega a 300.</aside>
       <figure class="hueco" style="width:820px; height:500px" data-media="media/final_entropia.mp4" data-tipo="video"><p>[ PENDIENTE · VÍDEO CON ENTROPÍA ]</p><p>Agente final con c₂ = 0,01</p><p class="nb">NOTEBOOK · BLOQUE 8B</p></figure>
       <figure class="hueco" style="width:820px; height:500px" data-media="media/final_comparacion.png"><p>[ PENDIENTE · CURVAS 5 M ]</p><p>Sin entropía frente a con entropía</p><p class="nb">NOTEBOOK · BLOQUE 8B</p></figure>
     </div>
-    <div class="fila corta"><span class="k">SIN ENTROPÍA</span><p>287,7 ± 2,2 puntos de media en 100 episodios</p></div>
+    <div class="fila corta"><span class="k">SIN ENTROPÍA</span><p>287,7 ± 2,2 puntos de media en 100 episodios (nuestro mejor agente)</p></div>
   </div>
   <div class="b" data-paso="1">
     <div class="fila corta dest"><span class="k">CON ENTROPÍA</span><p>[__] puntos de media en 100 episodios</p></div>
   </div>
   <aside class="notas">Pantalla 26 · Presenta: Diego · 20 s · Notebook: bloque 8B
-HUECO RESERVADO: falta el resultado del agente final con c₂ = 0,01 (semilla 13, 5 M de pasos).
+HUECO RESERVADO: falta el resultado del agente final con c₂ = 0,01 (5 M de pasos, todavía entrenando).
 «Como la entropía ayudaba un poco a 1 M, entrenamos también el agente final con ella.»
-Clic: dar la media de los 100 episodios y compararla con 287,7. Si sale mejor: «la exploración también ayuda a largo plazo». Si sale peor o igual: «a 5 M ya no hace falta: el agente base explora lo suficiente con el ruido de su propia política».</aside>
+Clic: dar la media de los 100 episodios y compararla con 287,7. Si el agente con entropía es de otra semilla, decirlo: la semilla pesa mucho y la comparación es solo orientativa. Si sale mejor: «la exploración también ayuda a largo plazo». Si sale peor o igual: «a 5 M ya no hace falta: el agente base explora lo suficiente con el ruido de su propia política».</aside>
 </section>
 
 <!-- 27 · TABLETA: CONCLUSIONES -->
@@ -782,10 +778,10 @@ Fuentes: «Proximal Policy Optimization Algorithms» (Schulman et al., 2017) · 
 
 </main>
 
-<script src="assets/vendor/gsap.min.js?v=20261218a"></script>
-<script src="assets/js/robot.js?v=20261218a"></script>
-<script src="assets/js/personas.js?v=20261218a"></script>
-<script src="assets/js/campo.js?v=20261218a"></script>
-<script src="assets/js/presentacion.js?v=20261218a"></script>
+<script src="assets/vendor/gsap.min.js?v=20261218b"></script>
+<script src="assets/js/robot.js?v=20261218b"></script>
+<script src="assets/js/personas.js?v=20261218b"></script>
+<script src="assets/js/campo.js?v=20261218b"></script>
+<script src="assets/js/presentacion.js?v=20261218b"></script>
 </body>
 </html>
