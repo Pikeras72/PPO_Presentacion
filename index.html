@@ -9,7 +9,7 @@
 <link rel="preload" href="assets/fonts/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/estilo.css?v=20261218d">
+<link rel="stylesheet" href="assets/css/estilo.css?v=20261218e">
 </head>
 <body>
 
@@ -710,21 +710,19 @@ No decir que resuelve el entorno: 287,7 no llega a 300.</aside>
 <!-- 26 · TABLETA: RESULTADOS · AGENTE FINAL CON ENTROPÍA -->
 <section class="escena" data-concepto="Pieza 4 en el agente final" data-tipo="terminal" data-titulo="BLOQUE 8B · AGENTE FINAL CON ENTROPÍA">
   <div class="b" data-paso="0">
-    <div class="graficas">
-      <figure class="hueco" style="width:820px; height:470px" data-media="media/final_entropia_s13.mp4" data-tipo="video"><p>[ PENDIENTE · VÍDEO CON ENTROPÍA ]</p><p>Agente final con c₂ = 0,01 · semilla 13</p><p class="nb">NOTEBOOK · BLOQUE 8B</p></figure>
-      <figure class="hueco" style="width:820px; height:470px" data-media="media/r_final_entropia.png"><p>[ PENDIENTE · CURVAS 5 M ]</p><p>Sin entropía frente a con entropía · semilla 13</p><p class="nb">NOTEBOOK · BLOQUE 8B</p></figure>
-    </div>
-    <div class="fila corta"><span class="k">SIN ENTROPÍA</span><p>238,2 ± 114,7 puntos (semilla 13, 100 episodios)</p></div>
+    <figure class="hueco grafica-grande" data-media="media/r_final_entropia.png"><p>[ GRÁFICA · BLOQUE 8B ]</p><p>Sin entropía frente a con entropía · semilla 13</p><p class="nb">NOTEBOOK · BLOQUE 8B · 5 M DE PASOS</p></figure>
+    <div class="fila corta"><span class="k">MISMA SEMILLA</span><p>con entropía aprende a andar casi 1 M de pasos antes</p></div>
   </div>
   <div class="b" data-paso="1">
-    <div class="fila corta dest"><span class="k">CON ENTROPÍA</span><p><b class="amb">254,3 ± 28,2</b> puntos (misma semilla): más regular</p></div>
+    <div class="fila corta dest"><span class="k">100 EPISODIOS</span><p>sin: 238,2 ± 114,7 · con: <b class="amb">254,3 ± 28,2</b>: más regular</p></div>
   </div>
-  <aside class="notas">Pantalla 26 · Presenta: Diego · 25 s · Notebook: bloque 8B
-«Como la entropía ayudaba un poco a 1 M, entrenamos también el agente final con ella, con la misma semilla para que la comparación sea justa: la 13.»
-«Sin entropía, esta semilla anda, pero algunos episodios se cae: por eso la desviación es enorme, ± 114.»
-Clic: «Con entropía sube un poco la media, de 238 a 254, pero sobre todo baja la desviación a una cuarta parte: casi no se cae. Ninguno de los dos llega a 300 en ningún episodio.»
-Lectura: con entropía gana regularidad, más que velocidad. Explorar más durante el entrenamiento le hace aprender una forma de andar más robusta, aunque algo más lenta.
-Cuidado: es una sola semilla. No decir que la entropía «es mejor», sino que en esta semilla ha dado un agente más estable. El 287,7 de la pantalla anterior es de otra semilla y no se compara con este.</aside>
+  <aside class="notas">Pantalla 26 · Presenta: Diego · 30 s · Notebook: bloque 8B
+«Como la entropía ayudaba un poco a 1 M, entrenamos también el agente final con ella, con la misma semilla, la 13, para que la comparación sea justa.»
+«En la curva se ve la primera diferencia: con entropía empieza a andar hacia el millón de pasos. Sin entropía se queda cayéndose hasta casi los 2 M.»
+«Al final, sin entropía llega a evaluaciones más altas, cerca de 290, pero esas evaluaciones son de solo 5 episodios.»
+Clic: «Con 100 episodios se ve la diferencia real: sin entropía, 238 de media con una desviación enorme, ± 114, porque algunos episodios se cae. Con entropía, 254 y solo ± 28: casi nunca se cae. Ninguno llega a 300 en ningún episodio.»
+Lectura: con entropía explora más al principio, así que descubre antes cómo andar, y acaba con una forma de andar más estable, aunque algo más lenta.
+Cuidado: es una sola semilla, es un indicio, no una prueba. El 287,7 de la pantalla anterior es de otra semilla y no se compara con este.</aside>
 </section>
 
 <!-- 27 · TABLETA: CONCLUSIONES -->
@@ -780,10 +778,10 @@ Fuentes: «Proximal Policy Optimization Algorithms» (Schulman et al., 2017) · 
 
 </main>
 
-<script src="assets/vendor/gsap.min.js?v=20261218d"></script>
-<script src="assets/js/robot.js?v=20261218d"></script>
-<script src="assets/js/personas.js?v=20261218d"></script>
-<script src="assets/js/campo.js?v=20261218d"></script>
-<script src="assets/js/presentacion.js?v=20261218d"></script>
+<script src="assets/vendor/gsap.min.js?v=20261218e"></script>
+<script src="assets/js/robot.js?v=20261218e"></script>
+<script src="assets/js/personas.js?v=20261218e"></script>
+<script src="assets/js/campo.js?v=20261218e"></script>
+<script src="assets/js/presentacion.js?v=20261218e"></script>
 </body>
 </html>
