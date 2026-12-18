@@ -175,6 +175,18 @@
   }
   function anterior() {
     if (ocupado || cur < 0) return;
+    // dentro de una tableta con varios pasos: volver solo un paso, sin repetir animaciones
+    if (tipo(cur) === "terminal" && paso > 0) {
+      paso--;
+      const todos = [...term.querySelectorAll("[data-paso]")];
+      gsap.killTweensOf(todos);
+      visibilidadBloques(paso);
+      const visibles = todos.filter(b => !b.classList.contains("oculto"));
+      gsap.set(visibles, { opacity: 1, clearProps: "transform" });
+      mostrarBloques(visibles, true);
+      actualizar();
+      return;
+    }
     if (cur > 0) irA(cur - 1, pasosMax[cur - 1], true);
   }
 

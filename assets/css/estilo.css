@@ -248,3 +248,9 @@ body.ponente { overflow: auto; background: #16232c; color: #eef2f0; font-family:
 #term svg .fantasma { fill: none; stroke: var(--tenue); stroke-width: 4; stroke-dasharray: 10 9; }
 #term svg .fantasma-p { fill: none; stroke: var(--tenue); stroke-width: 3; stroke-dasharray: 5 4; }
 #term svg text.tenue-svg { fill: var(--tenue); }
+
+/* resultados: una gráfica grande por pantalla */
+#term .hueco.grafica-grande { height: 580px; margin-top: 4px; }
+#term .hueco.grafica-grande.cargado { background: #16232c; border-color: #2c4250; }
+#term .fila.corta { margin-top: 14px; font-size: 38px; --col: 290px; }
+#term b.amb { color: var(--mostaza); }

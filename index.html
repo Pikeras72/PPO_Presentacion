@@ -9,7 +9,7 @@
 <link rel="preload" href="assets/fonts/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/estilo.css?v=20261215b">
+<link rel="stylesheet" href="assets/css/estilo.css?v=20261218a">
 </head>
 <body>
 
@@ -305,7 +305,7 @@ Fuentes: Williams (1992) · Barto, Sutton y Anderson (1983) · Mnih y otros (201
     <p>Ahora grabo cada caminata y la repaso varias veces antes de volver a salir.</p>
     <p><em>Pieza 1</em>: ¡conseguida!</p>
   </div>
-  <aside class="notas">Pantalla 6 · Presenta: Álvaro · 20 s
+  <aside class="notas">Pantalla 6 · Presenta: Luis · 20 s
 Mientras se ve la animación: «Primero Bipi camina y tira lo aprendido a la papelera: los métodos básicos aprenden una sola vez de cada lote de experiencia y lo descartan. Luego graba una caminata y la repasa tres veces, los hologramas. Con cada repaso cambia un poco: mirad el color de sus ojos. Es la primera pieza de PPO: aprender varias veces de cada lote.»
 Pieza instalada: una grabadora a la espalda (sus carretes giran al grabar y al repasar). Bipi la llevará puesta el resto de la historia.</aside>
 </section>
@@ -330,7 +330,7 @@ Pieza instalada: una grabadora a la espalda (sus carretes giran al grabar y al r
   <div class="b" data-paso="2">
     <div class="fila dest"><span class="k">RIESGO</span><p class="alerta">si un movimiento salió bien, cada repaso lo empuja más: nada frena a r</p></div>
   </div>
-  <aside class="notas">Pantalla 7 · Presenta: Álvaro · 1 min · Notebook: bloque 3 (épocas)
+  <aside class="notas">Pantalla 7 · Presenta: Luis · 1 min · Notebook: bloque 3 (épocas)
 «Salir a caminar, recoger experiencia, es lo más caro. PPO aprovecha cada lote varias veces: cada pasada es una época. Pero esas caminatas las grabó la versión anterior de Bipi, así que al repasarlas hay que tener en cuenta cuánto ha cambiado.»
 Clic, la fórmula: «Aquí empieza la fórmula que Bipi intenta subir al aprender. Tiene dos ingredientes. r compara la probabilidad de un movimiento ahora con la que tenía cuando lo grabó: 1 si no ha cambiado, más de 1 si ahora lo hace más, menos de 1 si lo hace menos. Â es la ventaja: si el movimiento salió mejor o peor de lo normal. La veremos con el crítico. Multiplicarlas significa: haz más lo que salió mejor de lo normal y menos lo que salió peor.»
 Clic: «El problema: si un movimiento salió bien, cada repaso empuja a hacerlo más, y nada frena a r.»
@@ -463,20 +463,16 @@ Fuentes: «Métodos Aproximados Basados en Gradiente», diap. 172 · «Proximal 
     <p class="medio">¿No bastaría con aprender más despacio?</p>
     <p class="tenue">Es decir, bajar α, la tasa de aprendizaje: lo grande que es cada paso al ajustar θ.</p>
   </div>
-  <div class="b" data-paso="1" data-hasta="1">
+  <div class="b" data-paso="1">
     <p class="medio alerta">NO ES LO MISMO.</p>
     <div class="fila"><span class="k">BAJAR α</span><p>todos los pasos más cortos, siempre: los buenos<br>y también los que corrigen errores</p></div>
     <div class="fila dest"><span class="k">EL RECORTE</span><p>paso normal hasta que esa acción ya ha cambiado un 20 %.<br>Solo entonces deja de empujarla. Los errores, nunca</p></div>
     <div class="fila"><span class="k">ADEMÁS</span><p>no se sustituyen: PPO usa los dos a la vez</p></div>
   </div>
-  <div class="b" data-paso="2">
-    <figure class="hueco" style="height:600px; margin-top:14px" data-media="media/b5_alfa.png"><p>[ DATOS PENDIENTES · CURVAS B5 ]</p><p>Sin recorte pero con α diez veces menor, frente a PPO</p><p class="nb">NOTEBOOK · BLOQUE 6</p></figure>
-    <p class="nota-pie">Con α diez veces menor y sin recorte, Bipi sigue cayéndose (−110). Con recorte, −25.</p>
-  </div>
-  <aside class="notas">Pantalla 12 · Presenta: Diego · 40 s · Notebook: bloque 6
+  <aside class="notas">Pantalla 12 · Presenta: Diego · 30 s · Notebook: bloque 6 (se ve en resultados)
 Es la duda más habitual al ver PPO.
 Clic: «No es lo mismo. α decide cuánto se mueven los pesos en cada paso, y lo hace igual para todo: también frena los cambios buenos. Además, un paso pequeño en los pesos puede cambiar mucho o casi nada el comportamiento, según la zona. Por eso PPO mide el cambio en el comportamiento, con r, y no en los pesos. Y no sustituye a α: se usan las dos cosas.»
-Clic (curva B5): «Lo hemos probado: sin recorte y con α diez veces menor, Bipi sigue en −110, cayéndose casi siempre. Con el recorte y el α normal, −25.» Una sola semilla: no sacar más conclusiones. El paper usa Adam con α = 3·10⁻⁴.
+Cierre: «Lo hemos probado en el notebook, y lo veréis en los resultados.» El paper usa Adam con α = 3·10⁻⁴.
 Fuentes: «Métodos Aproximados Basados en Gradiente», diap. 167 · «Proximal Policy Optimization», §2.1, §3, §6.2 y Tabla 3.</aside>
 </section>
 
@@ -513,7 +509,7 @@ Pieza instalada: los auriculares del crítico, la vocecita que estima cuántos p
       <p>PPO refuerza lo que sale mejor de lo esperado, aunque haya perdido puntos.</p>
     </div>
   </div>
-  <aside class="notas">Pantalla 14 · Presenta: Luis · 1 min · Notebook: bloque 2 (métricas del crítico)
+  <aside class="notas">Pantalla 14 · Presenta: Diego · 1 min · Notebook: bloque 2 (métricas del crítico)
 «Tercera pieza. PPO es un actor-crítico: el actor es la política. El crítico es otra red que predice cuántos puntos se suelen sacar desde cada situación. La ventaja es lo que pasó menos lo que se esperaba: +18 menos 10, +8. Así se separa un buen movimiento de un golpe de suerte.»
 La fórmula: «Se añade un término: el error del crítico al cuadrado, con signo menos, porque queremos que sea pequeño. c₁ solo dice cuánto pesa (en el paper, 1 cuando actor y crítico comparten red. En robótica no la comparten y el crítico se entrena aparte).»
 Clic: VOTACIÓN A MANO ALZADA. Respuesta: B. El movimiento perdió puntos, pero menos de lo que suele perder en ese tramo: ventaja +30. Lo que cuenta no es el signo de los puntos, sino la comparación con lo esperado.
@@ -544,13 +540,13 @@ Pieza instalada: el dado explorador en la antena, que representa el bonus de ent
     <div class="ecuacion peq"><span class="et">ANTES</span><p class="f viejo">L = L<sup>CLIP</sup> − c<sub>1</sub> · L<sup>VF</sup></p></div>
     <div class="ecuacion"><span class="et">AHORA</span><p class="f">L = L<sup>CLIP</sup> − c<sub>1</sub> · L<sup>VF</sup> <b class="nuevo">+ c<sub>2</sub> · S[π<sub>θ</sub>]</b></p></div>
     <div class="fila"><span class="k">OPCIONAL</span><p class="tenue">en el estudio original, c<sub>2</sub> = 0 en robótica (sí se usó en Atari)</p></div>
-    <div class="fila dest"><span class="k">EN BIPI</span><p>con c<sub>2</sub> = 0,01 empieza a levantarse al final: +33 frente a −25<br>(una sola semilla: es un indicio, no una prueba)</p></div>
+    <div class="fila dest"><span class="k">EN BIPI</span><p>con c<sub>2</sub> = 0,01 mejora algo: +52 frente a +25<br>(media de 6 semillas, con mucha dispersión)</p></div>
   </div>
   <aside class="notas">Pantalla 16 · Presenta: Luis · 30 s · Notebook: bloque 7 (opcional)
 «Cuarta pieza. Si Bipi encuentra algo que no sale mal, como arrastrarse, puede quedarse ahí. La entropía mide lo repartidas que están las probabilidades de la política: alta significa que todavía duda y prueba cosas distintas. La fórmula suma un pequeño bonus de entropía, c₂ · S, que premia no estar demasiado seguro: así sigue explorando.»
 L^VF es el error del crítico de la pantalla anterior.
 Matiz: es opcional. En el paper, en las tareas de robótica (MuJoCo) no se usa. En Atari, c₂ = 0,01. En Stable-Baselines3, ent_coef vale 0 por defecto. El ejemplo de arrastrarse es ilustrativo.
-Pendiente del notebook: nuestra configuración base (RL Zoo) usa ent_coef = 0, igual que el paper en robótica. Si el entrenamiento final se queda así, decir aquí que nuestro Bipi no usa esta pieza.
+Nuestra configuración base (RL Zoo) usa ent_coef = 0, igual que el paper en robótica. Por eso hemos entrenado dos agentes finales: uno sin esta pieza y otro con c₂ = 0,01 (se ven en resultados).
 Fuentes: «Proximal Policy Optimization», §5 (ec. 9), §6.1, Tablas 3 y 5 · documentación de Stable-Baselines3 (ent_coef).
 No confundir con el «bonus por curiosidad» o recompensa intrínseca (ICM, RND), que premia descubrir estados nuevos: es otra familia de métodos y PPO no la incluye. El bonus de entropía premia que la política no esté demasiado segura de qué acción tomar.</aside>
 </section>
@@ -579,7 +575,7 @@ No confundir con el «bonus por curiosidad» o recompensa intrínseca (ICM, RND)
     </div>
     <div class="fila dest" style="--col:330px"><span class="k">LO NUEVO DE PPO</span><p>el recorte, que permite repasar cada lote varias épocas.<br>El actor-crítico, la ventaja y la entropía ya existían.</p></div>
   </div>
-  <aside class="notas">Pantalla 17 · Presenta: Luis · 40 s · Notebook: bloque 2
+  <aside class="notas">Pantalla 17 · Presenta: Diego · 40 s · Notebook: bloque 2
 «Todo junto: 32 copias del mismo Bipi, con los mismos pesos, caminan a la vez y recogen un lote de pasos. El crítico calcula la ventaja de cada movimiento. Se repasa el lote varias épocas, por minilotes, subiendo la fórmula. Se guarda la política nueva, que pasa a ser la vieja, se tira el lote y vuelta a empezar.»
 Clic: «Y esta es la fórmula completa que hemos ido construyendo: cada término es una pieza.»
 Si preguntan: hiperparámetros del paper en robótica: T = 2048 pasos, Adam 3·10⁻⁴, 10 épocas, minilote 64, γ = 0,99, λ = 0,95, ε = 0,2. Los nuestros: [__]. Durante el entrenamiento se vigilan clip_fraction (qué parte del lote pasa el tope) y approx_kl (cuánto ha cambiado la política).
@@ -595,65 +591,161 @@ Clic, última fila: qué es exactamente PPO. Es el algoritmo completo, un actor-
     <p>Hoy he cruzado la colina entera sin caerme ni una vez.</p>
     <p>Repasando, sin pasarme del tope, escuchando al crítico y sin dejar de probar… ¡he llegado a la bandera!</p>
   </div>
-  <aside class="notas">Pantalla 18 · Presenta: Luis · 15 s
+  <aside class="notas">Pantalla 18 · Presenta: Diego · 15 s
 Bipi cruza la colina (la cámara le sigue), cae la tarde y llega a la bandera de 300 puntos, donde lo celebran. «Esta es nuestra recreación. Ahora, los datos reales.»
-Ojo: es la recreación del cuento. Decir «en el cuento llega a la bandera, ahora vemos dónde llegó el nuestro de verdad», porque nuestros datos no llegan a 300.</aside>
+Ojo: es la recreación del cuento. Decir «en el cuento llega a la bandera, ahora vemos dónde llegó el nuestro de verdad». El nuestro se queda muy cerca: 287,7 de media.</aside>
 </section>
 
-<!-- 19 · TABLETA: RESULTADOS -->
+<!-- 19 · TABLETA: RESULTADOS · CÓMO LO HEMOS MEDIDO -->
 <section class="escena" data-concepto="Ablación · evaluación de la política" data-tipo="terminal" data-titulo="RESULTADOS DEL NOTEBOOK">
-  <div class="b" data-paso="0" data-hasta="0">
-    <figure class="hueco" style="height:500px; margin-top:8px" data-media="media/final.mp4" data-tipo="video"><p>[ DATOS PENDIENTES · VÍDEO FINAL ]</p><p>Grabación real de nuestro mejor Bipi</p><p class="nb">NOTEBOOK · BLOQUE 8</p></figure>
-    <div class="fila"><span class="k">UMBRAL</span><p>300 puntos (criterio de Gymnasium)</p></div>
-    <div class="fila dest"><span class="k">NUESTRO BIPI</span><p>ya no se cae, pero avanza de rodillas: [__] puntos de media</p></div>
+  <div class="b" data-paso="0">
+    <div class="fila"><span class="k">ABLACIÓN</span><p>cada experimento cambia una sola cosa respecto a PPO base</p></div>
+    <div class="fila"><span class="k">PRESUPUESTO</span><p>1 M de pasos por experimento: 16 lotes de 65 536 pasos</p></div>
+    <div class="fila"><span class="k">SEMILLAS</span><p>6 por experimento: 13, 100, 23, 77, 5 y 72</p></div>
+    <div class="fila"><span class="k">EVALUACIÓN</span><p>tras cada lote, sin explorar (acción media de la política)</p></div>
   </div>
-  <div class="b" data-paso="1" data-hasta="2">
-    <p class="diseno">DISEÑO · cada experimento cambia un solo parámetro · 1 M de pasos · 1 semilla · recompensa sin exploración</p>
+  <div class="b" data-paso="1">
+    <div class="fila dest"><span class="k">CÓMO LEER</span><p>línea = media de las 6 semillas · sombra = ± 1 desviación<br>número = media de las 3 últimas evaluaciones</p></div>
+    <div class="fila"><span class="k">REFERENCIA</span><p>PPO base (hiperparámetros de RL Zoo): <b class="amb">+25</b> al millón de pasos</p></div>
   </div>
-  <div class="b" data-paso="1" data-hasta="1">
-    <div class="graficas">
-      <figure class="hueco" style="width:780px; height:520px" data-media="media/b1_comparacion.png"><p>[ DATOS PENDIENTES · CURVAS B1 ]</p><p>Con recorte (ε = 0,2) y sin recorte</p><p class="nb">NOTEBOOK · BLOQUE 4</p></figure>
-      <svg width="760" height="460" viewBox="0 0 760 460">
-        <text x="0" y="30" font-size="28">ESTUDIO ORIGINAL · PUNTUACIÓN MEDIA</text>
-        <path class="eje" d="M20 300 H750"/>
-        <rect class="barra mala" x="40" y="300" width="130" height="78"/>
-        <rect class="barra" x="220" y="148" width="130" height="152"/>
-        <rect class="barra mejor" x="400" y="136" width="130" height="164"/>
-        <rect class="barra" x="580" y="160" width="130" height="140"/>
-        <text x="105" y="410" text-anchor="middle" font-size="30" class="amb">−0,39</text>
-        <text x="285" y="136" text-anchor="middle" font-size="30">0,76</text>
-        <text x="465" y="124" text-anchor="middle" font-size="30" class="amb">0,82</text>
-        <text x="645" y="148" text-anchor="middle" font-size="30">0,70</text>
-        <text x="105" y="282" text-anchor="middle" font-size="26">sin recorte</text>
-        <text x="285" y="340" text-anchor="middle" font-size="28">ε = 0,1</text>
-        <text x="465" y="340" text-anchor="middle" font-size="28">ε = 0,2</text>
-        <text x="645" y="340" text-anchor="middle" font-size="28">ε = 0,3</text>
-      </svg>
-    </div>
-    <p class="nota-pie">En el estudio original, 0,2 fue la mejor opción, por poco. Sin recorte, la media cayó por debajo de cero.</p>
-  </div>
-  <div class="b" data-paso="2" data-hasta="2">
-    <div class="graficas">
-      <figure class="hueco" style="width:780px; height:560px" data-media="media/b3_epsilon.png"><p>[ DATOS PENDIENTES · CURVAS B3 ]</p><p>ε = 0,1 · 0,2 · 0,3</p><p class="nb">NOTEBOOK · BLOQUE 5</p></figure>
-      <figure class="hueco" style="width:780px; height:560px" data-media="media/b2_epocas.png"><p>[ DATOS PENDIENTES · CURVAS B2 ]</p><p>1 época frente a 10 por lote</p><p class="nb">NOTEBOOK · BLOQUE 3</p></figure>
-    </div>
-  </div>
-  <div class="b" data-paso="3">
-    <div class="fila dest"><span class="k">HEMOS VISTO</span><p>el recorte es lo que más pesa: −25 con él y −85 sin él.<br>Bajar α no lo sustituye (−110). Épocas y ε: cambian poco</p></div>
-    <div class="fila"><span class="k">LIMITACIONES</span><p>una semilla y 1 M de pasos: solo 15 actualizaciones.<br>Bipi aprende a no caerse, pero no le da tiempo a andar</p></div>
-    <div class="fila"><span class="k">EN ENERO</span><p>PPO en Breakout (Atari) desde píxeles: el agente<br>aprende a ver y a decidir a la vez, con 3 semillas</p></div>
-  </div>
-  <aside class="notas">Pantalla 19 · Presenta: Luis · 1 min 20 s · Notebook: bloques 3, 4, 5, 8 y 10
-Todo lo de esta pantalla sale del notebook. Describir SOLO lo que muestren nuestras curvas.
-Paso 0 (bloque 8): «Esta es la grabación real de nuestro agente. Ya no se cae, pero avanza de rodillas: es la cucaracha del día 6.» Dar la media de los 100 episodios de evaluación (sustituir [__]). No decir que resuelve el entorno: no llega a 300.
-Clic (bloque 4): con recorte frente a sin recorte (ε muy grande). A la derecha, la Tabla 1 del paper (7 tareas de robótica, puntuación normalizada): sin recorte −0,39 · ε 0,1 → 0,76 · 0,2 → 0,82 · 0,3 → 0,70. Las diferencias entre 0,1, 0,2 y 0,3 son pequeñas: no dar explicaciones causales sin datos.
-Clic (bloques 5 y 3): nuestro barrido de ε y la comparación de 1 frente a 10 épocas (eje X en pasos del entorno, mismo presupuesto).
-Paso 1, la línea de diseño: «Cada experimento cambia un solo parámetro respecto a la base, con el mismo presupuesto: 1 millón de pasos y una semilla. Medimos la recompensa sin exploración, usando la acción media de la política.»
-Paso 3, conclusiones: «Lo que más pesa es el recorte: con él, Bipi termina en −25, y sin él en −85, con la KL disparada. Bajar α diez veces no lo arregla: −110. Las épocas y ε cambian poco con tan pocas actualizaciones. La limitación principal: con lotes de 65 536 pasos, un millón de pasos son solo 15 actualizaciones, así que Bipi aprende a no caerse, pero no le da tiempo a andar. En enero, tres semillas y PPO en Breakout desde píxeles.» Valores: última evaluación de cada curva, una semilla y 5 episodios por evaluación.
-Fuentes: notebook del equipo · «Proximal Policy Optimization», §6.1 y Tabla 1.</aside>
+  <aside class="notas">Pantalla 19 · Presenta: Diego · 25 s · Notebook: bloques 3 a 7 y 10
+«Pasamos a los datos reales. Cada experimento cambia una sola cosa respecto a PPO base, con el mismo presupuesto: un millón de pasos, que con lotes de 65 536 pasos son solo 16 actualizaciones. Cada uno lo hemos repetido con 6 semillas distintas, porque en refuerzo dos semillas pueden dar resultados muy diferentes.»
+Clic: «En las gráficas que vienen, la línea es la media, la sombra lo que se separan las semillas, y el número de la derecha es la media de las tres últimas evaluaciones. La referencia es PPO base: +25 puntos.»
+Si preguntan: +25 no es «andar». Por debajo de 0 suele significar que se cae (−100 por caída). Para andar hace falta mucho más entrenamiento: lo veremos con el agente final.</aside>
 </section>
 
-<!-- 20 · CUADERNO: ÚLTIMA PÁGINA -->
+<!-- 20 · TABLETA: RESULTADOS · BLOQUE 3 -->
+<section class="escena" data-concepto="Pieza 1 · épocas por lote" data-tipo="terminal" data-titulo="BLOQUE 3 · ¿1 ÉPOCA O 10 POR LOTE?">
+  <div class="b" data-paso="0">
+    <figure class="hueco grafica-grande" data-media="media/r_epocas.png"><p>[ GRÁFICA · BLOQUE 3 ]</p><p>10 épocas frente a 1 época por lote</p><p class="nb">NOTEBOOK · BLOQUE 3 · 6 SEMILLAS</p></figure>
+    <div class="fila corta"><span class="k">ESPERÁBAMOS</span><p>10 épocas exprimen cada lote: más aprendizaje con los mismos pasos</p></div>
+  </div>
+  <div class="b" data-paso="1">
+    <div class="fila corta dest"><span class="k">HA SALIDO</span><p>se cumple: +25 con 10 épocas y −42 con 1 (en 5 de 6 semillas)</p></div>
+  </div>
+  <aside class="notas">Pantalla 20 · Presenta: Diego · 30 s · Notebook: bloque 3
+«Primera pieza: repasar cada lote varias veces. Con los mismos pasos del entorno, esperábamos que 10 épocas aprendieran más que 1.»
+Clic: «Y se cumple: con una sola época, Bipi apenas sale de las caídas, −42. Con 10, +25. Pasa en 5 de las 6 semillas.»
+Por qué: el lote cuesta lo mismo de recoger en los dos casos, pero con 1 época solo se aprovecha una vez. Es justo lo que PPO añade respecto a los métodos que tiran el lote tras un paso.
+Lo que no se ve: con 10 épocas no hay señales de inestabilidad, porque el recorte frena que se aleje demasiado (es la pieza 2).</aside>
+</section>
+
+<!-- 21 · TABLETA: RESULTADOS · BLOQUE 4 -->
+<section class="escena" data-concepto="Pieza 2 · recorte ε" data-tipo="terminal" data-titulo="BLOQUE 4 · CON Y SIN RECORTE">
+  <div class="b" data-paso="0">
+    <figure class="hueco grafica-grande" data-media="media/r_recorte.png"><p>[ GRÁFICA · BLOQUE 4 ]</p><p>PPO con recorte frente a sin recorte</p><p class="nb">NOTEBOOK · BLOQUE 4 · 6 SEMILLAS</p></figure>
+    <div class="fila corta"><span class="k">ESPERÁBAMOS</span><p>sin tope, la política se rompe (en el paper, sin recorte: −0,39)</p></div>
+  </div>
+  <div class="b" data-paso="1">
+    <div class="fila corta dest"><span class="k">HA SALIDO</span><p>se cumple en las 6 semillas: −109 sin recorte frente a +25</p></div>
+  </div>
+  <aside class="notas">Pantalla 21 · Presenta: Diego · 30 s · Notebook: bloque 4
+«Segunda pieza, la más importante. Quitamos el recorte: esperábamos lo que contaba el día 3, que la política se rompa. En el paper, sin recorte, la puntuación media cae por debajo de cero.»
+Clic: «Es el resultado más claro de todos: en las 6 semillas, sin recorte acaba en −109, que es caerse casi siempre. Con recorte, +25.»
+Por qué: sin tope, las 10 épocas sobre el mismo lote empujan r mucho más allá de 1 ± ε. La política se aleja de la que recogió los datos y esos datos dejan de valer. En el notebook se ve en la KL y en la clip fraction.
+Es lo esperado y lo que aparece en todas las semillas, sin excepción.</aside>
+</section>
+
+<!-- 22 · TABLETA: RESULTADOS · BLOQUE 5 -->
+<section class="escena" data-concepto="Pieza 2 · valor de ε" data-tipo="terminal" data-titulo="BLOQUE 5 · ¿CUÁNTO TOPE? ε">
+  <div class="b" data-paso="0">
+    <figure class="hueco grafica-grande" data-media="media/r_epsilon.png"><p>[ GRÁFICA · BLOQUE 5 ]</p><p>ε = 0,1 · 0,2 · 0,3</p><p class="nb">NOTEBOOK · BLOQUE 5 · 6 SEMILLAS</p></figure>
+    <div class="fila corta"><span class="k">ESPERÁBAMOS</span><p>en el paper, 0,2 gana por poco (0,1 → 0,76 · 0,2 → 0,82 · 0,3 → 0,70)</p></div>
+  </div>
+  <div class="b" data-paso="1">
+    <div class="fila corta dest"><span class="k">HA SALIDO</span><p>gana 0,3 (+73, en 4 de 6). 0,1 se queda corto (−26)</p></div>
+  </div>
+  <aside class="notas">Pantalla 22 · Presenta: Diego · 35 s · Notebook: bloque 5
+«Si el recorte es tan importante, ¿cuánto tope ponemos? En el paper, en robótica, 0,2 era el mejor, pero por poco.»
+Clic: «A nosotros no nos sale igual: 0,3 es el mejor, +73, y 0,1 el peor, −26. Es lo que NO esperábamos. Creemos que es porque con solo 16 actualizaciones un tope más ancho deja avanzar más en cada una.»
+Nuestra explicación (hipótesis, no lo hemos medido aparte): con 1 M de pasos solo hay 16 actualizaciones. Un tope estrecho (0,1) frena cada actualización y no le da tiempo a avanzar. Uno ancho (0,3) avanza más por actualización. El paper entrena más tiempo y en otras tareas, donde 0,2 compensa mejor estabilidad y velocidad.
+Matiz: 0,3 gana en 4 de 6 semillas, no en todas, y la sombra se solapa. Con más pasos podría cambiar.</aside>
+</section>
+
+<!-- 23 · TABLETA: RESULTADOS · BLOQUE 6 -->
+<section class="escena" data-concepto="Tasa de aprendizaje α frente a recorte" data-tipo="terminal" data-titulo="BLOQUE 6 · ¿BAJAR α EN VEZ DE RECORTAR?">
+  <div class="b" data-paso="0">
+    <figure class="hueco grafica-grande" data-media="media/r_alfa.png"><p>[ GRÁFICA · BLOQUE 6 ]</p><p>Sin recorte, con α normal y con α diez veces menor</p><p class="nb">NOTEBOOK · BLOQUE 6 · 6 SEMILLAS</p></figure>
+    <div class="fila corta"><span class="k">ESPERÁBAMOS</span><p>si el problema fueran solo los pasos grandes, bajar α bastaría</p></div>
+  </div>
+  <div class="b" data-paso="1">
+    <div class="fila corta dest"><span class="k">HA SALIDO</span><p>no basta: −80, mejor que sin recorte (−109) pero lejos de +25</p></div>
+  </div>
+  <aside class="notas">Pantalla 23 · Presenta: Diego · 30 s · Notebook: bloque 6
+«Es la duda de la pantalla 12: ¿y si en vez de recortar aprendemos más despacio? Si el problema fuera solo el tamaño del paso, bajar α diez veces debería arreglarlo.»
+Clic: «Ayuda un poco, de −109 a −80, pero se queda muy lejos de PPO con recorte. Solo 1 de las 6 semillas consigue pasar de cero.»
+Por qué: α frena todos los cambios por igual, también los buenos, y no mira cuánto ha cambiado ya cada acción. El recorte solo deja de empujar las acciones que ya se han pasado del 20 %. Además, con α tan bajo y 16 actualizaciones, aprende demasiado despacio.</aside>
+</section>
+
+<!-- 24 · TABLETA: RESULTADOS · BLOQUE 7 -->
+<section class="escena" data-concepto="Pieza 4 · bonus de entropía" data-tipo="terminal" data-titulo="BLOQUE 7 · BONUS DE ENTROPÍA">
+  <div class="b" data-paso="0">
+    <figure class="hueco grafica-grande" data-media="media/r_entropia.png"><p>[ GRÁFICA · BLOQUE 7 ]</p><p>Sin bonus frente a c₂ = 0,01</p><p class="nb">NOTEBOOK · BLOQUE 7 · 6 SEMILLAS</p></figure>
+    <div class="fila corta"><span class="k">ESPERÁBAMOS</span><p>premiar que siga probando evita que se atasque arrastrándose</p></div>
+  </div>
+  <div class="b" data-paso="1">
+    <div class="fila corta dest"><span class="k">HA SALIDO</span><p>ayuda algo: +52 frente a +25 (en 4 de 6), con mucha dispersión</p></div>
+  </div>
+  <aside class="notas">Pantalla 24 · Presenta: Diego · 30 s · Notebook: bloque 7
+«Cuarta pieza. Esperábamos que premiar la exploración le ayudara a no quedarse en lo seguro.»
+Clic: «Ayuda, pero no tanto como el recorte: +52 frente a +25, mejor en 4 de las 6 semillas. Empieza a subir antes, sobre el tercer lote, y la sombra es muy ancha: en una semilla llega a +134 y en otra se queda en −38.»
+Por qué: más entropía significa acciones más variadas al principio, así que a veces descubre antes cómo avanzar. Pero el bonus también mete ruido, por eso la dispersión. Encaja con que el paper no lo use en robótica: es opcional.
+Por esto hemos entrenado un segundo agente final con entropía (pantalla 26).</aside>
+</section>
+
+<!-- 25 · TABLETA: RESULTADOS · AGENTE FINAL -->
+<section class="escena" data-concepto="Política entrenada · umbral de 300" data-tipo="terminal" data-titulo="BLOQUE 8 · EL AGENTE FINAL (5 M DE PASOS)">
+  <div class="b" data-paso="0">
+    <figure class="hueco" style="height:520px; margin-top:8px" data-media="media/final_5M.mp4" data-tipo="video"><p>[ VÍDEO PENDIENTE · AGENTE FINAL ]</p><p>Grabación real de nuestro mejor Bipi</p><p class="nb">NOTEBOOK · BLOQUE 8</p></figure>
+    <div class="fila corta"><span class="k">UMBRAL</span><p>300 puntos de media (criterio de Gymnasium)</p></div>
+    <div class="fila corta dest"><span class="k">NUESTRO BIPI</span><p>anda: <b class="amb">287,7 ± 2,2</b> puntos de media en 100 episodios</p></div>
+  </div>
+  <div class="b" data-paso="1">
+    <div class="fila corta"><span class="k">OTRA SEMILLA</span><p>230,7 ± 121,6: también anda, pero a veces se cae</p></div>
+  </div>
+  <aside class="notas">Pantalla 25 · Presenta: Diego · 35 s · Notebook: bloque 8
+«Con todo esto, entrenamos el agente final con PPO base, pero cinco veces más: 5 millones de pasos, unas 76 actualizaciones. Esta es la grabación real.»
+«Ya no se arrastra: anda. En 100 episodios de evaluación saca 287,7 de media, muy cerca de los 300 que Gymnasium pide para dar el entorno por resuelto, y casi sin variación (± 2,2).»
+Clic: «Con otra semilla sale 230,7, pero con ± 121: casi siempre llega, pero algunos episodios se cae. Otra vez, la semilla importa.»
+Por qué 5 M y no 1 M: las ablaciones a 1 M solo sirven para comparar piezas. Andar necesita muchas más actualizaciones. En la curva del entrenamiento largo, el salto llega pasados los 2 M de pasos.
+No decir que resuelve el entorno: 287,7 no llega a 300.</aside>
+</section>
+
+<!-- 26 · TABLETA: RESULTADOS · AGENTE FINAL CON ENTROPÍA -->
+<section class="escena" data-concepto="Pieza 4 en el agente final" data-tipo="terminal" data-titulo="BLOQUE 8B · AGENTE FINAL CON ENTROPÍA">
+  <div class="b" data-paso="0">
+    <div class="graficas">
+      <figure class="hueco" style="width:820px; height:500px" data-media="media/final_entropia.mp4" data-tipo="video"><p>[ PENDIENTE · VÍDEO CON ENTROPÍA ]</p><p>Agente final con c₂ = 0,01</p><p class="nb">NOTEBOOK · BLOQUE 8B</p></figure>
+      <figure class="hueco" style="width:820px; height:500px" data-media="media/final_comparacion.png"><p>[ PENDIENTE · CURVAS 5 M ]</p><p>Sin entropía frente a con entropía</p><p class="nb">NOTEBOOK · BLOQUE 8B</p></figure>
+    </div>
+    <div class="fila corta"><span class="k">SIN ENTROPÍA</span><p>287,7 ± 2,2 puntos de media en 100 episodios</p></div>
+  </div>
+  <div class="b" data-paso="1">
+    <div class="fila corta dest"><span class="k">CON ENTROPÍA</span><p>[__] puntos de media en 100 episodios</p></div>
+  </div>
+  <aside class="notas">Pantalla 26 · Presenta: Diego · 20 s · Notebook: bloque 8B
+HUECO RESERVADO: falta el resultado del agente final con c₂ = 0,01 (semilla 13, 5 M de pasos).
+«Como la entropía ayudaba un poco a 1 M, entrenamos también el agente final con ella.»
+Clic: dar la media de los 100 episodios y compararla con 287,7. Si sale mejor: «la exploración también ayuda a largo plazo». Si sale peor o igual: «a 5 M ya no hace falta: el agente base explora lo suficiente con el ruido de su propia política».</aside>
+</section>
+
+<!-- 27 · TABLETA: CONCLUSIONES -->
+<section class="escena" data-concepto="Conclusiones de la ablación" data-tipo="terminal" data-titulo="LO QUE NOS LLEVAMOS">
+  <div class="b" data-paso="0">
+    <div class="fila dest"><span class="k">HEMOS VISTO</span><p>el recorte es lo que más pesa: +25 con él y −109 sin él.<br>Bajar α no lo sustituye (−80)</p></div>
+    <div class="fila"><span class="k">ADEMÁS</span><p>10 épocas mejor que 1. ε = 0,3 y la entropía ayudan algo,<br>con mucha diferencia entre semillas</p></div>
+  </div>
+  <div class="b" data-paso="1">
+    <div class="fila"><span class="k">LIMITACIONES</span><p>ablaciones de solo 1 M de pasos (16 actualizaciones).<br>Con 5 M, Bipi ya anda: 287,7 de media</p></div>
+    <div class="fila"><span class="k">EN ENERO</span><p>PPO en Breakout (Atari) desde píxeles: el agente<br>aprende a ver y a decidir a la vez</p></div>
+  </div>
+  <aside class="notas">Pantalla 27 · Presenta: Diego · 35 s · Notebook: bloque 10
+«Resumiendo: lo que más pesa es el recorte. Sin él, Bipi no aprende, y bajar α no lo arregla. Repasar cada lote 10 veces también ayuda. ε = 0,3 y la entropía mejoran algo, pero con tanta diferencia entre semillas que no lo daríamos por seguro.»
+Clic: «La limitación principal es el presupuesto: un millón de pasos son solo 16 actualizaciones, suficiente para comparar, pero no para andar. Con 5 millones, Bipi ya anda. En enero, PPO en Breakout desde píxeles.»
+Pasa a Luis.</aside>
+</section>
+
+<!-- 28 · CUADERNO: ÚLTIMA PÁGINA -->
 <section class="escena" data-concepto="Las cuatro piezas de PPO" data-tipo="diario" data-anim="ultima">
   <p class="dia">Última página</p>
   <h2>Mis cuatro piezas</h2>
@@ -666,34 +758,34 @@ Fuentes: notebook del equipo · «Proximal Policy Optimization», §6.1 y Tabla 
     </ol>
     <p class="grande" style="margin-top:20px">¿Preguntas?</p>
   </div>
-  <aside class="notas">Pantalla 20 · Presenta: Luis · 20 s
-Resumen: PPO es un actor-crítico que repasa cada lote varias épocas (pieza 1), deja de dar nota por cambiar demasiado (pieza 2), mide la ventaja con un crítico (pieza 3) y, si hace falta, premia explorar (pieza 4). En gris, lo que se espera si se quita cada pieza: de nuestros datos solo están medidas las piezas 1 y 2 (y la 4 si se hace el bloque 7).
+  <aside class="notas">Pantalla 28 · Presenta: Luis · 20 s
+Resumen: PPO es un actor-crítico que repasa cada lote varias épocas (pieza 1), deja de dar nota por cambiar demasiado (pieza 2), mide la ventaja con un crítico (pieza 3) y, si hace falta, premia explorar (pieza 4). En gris, lo que se espera si se quita cada pieza: con nuestros datos hemos medido las piezas 1, 2 y 4 (bloques 3, 4 y 7). La 3, el crítico, no la hemos quitado.
 Si preguntan por enero: entrenaremos PPO en Breakout desde píxeles (4 fotogramas en gris de 84×84 y una red convolucional).</aside>
 </section>
 
-<!-- 21 · TABLETA: CIERRE -->
+<!-- 29 · TABLETA: CIERRE -->
 <section class="escena" data-concepto="RLHF · GRPO" data-tipo="terminal" data-titulo="¡GRACIAS!">
   <div class="b portada" data-paso="0">
     <div style="--col:250px">
       <p class="tenue">LO QUE VINO DESPUÉS</p>
       <div class="fila dest"><span class="k">2017 · PPO</span><p>método por defecto de OpenAI</p></div>
-      <div class="fila"><span class="k">2024 · GRPO</span><p>una variante sin crítico: os la cuenta el siguiente grupo</p></div>
+      <div class="fila"><span class="k">2024 · GRPO</span><p>el futuro de PPO es GRPO</p></div>
       <p class="tenue" style="margin-top:40px">RECURSOS EXTERNOS</p>
-      <p>Gymnasium (BipedalWalker-v3) · Stable-Baselines3 · Shao et al. (2024), DeepSeekMath</p>
+      <p>Schulman et al. (2017), Proximal Policy Optimization Algorithms · Shao et al. (2024), DeepSeekMath (GRPO) · Gymnasium (BipedalWalker-v3) · Stable-Baselines3 · RL Zoo</p>
     </div>
     <svg viewBox="0 0 200 300" width="220" height="330"><use href="#proto-bipi"/></svg>
   </div>
-  <aside class="notas">Pantalla 21 · Presenta: Luis · 15 s
-«PPO se publicó en 2017 y OpenAI lo adoptó como su algoritmo por defecto. Ya hemos visto que se usa para robots, drones, videojuegos y asistentes con RLHF. Y en 2024 aparece GRPO, una variante sin crítico para modelos de lenguaje, que os cuenta el siguiente grupo. ¡Gracias!» Dejar en pantalla durante las preguntas.
-Fuentes: «PPO Web Page» · «Temas Avanzados de Aprendizaje por Refuerzo», diap. 82–83 · «Training a Helpful and Harmless Assistant with Human Feedback», §4.1 · DeepSeekMath (Shao et al., 2024), §4.1.</aside>
+  <aside class="notas">Pantalla 29 · Presenta: Luis · 15 s
+«PPO se publicó en 2017 y OpenAI lo adoptó como su algoritmo por defecto. Ya hemos visto que se usa para robots, drones, videojuegos y asistentes con RLHF. Y el futuro de PPO es GRPO, de 2024: una variante sin crítico pensada para modelos de lenguaje. ¡Gracias!» Dejar en pantalla durante las preguntas.
+Fuentes: «Proximal Policy Optimization Algorithms» (Schulman et al., 2017) · «PPO Web Page» · «Temas Avanzados de Aprendizaje por Refuerzo», diap. 82–83 · «Training a Helpful and Harmless Assistant with Human Feedback», §4.1 · DeepSeekMath (Shao et al., 2024), §4.1.</aside>
 </section>
 
 </main>
 
-<script src="assets/vendor/gsap.min.js?v=20261215b"></script>
-<script src="assets/js/robot.js?v=20261215b"></script>
-<script src="assets/js/personas.js?v=20261215b"></script>
-<script src="assets/js/campo.js?v=20261215b"></script>
-<script src="assets/js/presentacion.js?v=20261215b"></script>
+<script src="assets/vendor/gsap.min.js?v=20261218a"></script>
+<script src="assets/js/robot.js?v=20261218a"></script>
+<script src="assets/js/personas.js?v=20261218a"></script>
+<script src="assets/js/campo.js?v=20261218a"></script>
+<script src="assets/js/presentacion.js?v=20261218a"></script>
 </body>
 </html>
