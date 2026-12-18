@@ -234,6 +234,31 @@
     else if (k === "h" || k === "H") document.body.classList.toggle("sin-progreso");
     else if (k === "p" || k === "P") abrirPonente();
   });
+  /* ---------- móvil y tableta: tocar o deslizar ---------- */
+  // Tocar el tercio izquierdo vuelve, el resto avanza. Deslizar hacia la izquierda o hacia arriba avanza.
+  // Solo para dedo o lápiz: con ratón la presentación se sigue llevando con el teclado o el mando.
+  let toque = null;
+  addEventListener("pointerdown", e => {
+    if (e.pointerType === "mouse" || !e.isPrimary) return;
+    toque = { x: e.clientX, y: e.clientY, t: Date.now() };
+  });
+  addEventListener("pointercancel", () => { toque = null; });
+  addEventListener("pointerup", e => {
+    if (!toque || e.pointerType === "mouse" || !e.isPrimary) return;
+    const dx = e.clientX - toque.x, dy = e.clientY - toque.y;
+    const lento = Date.now() - toque.t > 800;
+    toque = null;
+    if (e.target.closest("button, a, video, input")) return; // los botones de las votaciones van aparte
+    if (Math.max(Math.abs(dx), Math.abs(dy)) > 40) {
+      if (Math.abs(dx) > Math.abs(dy)) { if (dx < 0) siguiente(); else anterior(); }
+      else { if (dy < 0) siguiente(); else anterior(); }
+    } else if (!lento) {
+      if (e.clientX < innerWidth / 3) anterior(); else siguiente();
+    }
+  });
+  if (matchMedia("(pointer: coarse)").matches) {
+    document.getElementById("ayuda").textContent = "Toca a la derecha para avanzar · a la izquierda para volver · o desliza";
+  }
   setTimeout(() => { document.getElementById("ayuda").style.opacity = 0; }, 8000);
 
   let ventana = null;

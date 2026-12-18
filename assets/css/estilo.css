@@ -254,3 +254,6 @@ body.ponente { overflow: auto; background: #16232c; color: #eef2f0; font-family:
 #term .hueco.grafica-grande.cargado { background: #16232c; border-color: #2c4250; }
 #term .fila.corta { margin-top: 14px; font-size: 38px; --col: 290px; }
 #term b.amb { color: var(--mostaza); }
+
+/* móvil: que el navegador no se quede con los gestos (zoom, desplazamiento) */
+body:not(.ponente) { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
