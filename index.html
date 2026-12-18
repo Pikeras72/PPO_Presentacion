@@ -9,7 +9,7 @@
 <link rel="preload" href="assets/fonts/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/estilo.css?v=20261218e">
+<link rel="stylesheet" href="assets/css/estilo.css?v=20261218f">
 </head>
 <body>
 
@@ -593,7 +593,7 @@ Clic, última fila: qué es exactamente PPO. Es el algoritmo completo, un actor-
   </div>
   <aside class="notas">Pantalla 18 · Presenta: Diego · 15 s
 Bipi cruza la colina (la cámara le sigue), cae la tarde y llega a la bandera de 300 puntos, donde lo celebran. «Esta es nuestra recreación. Ahora, los datos reales.»
-Ojo: es la recreación del cuento. Decir «en el cuento llega a la bandera, ahora vemos dónde llegó el nuestro de verdad». El nuestro se queda muy cerca: 287,7 de media.</aside>
+Ojo: es la recreación del cuento. Decir «en el cuento llega a la bandera, ahora vemos dónde llegó el nuestro de verdad». El nuestro se queda muy cerca: 289,1 de media.</aside>
 </section>
 
 <!-- 19 · TABLETA: RESULTADOS · CÓMO LO HEMOS MEDIDO -->
@@ -698,13 +698,13 @@ Por esto hemos entrenado un segundo agente final con entropía (pantalla 26).</a
   <div class="b" data-paso="0">
     <figure class="hueco" style="height:520px; margin-top:8px" data-media="media/final_5M.mp4" data-tipo="video"><p>[ VÍDEO PENDIENTE · AGENTE FINAL ]</p><p>Grabación real de nuestro mejor Bipi</p><p class="nb">NOTEBOOK · BLOQUE 8</p></figure>
     <div class="fila corta"><span class="k">UMBRAL</span><p>300 puntos de media (criterio de Gymnasium)</p></div>
-    <div class="fila corta dest"><span class="k">NUESTRO BIPI</span><p>anda: <b class="amb">287,7 ± 2,2</b> puntos de media en 100 episodios</p></div>
+    <div class="fila corta dest"><span class="k">NUESTRO BIPI</span><p>anda: <b class="amb">289,1 ± 25,3</b> puntos de media en 100 episodios</p></div>
   </div>
   <aside class="notas">Pantalla 25 · Presenta: Diego · 35 s · Notebook: bloque 8
 «Con todo esto, entrenamos el agente final con PPO base, pero cinco veces más: 5 millones de pasos, unas 76 actualizaciones. Esta es la grabación real.»
-«Ya no se arrastra: anda. En 100 episodios de evaluación saca 287,7 de media, muy cerca de los 300 que Gymnasium pide para dar el entorno por resuelto, y casi sin variación (± 2,2).»
+«Ya no se arrastra: anda. En 100 episodios de evaluación saca 289,1 de media, muy cerca de los 300 que Gymnasium pide para dar el entorno por resuelto, y con poca variación (± 25).» Es la semilla 23. Ningún episodio pasa de 300.
 Por qué 5 M y no 1 M: las ablaciones a 1 M solo sirven para comparar piezas. Andar necesita muchas más actualizaciones.
-No decir que resuelve el entorno: 287,7 no llega a 300.</aside>
+No decir que resuelve el entorno: 289,1 no llega a 300.</aside>
 </section>
 
 <!-- 26 · TABLETA: RESULTADOS · AGENTE FINAL CON ENTROPÍA -->
@@ -722,7 +722,7 @@ No decir que resuelve el entorno: 287,7 no llega a 300.</aside>
 «Al final, sin entropía llega a evaluaciones más altas, cerca de 290, pero esas evaluaciones son de solo 5 episodios.»
 Clic: «Con 100 episodios se ve la diferencia real: sin entropía, 238 de media con una desviación enorme, ± 114, porque algunos episodios se cae. Con entropía, 254 y solo ± 28: casi nunca se cae. Ninguno llega a 300 en ningún episodio.»
 Lectura: con entropía explora más al principio, así que descubre antes cómo andar, y acaba con una forma de andar más estable, aunque algo más lenta.
-Cuidado: es una sola semilla, es un indicio, no una prueba. El 287,7 de la pantalla anterior es de otra semilla y no se compara con este.</aside>
+Cuidado: es una sola semilla, es un indicio, no una prueba. El 289,1 de la pantalla anterior es de otra semilla (la 23) y no se compara con este.</aside>
 </section>
 
 <!-- 27 · TABLETA: CONCLUSIONES -->
@@ -732,7 +732,7 @@ Cuidado: es una sola semilla, es un indicio, no una prueba. El 287,7 de la panta
     <div class="fila"><span class="k">ADEMÁS</span><p>10 épocas mejor que 1. ε = 0,3 y la entropía ayudan algo,<br>con mucha diferencia entre semillas</p></div>
   </div>
   <div class="b" data-paso="1">
-    <div class="fila"><span class="k">LIMITACIONES</span><p>ablaciones de solo 1 M de pasos (16 actualizaciones).<br>Con 5 M, Bipi ya anda: 287,7 de media</p></div>
+    <div class="fila"><span class="k">LIMITACIONES</span><p>ablaciones de solo 1 M de pasos (16 actualizaciones).<br>Con 5 M, Bipi ya anda: 289,1 de media</p></div>
     <div class="fila"><span class="k">EN ENERO</span><p>PPO en Breakout (Atari) desde píxeles: el agente<br>aprende a ver y a decidir a la vez</p></div>
   </div>
   <aside class="notas">Pantalla 27 · Presenta: Diego · 35 s · Notebook: bloque 10
@@ -778,10 +778,10 @@ Fuentes: «Proximal Policy Optimization Algorithms» (Schulman et al., 2017) · 
 
 </main>
 
-<script src="assets/vendor/gsap.min.js?v=20261218e"></script>
-<script src="assets/js/robot.js?v=20261218e"></script>
-<script src="assets/js/personas.js?v=20261218e"></script>
-<script src="assets/js/campo.js?v=20261218e"></script>
-<script src="assets/js/presentacion.js?v=20261218e"></script>
+<script src="assets/vendor/gsap.min.js?v=20261218f"></script>
+<script src="assets/js/robot.js?v=20261218f"></script>
+<script src="assets/js/personas.js?v=20261218f"></script>
+<script src="assets/js/campo.js?v=20261218f"></script>
+<script src="assets/js/presentacion.js?v=20261218f"></script>
 </body>
 </html>
